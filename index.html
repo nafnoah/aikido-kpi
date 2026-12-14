@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="KPI-Tracker für die Marketingziele 2027 der Aikido Orangerie">
+<title>KPI-Tracker · Aikido Orangerie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191919'/%3E%3Cpath d='M8 22V14M14 22V9M20 22V17M26 22V12' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme: light;
+  --page:#f9f9f9;
+  --surface:#ffffff;
+  --ink:#191919;
+  --ink-2:#666666;
+  --grid:#e7e7e7;
+  --axis:#c2c2c2;
+  --ring:rgba(11,11,11,.10);
+  --line-ui:#d6d6d6;
+  --young:#257de0;      /* Serie 1: 18- bis 26-Jährige */
+  --young-track:#cce3fd;
+  --new:#f47230;        /* Serie 2: Neumitglieder */
+  --new-track:#fde3d5;
+  --channel:#00b894;    /* Serie 3: Kanäle */
+  --ads:#6a4ce2;        /* Werbung */
+  --ads-track:#e5dffb;
+  --other:#a7adb6;      /* übrige Altersgruppen */
+  --total:#8a9099;      /* Bestand gesamt */
+  --wave:#f1f1f3;
+  --good:#0aac23;
+  --good-text:#006c10;
+  --good-bg:#e9f7ec;
+  --warn:#fbb315;
+  --warn-bg:#fff5da;
+  --crit:#dc3c3d;
+  --neutral-bg:#f1f1f1;
+  --focus:#84b9f3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 20px 56px}
+[hidden]{display:none !important}
+
+/* Kopfzeile */
+.topbar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding:10px 0 18px;border-bottom:1px solid var(--grid);margin-bottom:18px}
+.topbar > div:first-child{flex:1 1 340px;min-width:0}
+.topbar .actions{flex:none}
+.kicker{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);font-weight:650}
+h1{font-size:28px;line-height:1.15;margin:3px 0 0;font-weight:750;letter-spacing:-.01em}
+.status-line{font-size:13px;color:var(--ink-2);margin-top:6px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line-ui);background:var(--surface);border-radius:9px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px;line-height:1.2;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:hover{background:#f2f2f2}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.btn.primary:hover{background:#383838}
+.btn.small{min-height:32px;padding:5px 10px;font-size:13px}
+.btn.danger{color:#b3261e;border-color:#efc5c2}
+.btn.danger:hover{background:#fdf1f0}
+.btn svg{width:16px;height:16px;flex:none}
+.linkbtn{border:0;background:none;padding:2px 0;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line-ui);border-radius:9px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 11px;min-height:38px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.menu{position:relative}
+.menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:300px;background:var(--surface);border:1px solid var(--line-ui);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:6px}
+.menu-list button{display:flex;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;gap:10px;align-items:center}
+.menu-list button:hover,.menu-list button:focus-visible{background:#f2f2f2}
+.menu-list hr{border:0;border-top:1px solid var(--grid);margin:6px 4px}
+.menu-list .danger{color:#b3261e}
+
+/* Hinweise */
+.banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;border:1px solid var(--ring)}
+.banner.info{background:#eef5fd}
+.banner.demo{background:#fff5da}
+.banner.warn{background:#fdf1f0}
+.banner p{margin:0;max-width:820px}
+
+/* Abschnitte */
+section{margin:26px 0 0}
+h2{font-size:18px;margin:0 0 4px;font-weight:700}
+.section-sub{margin:0 0 12px;color:var(--ink-2);font-size:14px}
+.card{background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--ring);padding:18px 20px}
+
+/* Willkommen */
+.welcome{display:grid;gap:14px}
+.welcome h2{font-size:20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:4px 0 2px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--page);border-radius:12px;padding:14px 16px 14px 52px;position:relative;font-size:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.welcome .row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Kacheln */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tile{background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--ring);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-height:176px}
+.tile-head{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.tile-title{font-size:14px;font-weight:600;line-height:1.3}
+.code{display:inline-block;font-size:11px;font-weight:700;color:var(--ink-2);border:1px solid var(--line-ui);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.tile-value{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.tile-value small{font-size:15px;font-weight:600;color:var(--ink-2);letter-spacing:0;margin-left:4px}
+.tile-sub{font-size:13px;color:var(--ink-2)}
+.tile-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.tiles.obs .tile{min-height:0}
+@media (min-width:900px){#tiles{grid-template-columns:repeat(3,1fr)}}
+.tiles.obs .tile-value{font-size:26px}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--track,#eee);overflow:visible}
+.meter > span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--fill,#888)}
+.meter > i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.meter-label{font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px 3px 4px;white-space:nowrap}
+.chip svg{width:18px;height:18px;flex:none}
+.chip.good{background:var(--good-bg);color:var(--good-text)}
+.chip.warn{background:var(--warn-bg);color:var(--ink)}
+.chip.neutral{background:var(--neutral-bg);color:var(--ink-2)}
+.waves{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2)}
+.waves b{color:var(--ink);font-weight:600}
+
+/* Grafiken */
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:12px}
+.chart-card{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.chart-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.chart-head h3{font-size:15px;margin:0;font-weight:650}
+.chart-head p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+.chart-head .linkbtn{white-space:nowrap;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--ink-2);margin:0;padding:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.legend .k-rect{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend .k-line{width:18px;height:0;border-top:2px solid;display:inline-block}
+.legend .k-ref{width:18px;height:0;border-top:1.5px dashed var(--ink-2);display:inline-block}
+.legend .k-wave{width:14px;height:12px;background:var(--wave);display:inline-block;border-radius:2px;box-shadow:inset 0 0 0 1px #e2e2e6}
+.chart-box{position:relative;width:100%;min-height:60px;border-radius:8px}
+.chart-box svg{display:block;max-width:100%;height:auto;overflow:visible}
+.chart-box:focus-visible{outline-offset:4px}
+.chart-empty{font-size:14px;color:var(--ink-2);padding:28px 4px;text-align:center}
+.cohorts{display:grid;grid-template-columns:max-content minmax(60px,1fr) max-content;gap:10px 14px;align-items:center;margin:4px 0;font-size:13.5px}
+.cohort{display:contents}
+.cohort .meter{height:10px;border-radius:5px}
+.cohort .meter > span{border-radius:5px}
+.cohort .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cohort .lbl{color:var(--ink-2)}
+.note{font-size:13px;color:var(--ink-2);margin:4px 0 0}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+
+/* Tabellen */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:600;color:var(--ink-2);vertical-align:bottom;white-space:normal;min-width:72px;-webkit-hyphens:auto;hyphens:auto}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}
+td.note-cell{text-align:left;white-space:normal;min-width:180px;color:var(--ink-2)}
+tbody tr:hover td{background:#fafafa}
+.empty-row td{text-align:left;color:var(--ink-2)}
+
+/* Hilfe */
+details{border-top:1px solid var(--grid);padding:12px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+details ul{margin:10px 0 0;padding-left:20px}
+details li{margin:6px 0;font-size:14px}
+details p{font-size:14px;margin:10px 0 0}
+footer{margin-top:28px;font-size:12.5px;color:var(--ink-2)}
+
+/* Tooltip */
+.tooltip{position:fixed;z-index:60;pointer-events:none;background:var(--surface);border-radius:10px;box-shadow:0 0 0 1px var(--ring),0 10px 28px rgba(0,0,0,.16);padding:10px 12px;font-size:13px;min-width:170px;max-width:290px}
+.tooltip .tt-title{font-size:12px;color:var(--ink-2);margin-bottom:6px;font-weight:600}
+.tooltip .tt-row{display:flex;align-items:center;gap:8px;margin:3px 0}
+.tooltip .tt-key{width:14px;height:0;border-top:2.5px solid;flex:none}
+.tooltip .tt-val{font-weight:700;color:var(--ink)}
+.tooltip .tt-lbl{color:var(--ink-2)}
+.tooltip .tt-foot{margin-top:6px;padding-top:6px;border-top:1px solid var(--grid);color:var(--ink-2);font-size:12px}
+
+/* Dialoge */
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 24px 64px rgba(0,0,0,.28);color:var(--ink)}
+dialog::backdrop{background:rgba(25,25,25,.45)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+.dlg-head{padding:18px 22px 12px;border-bottom:1px solid var(--grid);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg-head h2{font-size:19px;margin:0}
+.dlg-head p{margin:4px 0 0;font-size:13.5px;color:var(--ink-2)}
+.dlg-body{padding:16px 22px;overflow-y:auto}
+.dlg-foot{padding:14px 22px;border-top:1px solid var(--grid);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#fcfcfc;border-radius:0 0 16px 16px}
+.dlg-foot .right{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.xbtn{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--ink-2);padding:2px 6px;border-radius:8px}
+.xbtn:hover{background:#f2f2f2}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend.group{font-size:15px;font-weight:700;margin:0 0 10px;padding:0}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 16px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13.5px;font-weight:600}
+.field .hint{font-size:12px;color:var(--ink-2);margin-top:-2px}
+.field.child label{font-weight:500}
+.field.child{padding-left:12px;border-left:2px solid var(--grid)}
+.field input,.field select,.field textarea{border:1px solid var(--line-ui);border-radius:8px;padding:9px 10px;font-size:15px;background:#fff;width:100%;min-height:40px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--focus);outline-offset:0;border-color:#5a9be6}
+.field input[aria-invalid="true"]{border-color:#c4302b;background:#fff8f7}
+.field .err{font-size:12.5px;color:#b3261e}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px;margin-top:6px}
+.src-grid .field label{font-weight:500;font-size:13px}
+.sumline{font-size:13px;color:var(--ink-2);margin-top:8px;display:flex;gap:6px;align-items:center}
+.sumline.mismatch{color:#8a5a00}
+.suggest{font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.box-note{background:var(--page);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink-2);margin:4px 0 0}
+.month-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin-bottom:18px}
+.month-row .field{min-width:220px}
+.badge{font-size:12px;color:var(--ink-2)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:80;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.print-head{display:none}
+
+@media (max-width:640px){
+  .wrap{padding:12px 14px 48px}
+  h1{font-size:24px}
+  .tile-value{font-size:30px}
+  .actions{width:100%}
+  .actions .btn.primary{flex:1;justify-content:center}
+  .menu-list{min-width:260px}
+  .cohorts{gap:10px 10px;font-size:13px}
+  .dlg-head,.dlg-body,.dlg-foot{padding-left:16px;padding-right:16px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12px}
+  .no-print,.banner,dialog,.tooltip,.toast,#help,.welcome-card,.chart-head .linkbtn{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .print-head{display:block;font-size:11px;color:var(--ink-2);margin-bottom:6px}
+  .topbar{padding-top:0}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .charts{grid-template-columns:1fr 1fr}
+  .card,.tile,.chart-card{break-inside:avoid;box-shadow:0 0 0 1px #ddd}
+  section{break-inside:auto}
+  #tableSection{break-before:page}
+  th:first-child,td:first-child{position:static}
+  .table-wrap{overflow:visible}
+  table{font-size:9px}
+  th,td{padding:4px 3px;min-width:0}
+  th{min-width:0;font-size:8.5px}
+  td.note-cell{min-width:0;max-width:90px;white-space:normal}
+  .linkbtn{text-decoration:none;font-size:9px !important}
+}
+body.print-prep .wrap{max-width:none;width:182mm;padding:0}
+body.print-prep .charts{grid-template-columns:1fr 1fr}
+body.print-prep .tiles{grid-template-columns:repeat(3,1fr)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <div class="print-head" id="printHead"></div>
+      <div class="kicker" data-i18n="kicker"></div>
+      <h1 data-i18n="title"></h1>
+      <div class="status-line" id="statusLine"></div>
+    </div>
+    <div class="actions no-print">
+      <div class="seg" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="btn" id="btnHelp" data-i18n="help"></button>
+      <button type="button" class="btn" id="btnBackup"></button>
+      <div class="menu">
+        <button type="button" class="btn" id="btnMore" aria-haspopup="true" aria-expanded="false" aria-controls="menuList"></button>
+        <div class="menu-list" id="menuList" role="menu" hidden></div>
+      </div>
+      <button type="button" class="btn primary" id="btnEnter"></button>
+    </div>
+  </header>
+
+  <div id="banners" class="no-print"></div>
+
+  <main>
+    <section id="welcomeSection" class="welcome-card" hidden></section>
+
+    <section aria-labelledby="hGoals">
+      <h2 id="hGoals" data-i18n="goalsTitle"></h2>
+      <p class="section-sub" id="goalsSub"></p>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <section aria-labelledby="hObs">
+      <h2 id="hObs" data-i18n="obsTitle"></h2>
+      <p class="section-sub" data-i18n="obsSub"></p>
+      <div class="tiles obs" id="tilesObs"></div>
+    </section>
+
+    <section aria-labelledby="hCharts" id="chartsSection">
+      <h2 id="hCharts" data-i18n="chartsTitle"></h2>
+      <p class="section-sub" data-i18n="chartsSub"></p>
+      <div class="charts" id="charts"></div>
+    </section>
+
+    <section aria-labelledby="hTable" id="tableSection">
+      <h2 id="hTable" data-i18n="tableTitle"></h2>
+      <p class="section-sub" data-i18n="tableSub"></p>
+      <div class="card"><div class="table-wrap" id="dataTable"></div></div>
+    </section>
+
+    <section aria-labelledby="hHelp" id="help">
+      <h2 id="hHelp" data-i18n="helpTitle"></h2>
+      <div class="card" id="helpBody"></div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+</div>
+
+<dialog id="dlgEntry" aria-labelledby="entryTitle"></dialog>
+<dialog id="dlgSettings" aria-labelledby="settingsTitle"></dialog>
+<dialog id="dlgConfirm" aria-labelledby="confirmTitle"></dialog>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<div class="tooltip" id="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">Dieser Tracker braucht JavaScript. Bitte JavaScript im Browser aktivieren. / This tracker needs JavaScript.</p></noscript>
+
+<script>
+(function () {
+'use strict';
+
+/* ------------------------------------------------------------------ *
+ *  Grundeinstellungen
+ * ------------------------------------------------------------------ */
+var STORE_KEY = 'aikido-orangerie-kpi-v1';
+var LANG_KEY = 'aikido-orangerie-kpi-lang';
+var APP_ID = 'aikido-orangerie-kpi';
+
+var DEFAULT_SETTINGS = {
+  targets: { impressions: 50000, trialsYoung: 30, conversion: 30, newYoung: 9, retention: 70, costPerTrial: 35 },
+  baseline: '2027-01', start: '2027-02', end: '2027-12',
+  waves: [ { from: '2027-02-01', to: '2027-02-28' }, { from: '2027-08-30', to: '2027-10-03' } ],
+  z1: { done: false, date: '', deadline: '2027-01-31' }
+};
+
+var NUM_FIELDS = ['adSpend','impressions','registrations','trials','trialsYoung','newMembers','newMembersYoung','exits','activeEnd','activeEndYoung','retained','surveyAnswers','surveyStay'];
+var SOURCES = ['instagram','referral','university','google','flyer','meetup','other'];
+var PARENT = { trialsYoung: 'trials', newMembersYoung: 'newMembers', activeEndYoung: 'activeEnd', surveyStay: 'surveyAnswers' };
+var GROUPS = [
+  { key: 'ads', fields: ['adSpend','impressions'] },
+  { key: 'trials', fields: ['registrations','trials','trialsYoung'], sources: true },
+  { key: 'members', fields: ['newMembers','newMembersYoung','exits','activeEnd','activeEndYoung'], retention: true },
+  { key: 'survey', fields: ['surveyAnswers','surveyStay'] }
+];
+
+var MONTHS = {
+  de: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+  en: ['January','February','March','April','May','June','July','August','September','October','November','December']
+};
+var MONTHS_SHORT = {
+  de: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],
+  en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+};
+
+/* ------------------------------------------------------------------ *
+ *  Texte (Deutsch / Englisch)
+ * ------------------------------------------------------------------ */
+var T = {
+de: {
+  kicker: 'Aikido Orangerie · Marketingziele 2027',
+  title: 'KPI-Tracker',
+  help: 'Hilfe',
+  backup: 'Sichern',
+  more: 'Mehr',
+  enterMonth: 'Monat erfassen',
+  menuImport: 'Sicherung laden',
+  menuCsv: 'Als Excel-Tabelle (CSV) herunterladen',
+  menuPrint: 'Bericht drucken oder als PDF speichern',
+  menuSettings: 'Ziele und Zeitraum anpassen',
+  menuDemo: 'Beispieldaten ansehen',
+  menuDemoEnd: 'Beispieldaten ausblenden',
+  menuReset: 'Alle Daten löschen',
+  statusNone: 'Noch keine Monate erfasst.',
+  statusSome: 'Erfasst: {n} Monate, zuletzt {month}.', statusOne: 'Erfasst: 1 Monat ({month}).',
+  statusSaved: 'Zuletzt gespeichert am {date}.',
+  statusBackup: 'Letzte Sicherung: {date}.',
+  statusNoBackup: 'Noch keine Sicherung als Datei.',
+  statusDemo: 'Ansicht mit erfundenen Beispieldaten.',
+  goalsTitle: 'Ziele 2027',
+  goalsSub: 'Die sechs Ziele aus dem Marketingkonzept (Tabelle 2). Gezählt wird von {start} bis {end}.',
+  obsTitle: 'Weitere Kennzahlen',
+  obsSub: 'Ohne festen Zielwert. Sie zeigen, an welcher Stelle der Weg vom ersten Kontakt zur Mitgliedschaft hakt.',
+  chartsTitle: 'Entwicklung',
+  chartsSub: 'Fahren Sie mit der Maus über eine Grafik oder tippen Sie darauf, um die Werte eines Monats zu sehen.',
+  tableTitle: 'Alle erfassten Monate',
+  tableSub: 'Zum Korrigieren auf den Monat klicken.',
+  helpTitle: 'Hilfe',
+  // Hinweise
+  demoBanner: 'Sie sehen erfundene Beispieldaten. Ihre eigenen Daten sind davon nicht betroffen.',
+  demoEnd: 'Beispiel beenden',
+  demoNoEdit: 'In der Beispielansicht lässt sich nichts erfassen. Bitte zuerst das Beispiel beenden.',
+  storageBanner: 'Dieser Browser erlaubt kein Speichern (zum Beispiel im privaten Modus). Ihre Eingaben gehen beim Schliessen verloren. Bitte nach jeder Eingabe auf «Sichern» klicken oder einen normalen Browser-Tab verwenden.',
+  backupBanner: 'Ihre letzten Eingaben sind noch nicht als Datei gesichert.',
+  backupBannerSafari: 'Ihre letzten Eingaben sind noch nicht als Datei gesichert. In Safari ist das besonders wichtig, weil Safari gespeicherte Websitedaten löschen kann, wenn eine Seite längere Zeit nicht besucht wurde.',
+  backupNow: 'Jetzt sichern',
+  // Willkommen
+  welcomeTitle: 'Willkommen beim KPI-Tracker der Aikido Orangerie',
+  welcomeText: 'Der Tracker zeigt, ob die Massnahmen aus dem Marketingkonzept wirken. Ein Login braucht es nicht.',
+  step1: 'Einmal im Monat, in der ersten Woche, auf «Monat erfassen» klicken und die Zahlen des Vormonats eintragen. Das dauert rund 20 Minuten.',
+  step2: 'Kennzahlen und Grafiken berechnet der Tracker selbst und vergleicht sie mit den Zielen 2027.',
+  step3: 'Danach auf «Sichern» klicken. Die Daten liegen nur in diesem Browser auf diesem Gerät. Die Sicherungsdatei ist die Kopie für den Notfall oder für ein anderes Gerät.',
+  welcomeFirst: 'Ersten Monat erfassen',
+  welcomeDemo: 'Beispieldaten ansehen',
+  welcomeImport: 'Sicherung laden',
+  chartsEmpty: 'Sobald der erste Monat erfasst ist, erscheinen hier die Grafiken.',
+  // Status
+  st_reached: 'erreicht', st_ok: 'im Ziel', st_below: 'unter Ziel', st_above: 'über Ziel', st_open: 'offen',
+  st_nodata: 'noch keine Daten', st_overdue: 'überfällig', st_up: 'gestiegen', st_notup: 'nicht gestiegen',
+  // Kacheln
+  z1Title: 'Startseite auf Deutsch und Englisch',
+  z1Sub: 'Mit Kernbotschaft, Preisen, Zeiten, Ort und Anmeldung. Termin: {deadline}.',
+  z1Done: 'Erledigt', z1Open: 'Offen', z1DoneOn: 'Erledigt am {date}.',
+  z1Mark: 'Als erledigt markieren', z1Undo: 'Zurücksetzen',
+  z2Title: 'Einblendungen der Reels', z2Sub: 'von mind. {target} in beiden Kampagnenwellen',
+  z3Title: 'Probetrainings von 18- bis 26-Jährigen', z3Sub: 'von mind. {target}, {start} bis {end}',
+  z4Title: 'Umwandlung in Mitgliedschaften', z4Sub: 'Neumitglieder: {n} aus {p} Probetrainings (18 bis 26 Jahre)', z4Meter: '{n} von mind. {target} Neumitgliedern', z4Target: 'Ziel mind. {pct}',
+  z5Title: 'Bindung nach drei Monaten', z5Sub: '{r} von {s} Neumitgliedern trainieren drei Monate nach dem Eintritt noch', z5Target: 'Ziel mind. {pct}', z5First: 'Erste Auswertung im {month} (Neumitglieder aus dem {cohort})',
+  z6Title: 'Werbekosten pro Probetraining', z6Sub: 'Werbeausgaben {spend}, Probetrainings über Instagram oder Google: {n}', z6Target: 'Ziel max. {chf}', z6NoTrials: '{spend} ausgegeben, noch kein Probetraining über Instagram oder Google',
+  wave: 'Welle {n}',
+  remaining: 'noch {n}',
+  ofTarget: '{pct} des Ziels',
+  obsReg: 'Anmeldungen zum Probetraining', obsRegSub: '{start} bis {end}',
+  obsShow: 'Erscheinungsquote', obsShowSub: '{t} von {r} Angemeldeten kamen ins Probetraining',
+  obsShare: 'Anteil 18- bis 26-Jähriger an den Mitgliedern', obsShareSub: '{m0}: {v0}, {m1}: {v1}', obsShareNeed: 'Braucht den Bestand im {m0} und in einem späteren Monat',
+  obsStay: 'Bleibeabsicht (Kurzumfrage)', obsStaySub: '{y} von {n} Antworten «wahrscheinlich noch dabei»',
+  // Grafiken
+  c1Title: 'Probetrainings pro Monat', c1Sub: 'Personen beim ersten Training. Graue Flächen: Kampagnenwellen.',
+  c2Title: 'Fortschritt bei Z3 und Z4', c2Sub: 'Seit {start} zusammengezählt, nur 18- bis 26-Jährige.',
+  c3Title: 'Aktive Mitglieder am Monatsende', c3Sub: 'Gesamtbestand und davon 18 bis 26 Jahre.',
+  c4Title: 'Herkunft der Probetrainings', c4Sub: 'Anteil je Kanal, {start} bis {end}.',
+  c5Title: 'Einblendungen der Reels pro Monat', c5Sub: 'Aus dem Meta-Werbeanzeigenmanager. Graue Flächen: Kampagnenwellen.',
+  c6Title: 'Werbekosten pro Probetraining', c6Sub: 'In CHF: Werbeausgaben geteilt durch Probetrainings über Instagram oder Google.',
+  c7Title: 'Bindung der Neumitglieder', c7Sub: 'Wer trainiert drei Monate nach dem Eintritt noch?',
+  lgYoung: '18 bis 26 Jahre', lgOther: 'andere Altersgruppen', lgWave: 'Kampagnenwelle',
+  lgTrialsCum: 'Probetrainings 18 bis 26', lgNewCum: 'Neumitglieder 18 bis 26', lgTotal: 'aktiv gesamt', lgActiveYoung: 'davon 18 bis 26',
+  lgImpr: 'Einblendungen', lgCost: 'Kosten pro Probetraining', lgTarget: 'Zielwert',
+  refTrials: 'Ziel Z3: {n}', refNew: 'Ziel Z4: {n}', refCost: 'Ziel Z6: max. {chf}',
+  ttTrials: 'Probetrainings gesamt', ttReg: 'Anmeldungen', ttShow: 'Erscheinungsquote', ttConv: 'Umwandlungsquote bisher',
+  ttShare: 'Anteil 18 bis 26', ttCum: 'seit {start} zusammen', ttSpend: 'Werbeausgaben', ttPaid: 'Probetrainings über Instagram oder Google',
+  ttNoPaid: 'keine Probetrainings über Instagram oder Google', ttCount: 'Probetrainings',
+  showTable: 'Als Tabelle', showChart: 'Als Grafik',
+  noData: 'Noch keine Daten für diese Grafik.',
+  cohortRow: '{cohort} → {check}', cohortOpen: 'Prüfung {check}', cohortNum: '{r} von {s}',
+  cohortNone: 'Noch keine Neumitglieder erfasst. Die erste Auswertung ist drei Monate nach dem ersten Eintritt möglich.',
+  stayLine: 'Kurzumfrage: {y} von {n} Antworten «wahrscheinlich noch dabei» ({pct}).',
+  targetTick: 'Ziel {pct}',
+  // Tabelle
+  thMonth: 'Monat', thSpend: 'Werbeausgaben CHF', thImpr: 'Einblendungen', thReg: 'Anmeldungen', thTrials: 'Probetrainings', thTrialsYoung: 'davon 18–26',
+  thSrc: 'Herkunft', thNew: 'Neumitglieder', thNewYoung: 'davon 18–26', thExits: 'Austritte', thActive: 'Aktive Mitglieder', thActiveYoung: 'davon 18–26',
+  thRetained: 'Noch aktiv nach 3 Monaten', thSurvey: 'Kurzumfrage', thNote: 'Notiz', thEdit: '', edit: 'Bearbeiten',
+  thShare: 'Anteil 18–26', thShow: 'Erscheinungsquote', thCost: 'Kosten pro Probetraining', thPaid: 'über Instagram/Google', thCum: 'zusammen',
+  thChannel: 'Kanal', thCount: 'Probetrainings', thShareCol: 'Anteil', thCohort: 'Eintrittsmonat', thCheck: 'geprüft im', thRate: 'Quote',
+  tableEmpty: 'Noch keine Monate erfasst.',
+  // Formular
+  entryTitle: 'Monat erfassen', entrySub: 'Alle Felder sind freiwillig. Leer lassen, was nicht bekannt ist. Bitte keine Namen eintragen.',
+  month: 'Monat', monthHas: 'bereits erfasst', monthEditing: 'Dieser Monat ist schon erfasst. Änderungen überschreiben die bisherigen Zahlen.',
+  g_ads: '1 Werbung', g_trials: '2 Probetrainings', g_members: '3 Mitglieder', g_survey: '4 Kurzumfrage (freiwillig)',
+  srcTitle: 'Wie haben sie von uns erfahren?', srcHint: 'Anzahl Probetrainings je Kanal, gemäss der Frage im Anmeldeformular oder beim ersten Training.',
+  srcSum: 'Summe der Kanäle: {s}, Probetrainings: {t}', srcMismatch: 'Die Summe weicht von der Zahl der Probetrainings ab. Das ist erlaubt, aber bitte kurz prüfen.',
+  f_adSpend: 'Werbeausgaben in CHF', h_adSpend: 'Meta und Google zusammen, für diesen Monat',
+  f_impressions: 'Einblendungen der Reels', h_impressions: 'Meta-Werbeanzeigenmanager, Spalte «Impressionen»',
+  f_registrations: 'Anmeldungen zum Probetraining', h_registrations: 'über das Formular oder per E-Mail',
+  f_trials: 'Probetrainings', h_trials: 'Personen, die zum ersten Mal mittrainiert haben (Präsenzliste)',
+  f_trialsYoung: 'davon 18 bis 26 Jahre', h_trialsYoung: '',
+  f_newMembers: 'Neue Mitglieder', h_newMembers: 'Eintritte in diesem Monat',
+  f_newMembersYoung: 'davon 18 bis 26 Jahre', h_newMembersYoung: '',
+  f_exits: 'Austritte', h_exits: 'Mitglieder, die in diesem Monat aufgehört haben',
+  f_activeEnd: 'Aktive Mitglieder am Monatsende', h_activeEnd: 'gemäss Mitgliederliste, ohne Personen in einer Pause',
+  f_activeEndYoung: 'davon 18 bis 26 Jahre', h_activeEndYoung: '',
+  f_surveyAnswers: 'Antworten in der Kurzumfrage', h_surveyAnswers: 'nach vier Wochen oder nach drei Monaten',
+  f_surveyStay: 'davon «wahrscheinlich noch dabei»', h_surveyStay: 'Frage: «Wie wahrscheinlich trainierst du in drei Monaten noch bei uns?»',
+  f_retained: 'Eintritte im {cohort}: {n}. Wie viele davon trainieren Ende {month} noch?',
+  h_retained: 'für das Ziel Z5 (Bindung nach drei Monaten)',
+  retainedNone: 'Im {cohort} sind keine Neumitglieder erfasst. Für die Bindung gibt es diesen Monat nichts einzutragen.',
+  retainedUnknown: 'Für den {cohort} ist die Zahl der Neumitglieder noch nicht erfasst. Wird sie nachgetragen, erscheint hier die Frage zur Bindung.',
+  suggest: 'Vorschlag: {v} (Vormonat {prev}, plus {n} neu, minus {e} ausgetreten)', suggestUse: 'übernehmen',
+  noteLabel: 'Notiz (freiwillig)', noteHint: 'zum Beispiel «Bring-a-Friend-Abend am 4. März». Bitte keine Namen.',
+  save: 'Speichern', cancel: 'Abbrechen', del: 'Monat löschen', close: 'Schliessen',
+  errNum: 'Bitte eine Zahl ab 0 eingeben.', errInt: 'Bitte eine ganze Zahl eingeben.', errParent: 'Darf nicht grösser sein als «{p}».', errCohort: 'Darf nicht grösser sein als {n}.',
+  saved: '{month} gespeichert.', savedEmpty: 'Keine Zahlen eingetragen, nichts gespeichert.', deleted: '{month} gelöscht.',
+  delTitle: '{month} löschen?', delText: 'Alle Zahlen dieses Monats werden entfernt.',
+  // Sichern / Laden
+  backupDone: 'Sicherung heruntergeladen. Bitte die Datei an einem sicheren Ort ablegen.',
+  backupDemo: 'Beispieldaten werden nicht gesichert.',
+  importTitle: 'Sicherung laden?', importText: 'Die Datei enthält {n} Monate (gesichert am {date}). Die Daten in diesem Browser werden dadurch ersetzt.',
+  importLoad: 'Laden und ersetzen', importDone: 'Sicherung geladen: {n} Monate.', importErr: 'Diese Datei ist keine gültige Sicherung des KPI-Trackers.',
+  csvDone: 'Tabelle heruntergeladen.',
+  resetTitle: 'Alle Daten löschen?', resetText: 'Alle erfassten Monate und Einstellungen in diesem Browser werden gelöscht. Das lässt sich nur mit einer Sicherungsdatei rückgängig machen.', resetBtn: 'Alles löschen', resetDone: 'Alle Daten gelöscht.',
+  // Einstellungen
+  settingsTitle: 'Ziele und Zeitraum', settingsSub: 'Die Zielwerte stammen aus dem Marketingkonzept. Erweist sich ein Ziel als unrealistisch, lässt es sich hier anpassen.',
+  s_targets: 'Zielwerte', s_period: 'Zeitraum', s_waves: 'Kampagnenwellen',
+  s_impressions: 'Z2 Einblendungen (mind.)', s_trialsYoung: 'Z3 Probetrainings 18–26 (mind.)', s_conversion: 'Z4 Umwandlungsquote in % (mind.)', s_newYoung: 'Z4 Neumitglieder 18–26 (mind.)', s_retention: 'Z5 Bindung nach 3 Monaten in % (mind.)', s_costPerTrial: 'Z6 Werbekosten pro Probetraining in CHF (max.)',
+  s_baseline: 'Ausgangsmonat für den Bestand', s_start: 'Ziele zählen ab', s_end: 'bis und mit', s_z1deadline: 'Termin für Z1',
+  s_waveFrom: 'Welle {n} von', s_waveTo: 'bis',
+  s_errPeriod: 'Der Beginn muss vor dem Ende liegen, und der Ausgangsmonat vor dem Beginn.',
+  settingsSaved: 'Einstellungen gespeichert.', reset: 'Standardwerte',
+  // Hilfe
+  helpWhere: 'Wo finde ich die Zahlen?',
+  helpWhereList: [
+    'Werbeausgaben und Einblendungen: im Meta-Werbeanzeigenmanager (Zeitraum auf den Monat stellen, Spalten «Ausgegebener Betrag» und «Impressionen»). Die Kosten der Google-Anzeigen stehen in Google Ads unter «Kampagnen». Die Ausgaben beider Plattformen zusammenzählen.',
+    'Anmeldungen: Anzahl Anmeldungen über das Formular auf der Website oder per E-Mail.',
+    'Probetrainings und Herkunft: Präsenzliste der Trainerin und die Frage «Wie hast du von uns erfahren?» im Anmeldeformular oder beim ersten Training.',
+    'Neumitglieder, Austritte und Bestand: Mitgliederliste mit Eintrittsdatum und Altersgruppe.',
+    'Kurzumfrage: Auswertung des QR-Fragebogens nach vier Wochen und nach drei Monaten.'
+  ],
+  helpCalc: 'Wie rechnet der Tracker?',
+  helpCalcList: [
+    'Z2 Einblendungen, Z3 Probetrainings und Z4 Neumitglieder werden ab Februar zusammengezählt.',
+    'Umwandlungsquote: Neumitglieder von 18 bis 26 Jahren geteilt durch Probetrainings von 18- bis 26-Jährigen.',
+    'Bindungsquote: Neumitglieder, die drei Monate nach dem Eintritt noch trainieren, geteilt durch alle Neumitglieder dieser Monate.',
+    'Werbekosten pro Probetraining: Werbeausgaben geteilt durch Probetrainings mit Herkunft Instagram oder «Google und Website». Für jede Welle zählen die Monate, in welche die Welle fällt.',
+    'Erscheinungsquote: Probetrainings geteilt durch Anmeldungen.',
+    'Anteil 18- bis 26-Jähriger: aktive Mitglieder von 18 bis 26 Jahren geteilt durch alle aktiven Mitglieder am Monatsende, verglichen mit dem Ausgangsmonat.'
+  ],
+  helpData: 'Wo sind meine Daten?',
+  helpDataText: [
+    'Die Zahlen werden nur in diesem Browser auf diesem Gerät gespeichert und nirgends hin gesendet. Es braucht kein Konto und kein Login.',
+    'Damit nichts verloren geht, nach jeder Eingabe auf «Sichern» klicken. So entsteht eine kleine Datei, die sich mit «Mehr» → «Sicherung laden» auf jedem Gerät wieder einlesen lässt. Wer die Daten im Browser löscht oder ein anderes Gerät nutzt, braucht diese Datei.',
+    'Der Tracker enthält nur Anzahlen und keine Namen. Bitte auch in den Notizen keine Namen eintragen.'
+  ],
+  helpRules: 'Was tun, wenn ein Ziel verfehlt wird?',
+  helpRulesList: [
+    'Viele Einblendungen, aber wenige Anmeldungen: Startseite und Formular prüfen, Video und Preise weiter nach oben (M3, M6, M8).',
+    'Viele Anmeldungen, aber viele erscheinen nicht: Erinnerung am Vortag, Begleitung durch einen Götti, Einladung zu zweit (M12, M13, M15).',
+    'Viele Probetrainings, aber wenige Mitgliedschaften: Rückmeldungen einholen, Kernbotschaft und Ablauf des ersten Trainings prüfen (M15).',
+    'Neumitglieder hören in den ersten drei Monaten auf: Einsteigerblock, Lernkarte und Göttis stärken, Pausenoption anbieten (M1, M2, M5, M13).',
+    'Ein Kanal bringt kaum Probetrainings: Zeit und Reserve zum wirksamsten Kanal verschieben.',
+    'Werbekosten pro Probetraining über dem Ziel: andere Reels testen, Alter und Gebiet prüfen oder Budget zur Präsenz an Hochschulen verschieben.'
+  ],
+  footer: 'Erstellt von einer Projektgruppe der Hochschule Luzern (HSLU) für das Marketingkonzept 2027 der Aikido Orangerie. Die Massnahmen M1 bis M18 und die Ziele Z1 bis Z6 sind im Konzept beschrieben. Version 1.0, Dezember 2026.',
+  printHead: 'KPI-Bericht Aikido Orangerie, Stand {date}',
+  srcName: { instagram: 'Instagram', referral: 'Empfehlung', university: 'Hochschule', google: 'Google und Website', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
+  srcLong: { instagram: 'Instagram', referral: 'Empfehlung (Freunde, Mitglieder)', university: 'Hochschule (Auftritt, Hochschulsport, Verein)', google: 'Google und Website', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
+  csvName: 'aikido-orangerie-kpi', backupName: 'aikido-orangerie-kpi-sicherung'
+},
+en: {
+  kicker: 'Aikido Orangerie · Marketing goals 2027',
+  title: 'KPI tracker',
+  help: 'Help',
+  backup: 'Back up',
+  more: 'More',
+  enterMonth: 'Enter a month',
+  menuImport: 'Load a backup',
+  menuCsv: 'Download as spreadsheet (CSV)',
+  menuPrint: 'Print report or save as PDF',
+  menuSettings: 'Adjust goals and period',
+  menuDemo: 'View sample data',
+  menuDemoEnd: 'Hide sample data',
+  menuReset: 'Delete all data',
+  statusNone: 'No months entered yet.',
+  statusSome: 'Entered: {n} months, latest {month}.', statusOne: 'Entered: 1 month ({month}).',
+  statusSaved: 'Last saved on {date}.',
+  statusBackup: 'Last backup: {date}.',
+  statusNoBackup: 'No backup file yet.',
+  statusDemo: 'Showing made-up sample data.',
+  goalsTitle: 'Goals 2027',
+  goalsSub: 'The six goals of the marketing concept (Table 2). Counted from {start} to {end}.',
+  obsTitle: 'More indicators',
+  obsSub: 'No fixed target. They show where the path from first contact to membership gets stuck.',
+  chartsTitle: 'Trends',
+  chartsSub: 'Hover over a chart or tap it to see the values for a month.',
+  tableTitle: 'All months entered',
+  tableSub: 'Click a month to correct it.',
+  helpTitle: 'Help',
+  demoBanner: 'You are looking at made-up sample data. Your own data is not affected.',
+  demoEnd: 'Close sample',
+  demoNoEdit: 'Nothing can be entered in the sample view. Please close the sample first.',
+  storageBanner: 'This browser does not allow saving (for example in private mode). Your entries will be lost when you close it. Please click “Back up” after every entry or use a normal browser tab.',
+  backupBanner: 'Your latest entries have not been backed up to a file yet.',
+  backupBannerSafari: 'Your latest entries have not been backed up to a file yet. This matters in Safari in particular, because Safari may delete stored website data when a page has not been visited for a while.',
+  backupNow: 'Back up now',
+  welcomeTitle: 'Welcome to the Aikido Orangerie KPI tracker',
+  welcomeText: 'The tracker shows whether the measures from the marketing concept work. No login is needed.',
+  step1: 'Once a month, in the first week, click “Enter a month” and enter the figures for the previous month. This takes about 20 minutes.',
+  step2: 'The tracker calculates the indicators and charts itself and compares them with the 2027 goals.',
+  step3: 'Then click “Back up”. The data is stored only in this browser on this device. The backup file is your copy for emergencies or for another device.',
+  welcomeFirst: 'Enter the first month',
+  welcomeDemo: 'View sample data',
+  welcomeImport: 'Load a backup',
+  chartsEmpty: 'The charts appear here as soon as the first month has been entered.',
+  st_reached: 'reached', st_ok: 'on target', st_below: 'below target', st_above: 'above target', st_open: 'open',
+  st_nodata: 'no data yet', st_overdue: 'overdue', st_up: 'increased', st_notup: 'not increased',
+  z1Title: 'Homepage in German and English',
+  z1Sub: 'With key message, prices, times, location and sign-up. Due: {deadline}.',
+  z1Done: 'Done', z1Open: 'Open', z1DoneOn: 'Done on {date}.',
+  z1Mark: 'Mark as done', z1Undo: 'Undo',
+  z2Title: 'Reel impressions', z2Sub: 'of at least {target} across both campaign waves',
+  z3Title: 'Trial sessions, ages 18 to 26', z3Sub: 'of at least {target}, {start} to {end}',
+  z4Title: 'Conversion to membership', z4Sub: 'New members: {n} from {p} trial sessions (ages 18 to 26)', z4Meter: '{n} of at least {target} new members', z4Target: 'Target: at least {pct}',
+  z5Title: 'Retention after three months', z5Sub: '{r} of {s} new members still train three months after joining', z5Target: 'Target: at least {pct}', z5First: 'First check in {month} (new members from {cohort})',
+  z6Title: 'Ad cost per trial session', z6Sub: 'Ad spend {spend}, trial sessions via Instagram or Google: {n}', z6Target: 'Target: at most {chf}', z6NoTrials: '{spend} spent, no trial session via Instagram or Google yet',
+  wave: 'Wave {n}',
+  remaining: '{n} to go',
+  ofTarget: '{pct} of target',
+  obsReg: 'Sign-ups for a trial session', obsRegSub: '{start} to {end}',
+  obsShow: 'Show-up rate', obsShowSub: '{t} of {r} sign-ups came to the trial session',
+  obsShare: 'Share of members aged 18 to 26', obsShareSub: '{m0}: {v0}, {m1}: {v1}', obsShareNeed: 'Needs the member count for {m0} and a later month',
+  obsStay: 'Intention to stay (short survey)', obsStaySub: '{y} of {n} answers “probably still with us”',
+  c1Title: 'Trial sessions per month', c1Sub: 'People at their first session. Grey areas: campaign waves.',
+  c2Title: 'Progress on Z3 and Z4', c2Sub: 'Cumulative since {start}, ages 18 to 26 only.',
+  c3Title: 'Active members at month end', c3Sub: 'All members and those aged 18 to 26.',
+  c4Title: 'Where trial participants came from', c4Sub: 'Share per channel, {start} to {end}.',
+  c5Title: 'Reel impressions per month', c5Sub: 'From Meta Ads Manager. Grey areas: campaign waves.',
+  c6Title: 'Ad cost per trial session', c6Sub: 'In CHF: ad spend divided by trial sessions via Instagram or Google.',
+  c7Title: 'Retention of new members', c7Sub: 'Who still trains three months after joining?',
+  lgYoung: 'aged 18 to 26', lgOther: 'other ages', lgWave: 'campaign wave',
+  lgTrialsCum: 'Trial sessions 18 to 26', lgNewCum: 'New members 18 to 26', lgTotal: 'all active', lgActiveYoung: 'of which 18 to 26',
+  lgImpr: 'Impressions', lgCost: 'Cost per trial session', lgTarget: 'Target',
+  refTrials: 'Goal Z3: {n}', refNew: 'Goal Z4: {n}', refCost: 'Goal Z6: max. {chf}',
+  ttTrials: 'Trial sessions in total', ttReg: 'Sign-ups', ttShow: 'Show-up rate', ttConv: 'Conversion so far',
+  ttShare: 'Share 18 to 26', ttCum: 'total since {start}', ttSpend: 'Ad spend', ttPaid: 'Trial sessions via Instagram or Google',
+  ttNoPaid: 'no trial session via Instagram or Google', ttCount: 'trial sessions',
+  showTable: 'As table', showChart: 'As chart',
+  noData: 'No data for this chart yet.',
+  cohortRow: '{cohort} → {check}', cohortOpen: 'check {check}', cohortNum: '{r} of {s}',
+  cohortNone: 'No new members entered yet. The first check is possible three months after the first new member joins.',
+  stayLine: 'Short survey: {y} of {n} answers “probably still with us” ({pct}).',
+  targetTick: 'Target {pct}',
+  thMonth: 'Month', thSpend: 'Ad spend CHF', thImpr: 'Impressions', thReg: 'Sign-ups', thTrials: 'Trial sessions', thTrialsYoung: 'of which 18–26',
+  thSrc: 'Channel', thNew: 'New members', thNewYoung: 'of which 18–26', thExits: 'Left', thActive: 'Active members', thActiveYoung: 'of which 18–26',
+  thRetained: 'Still active after 3 months', thSurvey: 'Short survey', thNote: 'Note', thEdit: '', edit: 'Edit',
+  thShare: 'Share 18–26', thShow: 'Show-up rate', thCost: 'Cost per trial session', thPaid: 'via Instagram/Google', thCum: 'cumulative',
+  thChannel: 'Channel', thCount: 'Trial sessions', thShareCol: 'Share', thCohort: 'Month joined', thCheck: 'checked in', thRate: 'Rate',
+  tableEmpty: 'No months entered yet.',
+  entryTitle: 'Enter a month', entrySub: 'All fields are optional. Leave a field empty if you do not know the figure. Please do not enter names.',
+  month: 'Month', monthHas: 'already entered', monthEditing: 'This month has already been entered. Changes replace the previous figures.',
+  g_ads: '1 Advertising', g_trials: '2 Trial sessions', g_members: '3 Members', g_survey: '4 Short survey (optional)',
+  srcTitle: 'How did they hear about us?', srcHint: 'Number of trial sessions per channel, based on the question in the sign-up form or at the first session.',
+  srcSum: 'Sum of channels: {s}, trial sessions: {t}', srcMismatch: 'The sum differs from the number of trial sessions. That is allowed, but please check.',
+  f_adSpend: 'Ad spend in CHF', h_adSpend: 'Meta and Google combined, for this month',
+  f_impressions: 'Reel impressions', h_impressions: 'Meta Ads Manager, column “Impressions”',
+  f_registrations: 'Sign-ups for a trial session', h_registrations: 'via the form or by e-mail',
+  f_trials: 'Trial sessions', h_trials: 'people who trained with us for the first time (attendance list)',
+  f_trialsYoung: 'of which aged 18 to 26', h_trialsYoung: '',
+  f_newMembers: 'New members', h_newMembers: 'joined this month',
+  f_newMembersYoung: 'of which aged 18 to 26', h_newMembersYoung: '',
+  f_exits: 'Members who left', h_exits: 'stopped training this month',
+  f_activeEnd: 'Active members at month end', h_activeEnd: 'from the member list, excluding people on a break',
+  f_activeEndYoung: 'of which aged 18 to 26', h_activeEndYoung: '',
+  f_surveyAnswers: 'Responses to the short survey', h_surveyAnswers: 'after four weeks or after three months',
+  f_surveyStay: 'of which “probably still with us”', h_surveyStay: 'question: “How likely are you to still train with us in three months?”',
+  f_retained: 'New members in {cohort}: {n}. How many of them still train at the end of {month}?',
+  h_retained: 'for goal Z5 (retention after three months)',
+  retainedNone: 'No new members were entered for {cohort}. There is nothing to enter for retention this month.',
+  retainedUnknown: 'The number of new members for {cohort} has not been entered yet. Once it is, the retention question appears here.',
+  suggest: 'Suggestion: {v} (last month {prev}, plus {n} new, minus {e} left)', suggestUse: 'use',
+  noteLabel: 'Note (optional)', noteHint: 'for example “Bring-a-friend evening on 4 March”. Please no names.',
+  save: 'Save', cancel: 'Cancel', del: 'Delete month', close: 'Close',
+  errNum: 'Please enter a number of 0 or more.', errInt: 'Please enter a whole number.', errParent: 'Cannot be larger than “{p}”.', errCohort: 'Cannot be larger than {n}.',
+  saved: '{month} saved.', savedEmpty: 'No figures entered, nothing saved.', deleted: '{month} deleted.',
+  delTitle: 'Delete {month}?', delText: 'All figures for this month will be removed.',
+  backupDone: 'Backup downloaded. Please keep the file in a safe place.',
+  backupDemo: 'Sample data is not backed up.',
+  importTitle: 'Load backup?', importText: 'The file contains {n} months (backed up on {date}). It will replace the data in this browser.',
+  importLoad: 'Load and replace', importDone: 'Backup loaded: {n} months.', importErr: 'This file is not a valid KPI tracker backup.',
+  csvDone: 'Spreadsheet downloaded.',
+  resetTitle: 'Delete all data?', resetText: 'All months and settings in this browser will be deleted. Only a backup file can undo this.', resetBtn: 'Delete everything', resetDone: 'All data deleted.',
+  settingsTitle: 'Goals and period', settingsSub: 'The targets come from the marketing concept. If a goal turns out to be unrealistic, adjust it here.',
+  s_targets: 'Targets', s_period: 'Period', s_waves: 'Campaign waves',
+  s_impressions: 'Z2 impressions (min.)', s_trialsYoung: 'Z3 trial sessions 18–26 (min.)', s_conversion: 'Z4 conversion rate in % (min.)', s_newYoung: 'Z4 new members 18–26 (min.)', s_retention: 'Z5 retention after 3 months in % (min.)', s_costPerTrial: 'Z6 ad cost per trial session in CHF (max.)',
+  s_baseline: 'Baseline month for members', s_start: 'Goals count from', s_end: 'up to and including', s_z1deadline: 'Due date for Z1',
+  s_waveFrom: 'Wave {n} from', s_waveTo: 'to',
+  s_errPeriod: 'The start must come before the end, and the baseline month before the start.',
+  settingsSaved: 'Settings saved.', reset: 'Defaults',
+  helpWhere: 'Where do I find the figures?',
+  helpWhereList: [
+    'Ad spend and impressions: in Meta Ads Manager (set the date range to the month, columns “Amount spent” and “Impressions”). The cost of the Google ads is in Google Ads under “Campaigns”. Add up the spend of both platforms.',
+    'Sign-ups: number of sign-ups via the website form or by e-mail.',
+    'Trial sessions and channels: the trainer’s attendance list and the question “How did you hear about us?” in the sign-up form or at the first session.',
+    'New members, members who left and member count: member list with joining date and age group.',
+    'Short survey: results of the QR questionnaire after four weeks and after three months.'
+  ],
+  helpCalc: 'How does the tracker calculate?',
+  helpCalcList: [
+    'Z2 impressions, Z3 trial sessions and Z4 new members are added up from February.',
+    'Conversion rate: new members aged 18 to 26 divided by trial sessions of people aged 18 to 26.',
+    'Retention rate: new members who still train three months after joining, divided by all new members of those months.',
+    'Ad cost per trial session: ad spend divided by trial sessions from Instagram or “Google and website”. For each wave, the months the wave falls into are counted.',
+    'Show-up rate: trial sessions divided by sign-ups.',
+    'Share of members aged 18 to 26: active members aged 18 to 26 divided by all active members at month end, compared with the baseline month.'
+  ],
+  helpData: 'Where is my data?',
+  helpDataText: [
+    'The figures are stored only in this browser on this device and are not sent anywhere. No account and no login are needed.',
+    'To avoid losing anything, click “Back up” after every entry. This creates a small file that can be loaded on any device via “More” → “Load a backup”. Anyone who clears the browser data or uses another device needs this file.',
+    'The tracker contains counts only and no names. Please do not enter names in the notes either.'
+  ],
+  helpRules: 'What to do if a goal is missed?',
+  helpRulesList: [
+    'Many impressions but few sign-ups: check the homepage and the form, move the video and prices further up (M3, M6, M8).',
+    'Many sign-ups but many do not show up: reminder the day before, a buddy (“Götti”) to accompany newcomers, invite people to come in pairs (M12, M13, M15).',
+    'Many trial sessions but few memberships: ask for feedback, check the key message and the flow of the first session (M15).',
+    'New members stop within three months: strengthen the beginners’ block, learning card and buddies, offer a break option (M1, M2, M5, M13).',
+    'A channel brings hardly any trial sessions: move time and the reserve budget to the most effective channel.',
+    'Ad cost per trial session above target: test other Reels, check age and area targeting, or move budget to university visits.'
+  ],
+  footer: 'Created by a project group of Lucerne University of Applied Sciences and Arts (HSLU) for the 2027 marketing concept of Aikido Orangerie. Measures M1 to M18 and goals Z1 to Z6 are described in the concept. Version 1.0, December 2026.',
+  printHead: 'KPI report Aikido Orangerie, as of {date}',
+  srcName: { instagram: 'Instagram', referral: 'Recommendation', university: 'University', google: 'Google and website', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
+  srcLong: { instagram: 'Instagram', referral: 'Recommendation (friends, members)', university: 'University (visit, university sports, club)', google: 'Google and website', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
+  csvName: 'aikido-orangerie-kpi', backupName: 'aikido-orangerie-kpi-backup'
+}
+};
+
+/* Beispieldaten (erfunden) */
+var DEMO_ENTRIES = {
+  '2027-01': { adSpend: 0, impressions: 0, registrations: 2, trials: 1, trialsYoung: 0, src: { meetup: 1 }, newMembers: 0, newMembersYoung: 0, exits: 0, activeEnd: 21, activeEndYoung: 4 },
+  '2027-02': { adSpend: 170, impressions: 15800, registrations: 11, trials: 8, trialsYoung: 5, src: { instagram: 3, referral: 2, university: 1, google: 1, meetup: 1 }, newMembers: 1, newMembersYoung: 1, exits: 1, activeEnd: 21, activeEndYoung: 5 },
+  '2027-03': { adSpend: 0, impressions: 0, registrations: 7, trials: 6, trialsYoung: 4, src: { referral: 3, university: 1, instagram: 1, meetup: 1 }, newMembers: 3, newMembersYoung: 2, exits: 0, activeEnd: 24, activeEndYoung: 7, note: 'Bring-a-Friend-Abend am 4. März' },
+  '2027-04': { adSpend: 0, impressions: 0, registrations: 3, trials: 2, trialsYoung: 1, src: { google: 1, meetup: 1 }, newMembers: 2, newMembersYoung: 1, exits: 1, activeEnd: 25, activeEndYoung: 8, surveyAnswers: 3, surveyStay: 2 },
+  '2027-05': { adSpend: 0, impressions: 0, registrations: 2, trials: 2, trialsYoung: 1, src: { referral: 1, other: 1 }, newMembers: 1, newMembersYoung: 0, exits: 0, activeEnd: 26, activeEndYoung: 8, retained: 1 },
+  '2027-06': { adSpend: 0, impressions: 0, registrations: 2, trials: 1, trialsYoung: 1, src: { instagram: 1 }, newMembers: 0, newMembersYoung: 0, exits: 1, activeEnd: 25, activeEndYoung: 8, retained: 2, surveyAnswers: 2, surveyStay: 2 },
+  '2027-07': { adSpend: 0, impressions: 0, registrations: 1, trials: 1, trialsYoung: 0, src: { meetup: 1 }, newMembers: 0, newMembersYoung: 0, exits: 1, activeEnd: 24, activeEndYoung: 8, retained: 1 },
+  '2027-08': { adSpend: 13, impressions: 2300, registrations: 3, trials: 2, trialsYoung: 2, src: { instagram: 1, university: 1 }, newMembers: 1, newMembersYoung: 1, exits: 0, activeEnd: 25, activeEndYoung: 9, retained: 1 },
+  '2027-09': { adSpend: 268, impressions: 26900, registrations: 16, trials: 12, trialsYoung: 8, src: { instagram: 5, university: 3, referral: 2, google: 1, flyer: 1 }, newMembers: 3, newMembersYoung: 3, exits: 1, activeEnd: 27, activeEndYoung: 12, note: 'Bring-a-Friend-Abend am 30. September' },
+  '2027-10': { adSpend: 39, impressions: 6200, registrations: 8, trials: 7, trialsYoung: 5, src: { referral: 2, instagram: 2, university: 1, google: 1, meetup: 1 }, newMembers: 3, newMembersYoung: 2, exits: 0, activeEnd: 30, activeEndYoung: 14, surveyAnswers: 5, surveyStay: 4 },
+  '2027-11': { adSpend: 0, impressions: 0, registrations: 3, trials: 3, trialsYoung: 1, src: { referral: 1, google: 1, other: 1 }, newMembers: 1, newMembersYoung: 1, exits: 1, activeEnd: 30, activeEndYoung: 14, retained: 1 }
+};
+
+/* ------------------------------------------------------------------ *
+ *  Hilfsfunktionen
+ * ------------------------------------------------------------------ */
+function $(sel, root) { return (root || document).querySelector(sel); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function isNum(v) { return typeof v === 'number' && isFinite(v); }
+
+var lang = 'de';
+function t(key, vars) {
+  var s = (T[lang] && T[lang][key] != null) ? T[lang][key] : (T.de[key] != null ? T.de[key] : key);
+  if (typeof s === 'string' && vars) {
+    s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+  }
+  return s;
+}
+
+function H(tag, attrs, children) {
+  var el = document.createElement(tag);
+  if (attrs) {
+    Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k === 'style') el.setAttribute('style', v);
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    });
+  }
+  if (children != null) {
+    [].concat(children).forEach(function (c) {
+      if (c == null || c === false) return;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+  }
+  return el;
+}
+var SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent, text) {
+  var el = document.createElementNS(SVGNS, tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] != null) el.setAttribute(k, attrs[k]); });
+  if (text != null) el.textContent = text;
+  if (parent) parent.appendChild(el);
+  return el;
+}
+
+/* Monate */
+function ym(y, m) { return y + '-' + (m < 10 ? '0' : '') + m; }
+function ymParts(s) { var p = s.split('-'); return { y: +p[0], m: +p[1] }; }
+function addMonths(s, n) { var p = ymParts(s); var k = p.y * 12 + (p.m - 1) + n; return ym(Math.floor(k / 12), (k % 12) + 1); }
+function monthDiff(a, b) { var A = ymParts(a), B = ymParts(b); return (B.y - A.y) * 12 + (B.m - A.m); }
+function monthsBetween(a, b) { var out = []; if (!a || !b || a > b) return out; for (var s = a; s <= b && out.length < 240; s = addMonths(s, 1)) out.push(s); return out; }
+function monthName(s, withYear) { var p = ymParts(s); return MONTHS[lang][p.m - 1] + (withYear === false ? '' : ' ' + p.y); }
+function monthShort(s) { return MONTHS_SHORT[lang][ymParts(s).m - 1]; }
+function todayYM() { var d = new Date(); return ym(d.getFullYear(), d.getMonth() + 1); }
+function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function daysInMonth(s) { var p = ymParts(s); return new Date(p.y, p.m, 0).getDate(); }
+function fmtDateISO(iso) {
+  if (!iso) return '';
+  var p = iso.slice(0, 10).split('-');
+  if (p.length < 3) return iso;
+  var y = +p[0], m = +p[1], d = +p[2];
+  return lang === 'de' ? d + '. ' + MONTHS.de[m - 1] + ' ' + y : d + ' ' + MONTHS.en[m - 1] + ' ' + y;
+}
+function fmtDateTime(iso) {
+  try {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleString(lang === 'de' ? 'de-CH' : 'en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  } catch (e) { return ''; }
+}
+
+/* Zahlen */
+function groupDigits(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'de' ? "'" : ','); }
+function fmtInt(n) { if (!isNum(n)) return '–'; var neg = n < 0; var s = groupDigits(String(Math.round(Math.abs(n)))); return (neg ? '−' : '') + s; }
+function fmtPct(x) { return isNum(x) ? Math.round(x * 100) + '%' : '–'; }
+function fmtCHF(x, decimals) {
+  if (!isNum(x)) return '–';
+  var d = decimals != null ? decimals : (Math.abs(x - Math.round(x)) < 0.005 ? 0 : 2);
+  var s = Math.abs(x).toFixed(d);
+  var parts = s.split('.');
+  return 'CHF ' + groupDigits(parts[0]) + (parts[1] ? '.' + parts[1] : '');
+}
+function fmtCompact(n) {
+  if (!isNum(n)) return '';
+  if (Math.abs(n) >= 10000) { var v = n / 1000; return (Math.round(v * 10) / 10).toString().replace('.0', '') + (lang === 'de' ? 'k' : 'K'); }
+  return fmtInt(n);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Speicher
+ * ------------------------------------------------------------------ */
+var canStore = (function () {
+  try { var k = '__aikido_test__'; window.localStorage.setItem(k, k); window.localStorage.removeItem(k); return true; } catch (e) { return false; }
+})();
+var isSafari = /^((?!chrome|chromium|android|crios|fxios|edg|opr).)*safari/i.test(navigator.userAgent || '');
+
+function freshStore() { return { app: APP_ID, version: 1, entries: {}, settings: clone(DEFAULT_SETTINGS), lastSaved: '', lastBackup: '' }; }
+
+function sanitizeNumber(v) { return (isNum(v) && v >= 0 && v < 1e9) ? v : null; }
+function sanitizeEntry(e) {
+  var out = {};
+  e = e || {};
+  NUM_FIELDS.forEach(function (k) { out[k] = sanitizeNumber(e[k]); });
+  out.src = {};
+  SOURCES.forEach(function (k) { out.src[k] = sanitizeNumber(e.src ? e.src[k] : null); });
+  out.note = typeof e.note === 'string' ? e.note.slice(0, 300) : '';
+  return out;
+}
+function validMonth(s) { return typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s); }
+function validDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+function sanitizeSettings(s) {
+  var d = clone(DEFAULT_SETTINGS);
+  if (!s || typeof s !== 'object') return d;
+  if (s.targets) Object.keys(d.targets).forEach(function (k) { var v = s.targets[k]; if (isNum(v) && v >= 0) d.targets[k] = v; });
+  ['baseline', 'start', 'end'].forEach(function (k) { if (validMonth(s[k])) d[k] = s[k]; });
+  if (Array.isArray(s.waves)) {
+    d.waves = s.waves.slice(0, 4).filter(function (w) { return w && validDate(w.from) && validDate(w.to) && w.from <= w.to; }).map(function (w) { return { from: w.from, to: w.to }; });
+  }
+  if (s.z1) {
+    d.z1.done = !!s.z1.done;
+    d.z1.date = validDate(s.z1.date) ? s.z1.date : '';
+    if (validDate(s.z1.deadline)) d.z1.deadline = s.z1.deadline;
+  }
+  if (!(d.baseline < d.start && d.start <= d.end)) { d.baseline = DEFAULT_SETTINGS.baseline; d.start = DEFAULT_SETTINGS.start; d.end = DEFAULT_SETTINGS.end; }
+  return d;
+}
+function loadStore() {
+  var s = freshStore();
+  if (!canStore) return s;
+  try {
+    var raw = window.localStorage.getItem(STORE_KEY);
+    if (!raw) return s;
+    var o = JSON.parse(raw);
+    if (!o || typeof o !== 'object') return s;
+    if (o.entries && typeof o.entries === 'object') {
+      Object.keys(o.entries).forEach(function (k) { if (validMonth(k)) s.entries[k] = sanitizeEntry(o.entries[k]); });
+    }
+    s.settings = sanitizeSettings(o.settings);
+    s.lastSaved = typeof o.lastSaved === 'string' ? o.lastSaved : '';
+    s.lastBackup = typeof o.lastBackup === 'string' ? o.lastBackup : '';
+  } catch (e) { /* defekte Daten ignorieren */ }
+  return s;
+}
+var persistAsked = false;
+function persist(touchSaved) {
+  if (touchSaved) store.lastSaved = new Date().toISOString();
+  if (!canStore) return;
+  try {
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  } catch (e) { canStore = false; }
+  if (!persistAsked && navigator.storage && navigator.storage.persist) {
+    persistAsked = true;
+    try { navigator.storage.persist().catch(function () {}); } catch (e) {}
+  }
+}
+
+var store = loadStore();
+var demo = null;
+function current() { return demo || store; }
+function hasEntries(d) { return Object.keys(d.entries).length > 0; }
+
+/* ------------------------------------------------------------------ *
+ *  Kennzahlen
+ * ------------------------------------------------------------------ */
+function entryVal(E, m, k) { var e = E[m]; return e && isNum(e[k]) ? e[k] : null; }
+function srcVal(E, m, k) { var e = E[m]; return e && e.src && isNum(e.src[k]) ? e.src[k] : null; }
+function sumField(E, months, k) {
+  var tot = 0, n = 0;
+  months.forEach(function (m) { var v = entryVal(E, m, k); if (v != null) { tot += v; n++; } });
+  return { v: tot, n: n };
+}
+function paidTrials(E, m) { var a = srcVal(E, m, 'instagram'), b = srcVal(E, m, 'google'); if (a == null && b == null) return null; return (a || 0) + (b || 0); }
+function monthsOfRange(fromISO, toISO) { return monthsBetween(fromISO.slice(0, 7), toISO.slice(0, 7)); }
+
+function metrics(d) {
+  var s = d.settings, E = d.entries, tg = s.targets;
+  var P = monthsBetween(s.start, s.end);
+  var M = { P: P };
+  M.impr = sumField(E, P, 'impressions');
+  M.trialsYoung = sumField(E, P, 'trialsYoung');
+  M.newYoung = sumField(E, P, 'newMembersYoung');
+  M.reg = sumField(E, P, 'registrations');
+  M.trials = sumField(E, P, 'trials');
+  M.spend = sumField(E, P, 'adSpend');
+  M.conversion = M.trialsYoung.v > 0 ? M.newYoung.v / M.trialsYoung.v : null;
+  M.show = M.reg.v > 0 && M.trials.n > 0 ? M.trials.v / M.reg.v : null;
+  // Bindung
+  var cohorts = [], rs = 0, ss = 0;
+  P.forEach(function (c) {
+    var size = entryVal(E, c, 'newMembers');
+    if (size == null || size <= 0) return;
+    var check = addMonths(c, 3);
+    var r = entryVal(E, check, 'retained');
+    cohorts.push({ cohort: c, size: size, check: check, retained: r });
+    if (r != null) { rs += Math.min(r, size); ss += size; }
+  });
+  M.cohorts = cohorts;
+  M.retention = ss > 0 ? { r: rs, s: ss, rate: rs / ss } : null;
+  // Werbekosten
+  var pt = 0, ptn = 0;
+  P.forEach(function (m) { var v = paidTrials(E, m); if (v != null) { pt += v; ptn++; } });
+  M.paid = { v: pt, n: ptn };
+  M.cost = (M.spend.n > 0 && pt > 0) ? M.spend.v / pt : null;
+  M.waves = (s.waves || []).map(function (w, i) {
+    var ms = monthsOfRange(w.from, w.to);
+    var sp = sumField(E, ms, 'adSpend');
+    var p = 0, pn = 0;
+    ms.forEach(function (m) { var v = paidTrials(E, m); if (v != null) { p += v; pn++; } });
+    return { n: i + 1, months: ms, spend: sp.v, spendN: sp.n, paid: p, cost: (sp.n > 0 && p > 0) ? sp.v / p : null };
+  });
+  // Bleibeabsicht
+  var sa = sumField(E, P, 'surveyAnswers'), sy = sumField(E, P, 'surveyStay');
+  M.survey = sa.v > 0 ? { n: sa.v, y: sy.v, rate: sy.v / sa.v } : null;
+  // Herkunft
+  var srcTot = 0;
+  M.sources = SOURCES.map(function (k) {
+    var v = 0; P.forEach(function (m) { var x = srcVal(E, m, k); if (x != null) v += x; });
+    srcTot += v; return { key: k, v: v };
+  });
+  M.srcTotal = srcTot;
+  // Anteil 18-26 am Bestand
+  var b = s.baseline;
+  var b0 = entryVal(E, b, 'activeEnd'), y0 = entryVal(E, b, 'activeEndYoung');
+  var latest = null;
+  monthsBetween(addMonths(b, 1), addMonths(s.end, 12)).forEach(function (m) {
+    var a = entryVal(E, m, 'activeEnd'), y = entryVal(E, m, 'activeEndYoung');
+    if (a != null && a > 0 && y != null) latest = { m: m, share: y / a };
+  });
+  M.share = { m0: b, s0: (b0 != null && b0 > 0 && y0 != null) ? y0 / b0 : null, latest: latest };
+  M.targets = tg;
+  return M;
+}
+
+function statusCount(v, target, hasData) { if (!hasData) return 'nodata'; return v >= target ? 'reached' : 'open'; }
+function statusMin(rate, targetPct) { if (rate == null) return 'nodata'; return rate * 100 >= targetPct - 1e-9 ? 'ok' : 'below'; }
+function statusMax(v, target) { if (v == null) return 'nodata'; return v <= target + 1e-9 ? 'ok' : 'above'; }
+
+/* ------------------------------------------------------------------ *
+ *  Bausteine der Oberfläche
+ * ------------------------------------------------------------------ */
+var ICONS = {
+  good: '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#0aac23"/><path d="M5.2 9.3l2.5 2.4 5-5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  warn: '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fbb315"/><path d="M9 4.8v5" stroke="#0b0b0b" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.15" fill="#0b0b0b"/></svg>',
+  open: '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.6" fill="none" stroke="#8a8a8a" stroke-width="1.8"/></svg>',
+  nodata: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 9h8" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"/></svg>',
+  plus: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  down: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  dots: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></svg>'
+};
+var STATUS_KIND = { reached: 'good', ok: 'good', up: 'good', below: 'warn', above: 'warn', overdue: 'warn', notup: 'warn', open: 'neutral', nodata: 'neutral' };
+function chip(status) {
+  var kind = STATUS_KIND[status] || 'neutral';
+  var icon = kind === 'good' ? ICONS.good : kind === 'warn' ? ICONS.warn : status === 'nodata' ? ICONS.nodata : ICONS.open;
+  var el = H('span', { class: 'chip ' + kind });
+  el.innerHTML = icon;
+  el.appendChild(document.createTextNode(t('st_' + status)));
+  return el;
+}
+function meter(frac, fill, track, tickFrac, label) {
+  var m = H('div', { class: 'meter', style: '--fill:' + fill + ';--track:' + track, role: 'img', 'aria-label': label || '' });
+  var f = Math.max(0, Math.min(1, frac || 0));
+  if (f > 0) m.appendChild(H('span', { style: 'width:' + (f * 100).toFixed(1) + '%' }));
+  if (tickFrac != null) m.appendChild(H('i', { style: 'left:calc(' + (tickFrac * 100).toFixed(1) + '% - 1px)' }));
+  return m;
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+}
+
+/* Bestätigungsdialog */
+function confirmDialog(opts) {
+  return new Promise(function (resolve) {
+    var dlg = $('#dlgConfirm');
+    dlg.innerHTML = '';
+    var done = false;
+    function finish(v) { if (done) return; done = true; try { dlg.close(); } catch (e) {} resolve(v); }
+    var okBtn = H('button', { type: 'button', class: 'btn ' + (opts.danger ? 'danger' : 'primary'), text: opts.ok, onclick: function () { finish(true); } });
+    var box = H('div', { class: 'dlg' }, [
+      H('div', { class: 'dlg-head' }, [ H('div', null, [ H('h2', { id: 'confirmTitle', text: opts.title }) ]) ]),
+      H('div', { class: 'dlg-body' }, [ H('p', { style: 'margin:0', text: opts.text }) ]),
+      H('div', { class: 'dlg-foot' }, [ H('div', { class: 'right' }, [
+        H('button', { type: 'button', class: 'btn', text: t('cancel'), onclick: function () { finish(false); } }),
+        okBtn
+      ]) ])
+    ]);
+    dlg.appendChild(box);
+    dlg.style.width = 'min(480px, calc(100vw - 24px))';
+    dlg.oncancel = function (ev) { ev.preventDefault(); finish(false); };
+    dlg.showModal();
+    okBtn.focus();
+  });
+}
+
+/* Dateien */
+function downloadFile(name, content, mime) {
+  var blob = new Blob([content], { type: mime });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+
+function doBackup() {
+  if (demo) { toast(t('backupDemo')); return; }
+  var payload = { app: APP_ID, version: 1, exportedAt: new Date().toISOString(), settings: store.settings, entries: store.entries };
+  downloadFile(t('backupName') + '-' + todayISO() + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  store.lastBackup = new Date().toISOString();
+  persist(false);
+  render();
+  toast(t('backupDone'));
+}
+
+function startImport() { var inp = $('#fileImport'); inp.value = ''; inp.click(); }
+function handleImportFile(file) {
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var obj = null;
+    try { obj = JSON.parse(String(reader.result || '')); } catch (e) { obj = null; }
+    if (!obj || obj.app !== APP_ID || !obj.entries || typeof obj.entries !== 'object') { toast(t('importErr')); return; }
+    var entries = {};
+    Object.keys(obj.entries).forEach(function (k) { if (validMonth(k)) entries[k] = sanitizeEntry(obj.entries[k]); });
+    var n = Object.keys(entries).length;
+    confirmDialog({ title: t('importTitle'), text: t('importText', { n: n, date: obj.exportedAt ? fmtDateTime(obj.exportedAt) : '?' }), ok: t('importLoad') }).then(function (ok) {
+      if (!ok) return;
+      demo = null;
+      store.entries = entries;
+      store.settings = sanitizeSettings(obj.settings);
+      store.lastBackup = typeof obj.exportedAt === 'string' ? obj.exportedAt : new Date().toISOString();
+      persist(true);
+      render();
+      toast(t('importDone', { n: n }));
+    });
+  };
+  reader.onerror = function () { toast(t('importErr')); };
+  reader.readAsText(file);
+}
+
+function csvCell(v) {
+  var s = v == null ? '' : String(v);
+  if (/[";\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function doCsv() {
+  var d = current();
+  var months = Object.keys(d.entries).sort();
+  var head = [t('thMonth'), t('f_adSpend'), t('f_impressions'), t('f_registrations'), t('f_trials'), t('f_trials') + ' 18–26']
+    .concat(SOURCES.map(function (k) { return t('thSrc') + ': ' + t('srcName')[k]; }))
+    .concat([t('f_newMembers'), t('f_newMembers') + ' 18–26', t('f_exits'), t('f_activeEnd'), t('f_activeEnd') + ' 18–26', t('thRetained'), t('f_surveyAnswers'), t('f_surveyStay'), t('thNote')]);
+  head = head.map(function (h) { return h.replace(/\u00ad/g, ''); });
+  var rows = [head];
+  months.forEach(function (m) {
+    var e = d.entries[m];
+    var r = [m, e.adSpend, e.impressions, e.registrations, e.trials, e.trialsYoung]
+      .concat(SOURCES.map(function (k) { return e.src ? e.src[k] : null; }))
+      .concat([e.newMembers, e.newMembersYoung, e.exits, e.activeEnd, e.activeEndYoung, e.retained, e.surveyAnswers, e.surveyStay, e.note || '']);
+    rows.push(r);
+  });
+  var csv = '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(';'); }).join('\r\n');
+  downloadFile(t('csvName') + '-' + todayISO() + '.csv', csv, 'text/csv;charset=utf-8');
+  toast(t('csvDone'));
+}
+
+/* ------------------------------------------------------------------ *
+ *  Tooltip
+ * ------------------------------------------------------------------ */
+var tipEl = null;
+function showTip(content, x, y) {
+  if (!tipEl) tipEl = $('#tooltip');
+  tipEl.innerHTML = '';
+  if (content.title) tipEl.appendChild(H('div', { class: 'tt-title', text: content.title }));
+  (content.rows || []).forEach(function (r) {
+    var row = H('div', { class: 'tt-row' });
+    row.appendChild(H('span', { class: 'tt-key', style: 'border-color:' + (r.color || 'transparent') + (r.dash ? ';border-top-style:dashed' : '') }));
+    row.appendChild(H('span', { class: 'tt-val', text: r.value }));
+    row.appendChild(H('span', { class: 'tt-lbl', text: r.label }));
+    tipEl.appendChild(row);
+  });
+  if (content.foot && content.foot.length) {
+    var f = H('div', { class: 'tt-foot' });
+    content.foot.forEach(function (line, i) { if (i) f.appendChild(H('br')); f.appendChild(document.createTextNode(line)); });
+    tipEl.appendChild(f);
+  }
+  tipEl.hidden = false;
+  var w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var left = x + 16, top = y + 14;
+  if (left + w > vw - 8) left = x - w - 16;
+  if (left < 8) left = 8;
+  if (top + h > vh - 8) top = y - h - 14;
+  if (top < 8) top = 8;
+  tipEl.style.left = left + 'px';
+  tipEl.style.top = top + 'px';
+}
+function hideTip() { if (!tipEl) tipEl = $('#tooltip'); tipEl.hidden = true; }
+
+/* ------------------------------------------------------------------ *
+ *  Diagramme (SVG, ohne externe Bibliotheken)
+ * ------------------------------------------------------------------ */
+function niceScale(maxVal, ticks, integer) {
+  if (!(maxVal > 0)) maxVal = integer ? 4 : 1;
+  var raw = maxVal / ticks;
+  var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  var norm = raw / mag, step;
+  if (norm <= 1) step = 1; else if (norm <= 2) step = 2; else if (norm <= 2.5 && !integer) step = 2.5; else if (norm <= 5) step = 5; else step = 10;
+  step *= mag;
+  if (integer && step < 1) step = 1;
+  var max = Math.ceil(maxVal / step - 1e-9) * step;
+  return { max: max, step: step };
+}
+function colPath(x, yTop, w, h, r) {
+  if (h <= 0.3) return '';
+  r = Math.min(r, h, w / 2);
+  return 'M' + x + ',' + (yTop + h) + 'V' + (yTop + r) + 'A' + r + ',' + r + ' 0 0 1 ' + (x + r) + ',' + yTop + 'H' + (x + w - r) + 'A' + r + ',' + r + ' 0 0 1 ' + (x + w) + ',' + (yTop + r) + 'V' + (yTop + h) + 'Z';
+}
+function rowPath(x, y, w, h, r) {
+  if (w <= 0.3) return '';
+  r = Math.min(r, w, h / 2);
+  return 'M' + x + ',' + y + 'H' + (x + w - r) + 'A' + r + ',' + r + ' 0 0 1 ' + (x + w) + ',' + (y + r) + 'V' + (y + h - r) + 'A' + r + ',' + r + ' 0 0 1 ' + (x + w - r) + ',' + (y + h) + 'H' + x + 'Z';
+}
+function textWidth(str, size) { return String(str).length * size * 0.56; }
+
+function frame(box, opts) {
+  var W = Math.max(280, Math.floor(box.clientWidth || 520));
+  var Hh = opts.height || 236;
+  var m = { l: opts.ml != null ? opts.ml : 46, r: opts.mr != null ? opts.mr : 14, t: opts.mt != null ? opts.mt : 14, b: opts.mb != null ? opts.mb : 30 };
+  var svg = S('svg', { viewBox: '0 0 ' + W + ' ' + Hh, width: W, height: Hh, role: 'img', 'aria-label': opts.aria || '' });
+  box.appendChild(svg);
+  return { svg: svg, W: W, H: Hh, m: m, pw: W - m.l - m.r, ph: Hh - m.t - m.b };
+}
+function axisFmt(sc, fmt) {
+  if (fmt !== fmtCompact) return fmt;
+  if (sc.max < 10000) return fmtInt;
+  return function (v) { if (v === 0) return '0'; return (Math.round(v / 100) / 10).toString().replace(/\.0$/, '') + (lang === 'de' ? 'k' : 'K'); };
+}
+function drawYAxis(F, sc, fmt) {
+  fmt = axisFmt(sc, fmt);
+  var g = S('g', null, F.svg);
+  for (var v = 0; v <= sc.max + 1e-9; v += sc.step) {
+    var y = F.m.t + F.ph - v / sc.max * F.ph;
+    S('line', { x1: F.m.l, x2: F.m.l + F.pw, y1: y, y2: y, stroke: v === 0 ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, g);
+    S('text', { x: F.m.l - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--ink-2)', style: 'font-variant-numeric:tabular-nums' }, g, fmt(v));
+  }
+}
+function drawXAxis(F, months, band) {
+  var g = S('g', null, F.svg);
+  var every = band < 26 ? 2 : 1;
+  months.forEach(function (mo, i) {
+    if (i % every !== 0) return;
+    var x = F.m.l + band * (i + 0.5);
+    S('text', { x: x, y: F.m.t + F.ph + 18, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--ink-2)' }, g, monthShort(mo));
+  });
+}
+function dateToX(F, months, band, iso, end) {
+  var mo = iso.slice(0, 7);
+  var idx = monthDiff(months[0], mo);
+  var day = +iso.slice(8, 10);
+  var dim = daysInMonth(mo);
+  var frac = end ? day / dim : (day - 1) / dim;
+  var pos = Math.max(0, Math.min(months.length, idx + frac));
+  return F.m.l + band * pos;
+}
+function drawWaves(F, months, band, waves) {
+  var g = S('g', null, F.svg);
+  (waves || []).forEach(function (w, i) {
+    var x0 = dateToX(F, months, band, w.from, false), x1 = dateToX(F, months, band, w.to, true);
+    if (x1 - x0 < 1) return;
+    S('rect', { x: x0, y: F.m.t, width: x1 - x0, height: F.ph, fill: 'var(--wave)' }, g);
+    var label = t('wave', { n: i + 1 });
+    var cx = (x0 + x1) / 2;
+    S('text', { x: cx, y: F.m.t - 5, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--ink-2)' }, g, label);
+  });
+}
+function drawRefLine(F, sc, value) {
+  var y = F.m.t + F.ph - value / sc.max * F.ph;
+  S('line', { x1: F.m.l, x2: F.m.l + F.pw, y1: y, y2: y, stroke: 'var(--ink-2)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, F.svg);
+  return y;
+}
+/* Kollisionsprüfung für Beschriftungen: Hindernisse sind Rechtecke {x0,x1,y0,y1} oder Linien {pts:[{x,y}]} */
+function boxHits(b, obstacles) {
+  var pad = 2;
+  for (var i = 0; i < obstacles.length; i++) {
+    var o = obstacles[i];
+    if (o.pts) {
+      for (var k = 1; k < o.pts.length; k++) {
+        var p = o.pts[k - 1], q = o.pts[k];
+        if (!p || !q) continue;
+        var a = Math.max(b.x0 - pad, Math.min(p.x, q.x)), c = Math.min(b.x1 + pad, Math.max(p.x, q.x));
+        if (a > c) continue;
+        var ya = p.y + (q.y - p.y) * ((a - p.x) / ((q.x - p.x) || 1));
+        var yc = p.y + (q.y - p.y) * ((c - p.x) / ((q.x - p.x) || 1));
+        if (Math.max(ya, yc) >= b.y0 - pad && Math.min(ya, yc) <= b.y1 + pad) return true;
+      }
+    } else if (o.x0 < b.x1 + pad && o.x1 > b.x0 - pad && o.y0 < b.y1 + pad && o.y1 > b.y0 - pad) return true;
+  }
+  return false;
+}
+function placeBox(cands, obstacles, F) {
+  for (var i = 0; i < cands.length; i++) {
+    var b = cands[i];
+    if (b.x0 < 0 || b.x1 > F.W || b.y0 < 0 || b.y1 > F.H) continue;
+    if (!boxHits(b, obstacles)) return b;
+  }
+  return null;
+}
+function drawRefLabel(F, y, label, obstacles) {
+  var w = textWidth(label, 11) + 8, h = 14;
+  var L = F.m.l + 2, R = F.m.l + F.pw, C = F.m.l + F.pw / 2;
+  var cands = [
+    { x0: R - w, x1: R, y0: y - h - 3, y1: y - 3 },
+    { x0: L, x1: L + w, y0: y - h - 3, y1: y - 3 },
+    { x0: C - w / 2, x1: C + w / 2, y0: y - h - 3, y1: y - 3 },
+    { x0: R - w, x1: R, y0: y + 3, y1: y + h + 3 },
+    { x0: L, x1: L + w, y0: y + 3, y1: y + h + 3 },
+    { x0: C - w / 2, x1: C + w / 2, y0: y + 3, y1: y + h + 3 }
+  ];
+  var b = placeBox(cands, obstacles, F);
+  if (!b) return null;
+  S('rect', { x: b.x0, y: b.y0, width: w, height: h, fill: 'var(--surface)', opacity: 0.9, rx: 3 }, F.svg);
+  S('text', { x: b.x0 + 4, y: b.y1 - 3.5, 'font-size': 11, 'font-weight': 600, fill: 'var(--ink-2)' }, F.svg, label);
+  obstacles.push(b);
+  return b;
+}
+
+/* Interaktion: Hover, Tippen und Pfeiltasten */
+function attachHover(box, F, n, band, onIndex, onLeave) {
+  var hit = S('rect', { x: F.m.l, y: F.m.t, width: F.pw, height: F.ph, fill: 'transparent', style: 'cursor:crosshair' }, F.svg);
+  var cur = -1;
+  function idxFromEvent(ev) {
+    var r = F.svg.getBoundingClientRect();
+    var scale = F.W / r.width;
+    var x = (ev.clientX - r.left) * scale - F.m.l;
+    return Math.max(0, Math.min(n - 1, Math.floor(x / band)));
+  }
+  function show(i, cx, cy) { cur = i; onIndex(i, cx, cy); }
+  hit.addEventListener('pointermove', function (ev) { show(idxFromEvent(ev), ev.clientX, ev.clientY); });
+  hit.addEventListener('pointerdown', function (ev) { show(idxFromEvent(ev), ev.clientX, ev.clientY); });
+  hit.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') { cur = -1; onLeave(); hideTip(); } });
+  box.onkeydown = function (ev) {
+    if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft' && ev.key !== 'Home' && ev.key !== 'End' && ev.key !== 'Escape') return;
+    ev.preventDefault();
+    if (ev.key === 'Escape') { cur = -1; onLeave(); hideTip(); return; }
+    if (cur < 0) cur = n - 1;
+    else if (ev.key === 'ArrowRight') cur = Math.min(n - 1, cur + 1);
+    else if (ev.key === 'ArrowLeft') cur = Math.max(0, cur - 1);
+    else if (ev.key === 'Home') cur = 0;
+    else if (ev.key === 'End') cur = n - 1;
+    var r = F.svg.getBoundingClientRect();
+    var scale = r.width / F.W;
+    var cx = r.left + (F.m.l + band * (cur + 0.5)) * scale;
+    var cy = r.top + F.m.t * scale + 10;
+    onIndex(cur, cx, cy);
+  };
+  box.onblur = function () { cur = -1; onLeave(); hideTip(); };
+}
+
+/* Säulendiagramm (gestapelt möglich) */
+function barChart(box, cfg) {
+  box.innerHTML = '';
+  var months = cfg.months, n = months.length;
+  var anyData = cfg.segments.some(function (sg) { return sg.values.some(function (v) { return isNum(v) && v > 0; }); });
+  if (!anyData && !(cfg.markers && cfg.markers.some(Boolean))) { box.appendChild(H('div', { class: 'chart-empty', text: t('noData') })); return; }
+  var F = frame(box, { height: cfg.height || 236, mt: cfg.waves ? 26 : 16, aria: cfg.aria });
+  var band = F.pw / n;
+  var bw = Math.min(24, band * 0.62);
+  var totals = months.map(function (mo, i) {
+    var s = 0, any = false;
+    cfg.segments.forEach(function (sg) { var v = sg.values[i]; if (isNum(v)) { s += v; any = true; } });
+    return any ? s : null;
+  });
+  var maxV = 0;
+  totals.forEach(function (v) { if (isNum(v) && v > maxV) maxV = v; });
+  (cfg.refs || []).forEach(function (r) { if (r.value > maxV) maxV = r.value; });
+  var sc = niceScale(maxV * 1.08, 4, cfg.integer);
+  if (cfg.waves) drawWaves(F, months, band, cfg.waves);
+  drawYAxis(F, sc, cfg.yFmt || fmtCompact);
+  drawXAxis(F, months, band);
+  var y = function (v) { return F.m.t + F.ph - v / sc.max * F.ph; };
+  var cols = [];
+  var obstacles = [];
+  var gBars = S('g', null, F.svg);
+  months.forEach(function (mo, i) {
+    var g = S('g', null, gBars);
+    cols.push(g);
+    var x = F.m.l + band * (i + 0.5) - bw / 2;
+    var acc = 0;
+    var drawn = [];
+    cfg.segments.forEach(function (sg, si) { var v = sg.values[i]; if (isNum(v) && v > 0) drawn.push({ v: v, color: sg.color, si: si }); });
+    drawn.forEach(function (seg, k) {
+      var top = k === drawn.length - 1;
+      var yBottom = y(acc) - (k > 0 ? 2 : 0);
+      acc += seg.v;
+      var yTop = y(acc);
+      var h = yBottom - yTop;
+      if (h <= 0.3) return;
+      if (top) S('path', { d: colPath(x, yTop, bw, h, 4), fill: seg.color }, g);
+      else S('rect', { x: x, y: yTop, width: bw, height: h, fill: seg.color }, g);
+    });
+    if (acc > 0) obstacles.push({ x0: x, x1: x + bw, y0: y(acc), y1: F.m.t + F.ph });
+    if (cfg.markers && cfg.markers[i]) {
+      S('text', { x: F.m.l + band * (i + 0.5), y: F.m.t + F.ph - 6, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink-2)' }, g, '–');
+      obstacles.push({ x0: x, x1: x + bw, y0: F.m.t + F.ph - 16, y1: F.m.t + F.ph });
+    }
+  });
+  var refYs = (cfg.refs || []).map(function (r) { return drawRefLine(F, sc, r.value); });
+  if (cfg.labelPeak !== false) {
+    var pi = -1, pv = -Infinity;
+    totals.forEach(function (v, i) { if (isNum(v) && v > pv) { pv = v; pi = i; } });
+    if (pi >= 0 && pv > 0) {
+      var lbl = cfg.peakFmt ? cfg.peakFmt(pv) : fmtInt(pv);
+      var cx = F.m.l + band * (pi + 0.5), lw = textWidth(lbl, 11.5);
+      S('text', { x: cx, y: y(pv) - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: 'var(--ink)' }, F.svg, lbl);
+      obstacles.push({ x0: cx - lw / 2, x1: cx + lw / 2, y0: y(pv) - 18, y1: y(pv) - 2 });
+    }
+  }
+  (cfg.refs || []).forEach(function (r, k) { drawRefLabel(F, refYs[k], r.label, obstacles); });
+  attachHover(box, F, n, band, function (i, cx, cy) {
+    cols.forEach(function (g, k) { g.setAttribute('opacity', k === i ? 1 : 0.4); });
+    showTip(cfg.tip(i), cx, cy);
+  }, function () { cols.forEach(function (g) { g.setAttribute('opacity', 1); }); });
+}
+
+/* Liniendiagramm */
+function lineChart(box, cfg) {
+  box.innerHTML = '';
+  var months = cfg.months, n = months.length;
+  var anyData = cfg.series.some(function (s) { return s.values.some(isNum); });
+  if (!anyData) { box.appendChild(H('div', { class: 'chart-empty', text: t('noData') })); return; }
+  var F = frame(box, { height: cfg.height || 236, mr: 34, aria: cfg.aria });
+  var band = F.pw / n;
+  var maxV = 0;
+  cfg.series.forEach(function (s) { s.values.forEach(function (v) { if (isNum(v) && v > maxV) maxV = v; }); });
+  (cfg.refs || []).forEach(function (r) { if (r.value > maxV) maxV = r.value; });
+  var sc = niceScale(maxV * 1.12, 4, cfg.integer);
+  drawYAxis(F, sc, cfg.yFmt || fmtCompact);
+  drawXAxis(F, months, band);
+  var X = function (i) { return F.m.l + band * (i + 0.5); };
+  var Y = function (v) { return F.m.t + F.ph - v / sc.max * F.ph; };
+  var refYs = (cfg.refs || []).map(function (r) { return drawRefLine(F, sc, r.value); });
+  var cross = S('line', { x1: 0, x2: 0, y1: F.m.t, y2: F.m.t + F.ph, stroke: 'var(--ink-2)', 'stroke-width': 1, opacity: 0, 'shape-rendering': 'crispEdges' }, F.svg);
+  var markerSets = [];
+  var ends = [];
+  var obstacles = [];
+  cfg.series.forEach(function (s) {
+    var d = '', pen = false, run = [];
+    s.values.forEach(function (v, i) {
+      if (isNum(v)) {
+        d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); pen = true;
+        run.push({ x: X(i), y: Y(v) });
+        obstacles.push({ x0: X(i) - 5, x1: X(i) + 5, y0: Y(v) - 5, y1: Y(v) + 5 });
+      } else {
+        pen = false;
+        if (run.length > 1) obstacles.push({ pts: run });
+        run = [];
+      }
+    });
+    if (run.length > 1) obstacles.push({ pts: run });
+    S('path', { d: d, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, F.svg);
+    var marks = [];
+    s.values.forEach(function (v, i) {
+      if (!isNum(v)) { marks.push(null); return; }
+      marks.push(S('circle', { cx: X(i), cy: Y(v), r: 4, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2 }, F.svg));
+    });
+    markerSets.push(marks);
+    var li = -1; s.values.forEach(function (v, i) { if (isNum(v)) li = i; });
+    if (li >= 0) ends.push({ x: X(li), y: Y(s.values[li]), text: (cfg.endFmt || fmtInt)(s.values[li]) });
+  });
+  // Endwerte zuerst platzieren (wichtiger als die Zielbeschriftung), dann die Ziele
+  ends.forEach(function (e) {
+    var w = textWidth(e.text, 11.5) + 2, h = 13;
+    var b = placeBox([
+      { x0: e.x + 8, x1: e.x + 8 + w, y0: e.y - 9, y1: e.y + 4 },
+      { x0: e.x - w / 2, x1: e.x + w / 2, y0: e.y - 9 - h - 4, y1: e.y - 9 },
+      { x0: e.x - w / 2, x1: e.x + w / 2, y0: e.y + 9, y1: e.y + 9 + h }
+    ], obstacles, F);
+    if (!b) return;
+    obstacles.push(b);
+    S('text', { x: b.x0, y: b.y1 - 2, 'font-size': 11.5, 'font-weight': 600, fill: 'var(--ink)' }, F.svg, e.text);
+  });
+  (cfg.refs || []).forEach(function (r, k) { drawRefLabel(F, refYs[k], r.label, obstacles); });
+  attachHover(box, F, n, band, function (i, cx, cy) {
+    cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('opacity', 0.6);
+    markerSets.forEach(function (ms) { ms.forEach(function (c, k) { if (c) c.setAttribute('r', k === i ? 5.5 : 4); }); });
+    showTip(cfg.tip(i), cx, cy);
+  }, function () {
+    cross.setAttribute('opacity', 0);
+    markerSets.forEach(function (ms) { ms.forEach(function (c) { if (c) c.setAttribute('r', 4); }); });
+  });
+}
+
+/* Balkendiagramm (waagrecht) */
+function hbarChart(box, cfg) {
+  box.innerHTML = '';
+  var items = cfg.items;
+  var total = items.reduce(function (a, it) { return a + it.v; }, 0);
+  if (!(total > 0)) { box.appendChild(H('div', { class: 'chart-empty', text: t('noData') })); return; }
+  var rowH = 30, bh = 16;
+  var labelW = Math.min(150, Math.max.apply(null, items.map(function (it) { return textWidth(it.label, 12.5); })) + 12);
+  var F = frame(box, { height: items.length * rowH + 8, ml: labelW, mr: 48, mt: 4, mb: 4, aria: cfg.aria });
+  var maxV = Math.max.apply(null, items.map(function (it) { return it.v; }));
+  var rows = [];
+  items.forEach(function (it, i) {
+    var g = S('g', null, F.svg);
+    rows.push(g);
+    var yy = F.m.t + i * rowH + (rowH - bh) / 2;
+    S('text', { x: F.m.l - 10, y: yy + bh / 2 + 4, 'text-anchor': 'end', 'font-size': 12.5, fill: 'var(--ink)' }, g, it.label);
+    var w = maxV > 0 ? it.v / maxV * F.pw : 0;
+    if (w > 0.3) S('path', { d: rowPath(F.m.l, yy, w, bh, 4), fill: cfg.color }, g);
+    S('text', { x: F.m.l + w + 7, y: yy + bh / 2 + 4, 'font-size': 12, 'font-weight': 600, fill: 'var(--ink)' }, g, fmtPct(it.v / total));
+    var hit = S('rect', { x: 0, y: F.m.t + i * rowH, width: F.W, height: rowH, fill: 'transparent' }, g);
+    function on(ev) {
+      rows.forEach(function (r, k) { r.setAttribute('opacity', k === i ? 1 : 0.45); });
+      showTip({ title: it.label, rows: [{ color: cfg.color, value: fmtInt(it.v), label: t('ttCount') }], foot: [fmtPct(it.v / total)] }, ev.clientX, ev.clientY);
+    }
+    hit.addEventListener('pointermove', on);
+    hit.addEventListener('pointerdown', on);
+    hit.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') { rows.forEach(function (r) { r.setAttribute('opacity', 1); }); hideTip(); } });
+  });
+  S('line', { x1: F.m.l, x2: F.m.l, y1: F.m.t, y2: F.m.t + items.length * rowH, stroke: 'var(--axis)', 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, F.svg);
+  box.onkeydown = null;
+}
+
+/* Tabellenansicht einer Grafik */
+function simpleTable(head, rows) {
+  var tbl = H('table');
+  var thead = H('thead'), tr = H('tr');
+  head.forEach(function (h) { tr.appendChild(H('th', { text: h })); });
+  thead.appendChild(tr); tbl.appendChild(thead);
+  var tb = H('tbody');
+  rows.forEach(function (r) { var row = H('tr'); r.forEach(function (c) { row.appendChild(H('td', { text: c == null ? '–' : String(c) })); }); tb.appendChild(row); });
+  tbl.appendChild(tb);
+  return H('div', { class: 'table-wrap' }, tbl);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Darstellung
+ * ------------------------------------------------------------------ */
+var tableView = {};
+
+function displayMonths(d) {
+  var s = d.settings;
+  var last = s.end;
+  Object.keys(d.entries).forEach(function (k) { if (k > last && monthDiff(s.end, k) <= 12) last = k; });
+  return monthsBetween(s.baseline, last);
+}
+
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.title = t('title') + ' · Aikido Orangerie';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+  var be = $('#btnEnter'); be.innerHTML = ICONS.plus; be.appendChild(document.createTextNode(t('enterMonth')));
+  var bb = $('#btnBackup'); bb.innerHTML = ICONS.down; bb.appendChild(document.createTextNode(t('backup')));
+  var bm = $('#btnMore'); bm.innerHTML = ICONS.dots; bm.appendChild(document.createTextNode(t('more')));
+  $('#printHead').textContent = t('printHead', { date: fmtDateTime(new Date().toISOString()) });
+  buildMenu();
+}
+
+function buildMenu() {
+  var list = $('#menuList');
+  list.innerHTML = '';
+  function item(label, action, cls) { list.appendChild(H('button', { type: 'button', role: 'menuitem', class: cls || null, 'data-action': action, text: label })); }
+  item(t('menuImport'), 'import');
+  item(t('menuCsv'), 'csv');
+  item(t('menuPrint'), 'print');
+  list.appendChild(H('hr'));
+  item(t('menuSettings'), 'settings');
+  item(demo ? t('menuDemoEnd') : t('menuDemo'), 'demo');
+  list.appendChild(H('hr'));
+  item(t('menuReset'), 'reset', 'danger');
+}
+
+function renderStatus(d) {
+  var el = $('#statusLine');
+  var parts = [];
+  if (demo) parts.push(t('statusDemo'));
+  var ms = Object.keys(d.entries).sort();
+  if (!ms.length) parts.push(t('statusNone'));
+  else parts.push(t(ms.length === 1 ? 'statusOne' : 'statusSome', { n: ms.length, month: monthName(ms[ms.length - 1]) }));
+  if (!demo) {
+    if (store.lastSaved) parts.push(t('statusSaved', { date: fmtDateTime(store.lastSaved) }));
+    if (hasEntries(store)) parts.push(store.lastBackup ? t('statusBackup', { date: fmtDateTime(store.lastBackup) }) : t('statusNoBackup'));
+  }
+  el.textContent = parts.join(' ');
+}
+
+function renderBanners() {
+  var box = $('#banners');
+  box.innerHTML = '';
+  if (demo) {
+    box.appendChild(H('div', { class: 'banner demo' }, [ H('p', { text: t('demoBanner') }), H('button', { type: 'button', class: 'btn small', text: t('demoEnd'), onclick: function () { demo = null; render(); } }) ]));
+  }
+  if (!canStore) box.appendChild(H('div', { class: 'banner warn' }, [ H('p', { text: t('storageBanner') }) ]));
+  if (!demo && hasEntries(store) && (!store.lastBackup || (store.lastSaved && store.lastSaved > store.lastBackup))) {
+    box.appendChild(H('div', { class: 'banner info' }, [ H('p', { text: isSafari ? t('backupBannerSafari') : t('backupBanner') }), H('button', { type: 'button', class: 'btn small', text: t('backupNow'), onclick: doBackup }) ]));
+  }
+}
+
+function renderWelcome() {
+  var sec = $('#welcomeSection');
+  sec.innerHTML = '';
+  var show = !demo && !hasEntries(store);
+  sec.hidden = !show;
+  if (!show) return;
+  sec.appendChild(H('div', { class: 'card welcome' }, [
+    H('h2', { text: t('welcomeTitle') }),
+    H('p', { style: 'margin:0;color:var(--ink-2)', text: t('welcomeText') }),
+    H('ol', { class: 'steps' }, [ H('li', { text: t('step1') }), H('li', { text: t('step2') }), H('li', { text: t('step3') }) ]),
+    H('div', { class: 'row no-print' }, [
+      H('button', { type: 'button', class: 'btn primary', text: t('welcomeFirst'), onclick: function () { openEntry(); } }),
+      H('button', { type: 'button', class: 'btn', text: t('welcomeDemo'), onclick: function () { startDemo(); } }),
+      H('button', { type: 'button', class: 'btn', text: t('welcomeImport'), onclick: startImport })
+    ])
+  ]));
+}
+
+function tile(opts) {
+  var head = H('div', { class: 'tile-head' }, [ H('div', { class: 'tile-title' }, [ opts.code ? H('span', { class: 'code', text: opts.code }) : null, opts.title ]) ]);
+  var el = H('div', { class: 'tile' }, [ head ]);
+  var v = H('div', { class: 'tile-value' }, [ opts.value ]);
+  if (opts.unit) v.appendChild(H('small', { text: opts.unit }));
+  el.appendChild(v);
+  if (opts.sub) el.appendChild(H('div', { class: 'tile-sub', text: opts.sub }));
+  (opts.extra || []).forEach(function (x) { if (x) el.appendChild(x); });
+  var foot = H('div', { class: 'tile-foot' }, [ chip(opts.status) ]);
+  if (opts.action) foot.appendChild(opts.action);
+  el.appendChild(foot);
+  return el;
+}
+
+function renderTiles(M, d) {
+  var s = d.settings, tg = s.targets;
+  var box = $('#tiles');
+  box.innerHTML = '';
+  $('#goalsSub').textContent = t('goalsSub', { start: monthName(s.start), end: monthName(s.end) });
+
+  // Z1
+  var z1 = s.z1;
+  var z1Status = z1.done ? 'reached' : (todayISO() > z1.deadline ? 'overdue' : 'open');
+  var z1Action = null;
+  if (!demo) {
+    z1Action = H('button', { type: 'button', class: z1.done ? 'linkbtn no-print' : 'btn small no-print', text: z1.done ? t('z1Undo') : t('z1Mark'), onclick: function () {
+      store.settings.z1.done = !store.settings.z1.done;
+      store.settings.z1.date = store.settings.z1.done ? todayISO() : '';
+      persist(true); render();
+    } });
+  }
+  box.appendChild(tile({ code: 'Z1', title: t('z1Title'), value: z1.done ? t('z1Done') : t('z1Open'),
+    sub: t('z1Sub', { deadline: fmtDateISO(z1.deadline) }) + (z1.done && z1.date ? ' ' + t('z1DoneOn', { date: fmtDateISO(z1.date) }) : ''),
+    status: z1Status, action: z1Action }));
+
+  // Z2
+  var z2f = tg.impressions > 0 ? M.impr.v / tg.impressions : 0;
+  box.appendChild(tile({ code: 'Z2', title: t('z2Title'), value: M.impr.n ? fmtInt(M.impr.v) : '–',
+    sub: t('z2Sub', { target: fmtInt(tg.impressions) }),
+    extra: [ meter(z2f, 'var(--ads)', 'var(--ads-track)', null, t('ofTarget', { pct: fmtPct(z2f) })), H('div', { class: 'meter-label' }, [ H('span', { text: t('ofTarget', { pct: fmtPct(z2f) }) }), H('span', { text: M.impr.v < tg.impressions && M.impr.n ? t('remaining', { n: fmtInt(tg.impressions - M.impr.v) }) : '' }) ]) ],
+    status: statusCount(M.impr.v, tg.impressions, M.impr.n > 0) }));
+
+  // Z3
+  var z3f = tg.trialsYoung > 0 ? M.trialsYoung.v / tg.trialsYoung : 0;
+  box.appendChild(tile({ code: 'Z3', title: t('z3Title'), value: M.trialsYoung.n ? fmtInt(M.trialsYoung.v) : '–',
+    sub: t('z3Sub', { target: fmtInt(tg.trialsYoung), start: monthName(s.start, false), end: monthName(s.end, false) }),
+    extra: [ meter(z3f, 'var(--young)', 'var(--young-track)', null, t('ofTarget', { pct: fmtPct(z3f) })), H('div', { class: 'meter-label' }, [ H('span', { text: t('ofTarget', { pct: fmtPct(z3f) }) }), H('span', { text: M.trialsYoung.v < tg.trialsYoung && M.trialsYoung.n ? t('remaining', { n: fmtInt(tg.trialsYoung - M.trialsYoung.v) }) : '' }) ]) ],
+    status: statusCount(M.trialsYoung.v, tg.trialsYoung, M.trialsYoung.n > 0) }));
+
+  // Z4
+  var convOk = M.conversion != null && M.conversion * 100 >= tg.conversion - 1e-9;
+  var newOk = M.newYoung.v >= tg.newYoung;
+  var z4Status = M.conversion == null ? 'nodata' : (newOk && convOk ? 'reached' : (convOk ? 'ok' : 'below'));
+  var z4f = tg.newYoung > 0 ? M.newYoung.v / tg.newYoung : 0;
+  box.appendChild(tile({ code: 'Z4', title: t('z4Title'), value: M.conversion != null ? fmtPct(M.conversion) : '–',
+    sub: (M.conversion != null ? t('z4Sub', { n: fmtInt(M.newYoung.v), p: fmtInt(M.trialsYoung.v) }) + '. ' : '') + t('z4Target', { pct: fmtInt(tg.conversion) + '%' }) + '.',
+    extra: [ meter(z4f, 'var(--new)', 'var(--new-track)', null, t('z4Meter', { n: fmtInt(M.newYoung.v), target: fmtInt(tg.newYoung) })), H('div', { class: 'meter-label' }, [ H('span', { text: t('z4Meter', { n: fmtInt(M.newYoung.v), target: fmtInt(tg.newYoung) }) }) ]) ],
+    status: z4Status }));
+
+  // Z5
+  var R = M.retention;
+  var firstCheck = addMonths(s.start, 3);
+  box.appendChild(tile({ code: 'Z5', title: t('z5Title'), value: R ? fmtPct(R.rate) : '–',
+    sub: (R ? t('z5Sub', { r: fmtInt(R.r), s: fmtInt(R.s) }) + '. ' : t('z5First', { month: monthName(firstCheck), cohort: monthName(s.start, false) }) + '. ') + t('z5Target', { pct: fmtInt(tg.retention) + '%' }) + '.',
+    extra: [ R ? meter(R.rate, 'var(--new)', 'var(--new-track)', tg.retention / 100, fmtPct(R.rate)) : null ],
+    status: statusMin(R ? R.rate : null, tg.retention) }));
+
+  // Z6
+  var waveLine = H('div', { class: 'waves' });
+  M.waves.forEach(function (w) {
+    var txt = w.cost != null ? fmtCHF(w.cost, 0) : '–';
+    var item = H('span', null, [ t('wave', { n: w.n }) + ': ', H('b', { text: txt }) ]);
+    if (w.cost != null) item.appendChild(document.createTextNode(' (' + t(w.cost <= tg.costPerTrial + 1e-9 ? 'st_ok' : 'st_above') + ')'));
+    waveLine.appendChild(item);
+  });
+  var z6Sub;
+  if (M.cost != null) z6Sub = t('z6Sub', { spend: fmtCHF(M.spend.v), n: fmtInt(M.paid.v) }) + '. ';
+  else if (M.spend.v > 0) z6Sub = t('z6NoTrials', { spend: fmtCHF(M.spend.v) }) + '. ';
+  else z6Sub = '';
+  box.appendChild(tile({ code: 'Z6', title: t('z6Title'), value: M.cost != null ? fmtCHF(M.cost, 0) : '–',
+    sub: z6Sub + t('z6Target', { chf: fmtCHF(tg.costPerTrial) }) + '.',
+    extra: [ M.waves.length ? waveLine : null ],
+    status: statusMax(M.cost, tg.costPerTrial) }));
+}
+
+function renderObs(M, d) {
+  var s = d.settings;
+  var box = $('#tilesObs');
+  box.innerHTML = '';
+  function obsTile(title, value, sub, hasData) {
+    var el = H('div', { class: 'tile' }, [ H('div', { class: 'tile-title', text: title }), H('div', { class: 'tile-value', text: value }), sub ? H('div', { class: 'tile-sub', text: sub }) : null ]);
+    if (!hasData) el.appendChild(H('div', { class: 'tile-foot' }, [ chip('nodata') ]));
+    return el;
+  }
+  box.appendChild(obsTile(t('obsReg'), M.reg.n ? fmtInt(M.reg.v) : '–', t('obsRegSub', { start: monthName(s.start, false), end: monthName(s.end, false) }), M.reg.n > 0));
+  box.appendChild(obsTile(t('obsShow'), M.show != null ? fmtPct(M.show) : '–', M.show != null ? t('obsShowSub', { t: fmtInt(M.trials.v), r: fmtInt(M.reg.v) }) : '', M.show != null));
+  var sh = M.share;
+  var shEl;
+  if (sh.s0 != null && sh.latest) {
+    var up = sh.latest.share > sh.s0 + 1e-9;
+    shEl = H('div', { class: 'tile' }, [
+      H('div', { class: 'tile-title', text: t('obsShare') }),
+      H('div', { class: 'tile-value', text: fmtPct(sh.latest.share) }),
+      H('div', { class: 'tile-sub', text: t('obsShareSub', { m0: monthName(sh.m0), v0: fmtPct(sh.s0), m1: monthName(sh.latest.m), v1: fmtPct(sh.latest.share) }) }),
+      H('div', { class: 'tile-foot' }, [ chip(up ? 'up' : 'notup') ])
+    ]);
+  } else {
+    shEl = obsTile(t('obsShare'), '–', t('obsShareNeed', { m0: monthName(sh.m0) }), false);
+  }
+  box.appendChild(shEl);
+  box.appendChild(obsTile(t('obsStay'), M.survey ? fmtPct(M.survey.rate) : '–', M.survey ? t('obsStaySub', { y: fmtInt(M.survey.y), n: fmtInt(M.survey.n) }) : '', !!M.survey));
+}
+
+function chartCard(id, title, sub, legendItems) {
+  var tblOn = !!tableView[id];
+  var btn = H('button', { type: 'button', class: 'linkbtn', 'aria-pressed': tblOn ? 'true' : 'false', text: tblOn ? t('showChart') : t('showTable') });
+  var head = H('div', { class: 'chart-head' }, [ H('div', null, [ H('h3', { text: title }), sub ? H('p', { text: sub }) : null ]), btn ]);
+  var card = H('figure', { class: 'card chart-card', id: 'card-' + id }, [ head ]);
+  if (legendItems && legendItems.length) {
+    var ul = H('ul', { class: 'legend' });
+    legendItems.forEach(function (li) {
+      var key = li.type === 'line' ? H('span', { class: 'k-line', style: 'border-color:' + li.color }) :
+        li.type === 'ref' ? H('span', { class: 'k-ref' }) :
+        li.type === 'wave' ? H('span', { class: 'k-wave' }) :
+        H('span', { class: 'k-rect', style: 'background:' + li.color });
+      ul.appendChild(H('li', null, [ key, li.label ]));
+    });
+    card.appendChild(ul);
+  }
+  var cbox = H('div', { class: 'chart-box', tabindex: '0', 'aria-label': title });
+  var tbox = H('div', { class: 'chart-table' });
+  cbox.hidden = tblOn; tbox.hidden = !tblOn;
+  card.appendChild(cbox); card.appendChild(tbox);
+  btn.addEventListener('click', function () { tableView[id] = !tableView[id]; renderCharts(); });
+  return { card: card, box: cbox, tbox: tbox, tableOn: tblOn };
+}
+
+var lastRender = null;
+function renderCharts() {
+  var d = current();
+  var M = metrics(d);
+  var s = d.settings;
+  var wrap = $('#charts');
+  var sec = $('#chartsSection');
+  hideTip();
+  wrap.innerHTML = '';
+  if (!hasEntries(d)) {
+    sec.hidden = false;
+    wrap.appendChild(H('div', { class: 'card chart-empty', text: t('chartsEmpty') }));
+    return;
+  }
+  var E = d.entries;
+  var months = displayMonths(d);
+  var P = M.P;
+  var val = function (m, k) { return entryVal(E, m, k); };
+  var waves = s.waves;
+
+  // C1 Probetrainings pro Monat
+  var c1 = chartCard('c1', t('c1Title'), t('c1Sub'), [ { color: 'var(--young)', label: t('lgYoung') }, { color: 'var(--other)', label: t('lgOther') }, { type: 'wave', label: t('lgWave') } ]);
+  wrap.appendChild(c1.card);
+  var c1young = months.map(function (m) { return val(m, 'trialsYoung'); });
+  var c1other = months.map(function (m) { var a = val(m, 'trials'), y = val(m, 'trialsYoung'); return a == null ? null : Math.max(0, a - (y || 0)); });
+  var c1tip = function (i) {
+    var m = months[i], a = val(m, 'trials'), y = val(m, 'trialsYoung'), r = val(m, 'registrations');
+    var foot = [];
+    if (r != null) foot.push(t('ttReg') + ': ' + fmtInt(r) + (r > 0 && a != null ? ' · ' + t('ttShow') + ' ' + fmtPct(a / r) : ''));
+    var note = E[m] && E[m].note; if (note) foot.push(note);
+    return { title: monthName(m), rows: [
+      { color: 'var(--ink-2)', value: a == null ? '–' : fmtInt(a), label: t('ttTrials') },
+      { color: 'var(--young)', value: y == null ? '–' : fmtInt(y), label: t('lgYoung') },
+      { color: 'var(--other)', value: a == null ? '–' : fmtInt(Math.max(0, a - (y || 0))), label: t('lgOther') }
+    ], foot: foot };
+  };
+  if (c1.tableOn) {
+    c1.tbox.appendChild(simpleTable([t('thMonth'), t('thTrials'), t('thTrialsYoung'), t('thReg'), t('thShow')].map(stripShy), months.map(function (m) {
+      var a = val(m, 'trials'), r = val(m, 'registrations');
+      return [monthName(m), fmtNullInt(a), fmtNullInt(val(m, 'trialsYoung')), fmtNullInt(r), (a != null && r) ? fmtPct(a / r) : '–'];
+    })));
+  } else {
+    barChart(c1.box, { months: months, segments: [ { color: 'var(--young)', values: c1young }, { color: 'var(--other)', values: c1other } ], waves: waves, integer: true, yFmt: fmtInt, tip: c1tip, aria: t('c1Title') });
+  }
+
+  // C2 Fortschritt kumuliert
+  var c2 = chartCard('c2', t('c2Title'), t('c2Sub', { start: monthName(s.start, false) }), [ { type: 'line', color: 'var(--young)', label: t('lgTrialsCum') }, { type: 'line', color: 'var(--new)', label: t('lgNewCum') }, { type: 'ref', label: t('lgTarget') } ]);
+  wrap.appendChild(c2.card);
+  var lastData = -1;
+  P.forEach(function (m, i) { var e = E[m]; if (e && (isNum(e.trialsYoung) || isNum(e.newMembersYoung))) lastData = i; });
+  var cumT = [], cumN = [], at = 0, an = 0;
+  P.forEach(function (m, i) {
+    at += val(m, 'trialsYoung') || 0; an += val(m, 'newMembersYoung') || 0;
+    cumT.push(i <= lastData ? at : null); cumN.push(i <= lastData ? an : null);
+  });
+  var c2tip = function (i) {
+    var foot = [];
+    if (isNum(cumT[i]) && cumT[i] > 0) foot.push(t('ttConv') + ': ' + fmtPct(cumN[i] / cumT[i]));
+    return { title: monthName(P[i]), rows: [
+      { color: 'var(--young)', value: isNum(cumT[i]) ? fmtInt(cumT[i]) : '–', label: t('lgTrialsCum') },
+      { color: 'var(--new)', value: isNum(cumN[i]) ? fmtInt(cumN[i]) : '–', label: t('lgNewCum') }
+    ], foot: foot.concat([t('refTrials', { n: fmtInt(s.targets.trialsYoung) }) + ' · ' + t('refNew', { n: fmtInt(s.targets.newYoung) })]) };
+  };
+  if (c2.tableOn) {
+    c2.tbox.appendChild(simpleTable([t('thMonth'), t('lgTrialsCum'), t('lgNewCum'), t('ttConv')], P.map(function (m, i) {
+      return [monthName(m), fmtNullInt(cumT[i]), fmtNullInt(cumN[i]), (isNum(cumT[i]) && cumT[i] > 0) ? fmtPct(cumN[i] / cumT[i]) : '–'];
+    })));
+  } else {
+    lineChart(c2.box, { months: P, series: [ { color: 'var(--young)', values: cumT }, { color: 'var(--new)', values: cumN } ],
+      refs: [ { value: s.targets.trialsYoung, label: t('refTrials', { n: fmtInt(s.targets.trialsYoung) }) }, { value: s.targets.newYoung, label: t('refNew', { n: fmtInt(s.targets.newYoung) }) } ],
+      integer: true, yFmt: fmtInt, tip: c2tip, aria: t('c2Title') });
+  }
+
+  // C3 Bestand
+  var c3 = chartCard('c3', t('c3Title'), t('c3Sub'), [ { type: 'line', color: 'var(--total)', label: t('lgTotal') }, { type: 'line', color: 'var(--young)', label: t('lgActiveYoung') } ]);
+  wrap.appendChild(c3.card);
+  var c3tot = months.map(function (m) { return val(m, 'activeEnd'); });
+  var c3young = months.map(function (m) { return val(m, 'activeEndYoung'); });
+  var c3tip = function (i) {
+    var a = c3tot[i], y = c3young[i];
+    return { title: monthName(months[i]), rows: [
+      { color: 'var(--total)', value: fmtNullInt(a), label: t('lgTotal') },
+      { color: 'var(--young)', value: fmtNullInt(y), label: t('lgActiveYoung') }
+    ], foot: (a && y != null) ? [t('ttShare') + ': ' + fmtPct(y / a)] : [] };
+  };
+  if (c3.tableOn) {
+    c3.tbox.appendChild(simpleTable([t('thMonth'), t('thActive'), t('thActiveYoung'), t('thShare')].map(stripShy), months.map(function (m, i) {
+      return [monthName(m), fmtNullInt(c3tot[i]), fmtNullInt(c3young[i]), (c3tot[i] && c3young[i] != null) ? fmtPct(c3young[i] / c3tot[i]) : '–'];
+    })));
+  } else {
+    lineChart(c3.box, { months: months, series: [ { color: 'var(--total)', values: c3tot }, { color: 'var(--young)', values: c3young } ], integer: true, yFmt: fmtInt, tip: c3tip, aria: t('c3Title') });
+  }
+
+  // C4 Herkunft
+  var c4 = chartCard('c4', t('c4Title'), t('c4Sub', { start: monthName(s.start, false), end: monthName(s.end, false) }), null);
+  wrap.appendChild(c4.card);
+  var srcItems = M.sources.filter(function (x) { return x.v > 0; }).map(function (x) { return { key: x.key, v: x.v, label: t('srcName')[x.key] }; });
+  srcItems.sort(function (a, b) { if (a.key === 'other') return 1; if (b.key === 'other') return -1; return b.v - a.v; });
+  if (c4.tableOn) {
+    c4.tbox.appendChild(simpleTable([t('thChannel'), t('thCount'), t('thShareCol')].map(stripShy), SOURCES.map(function (k) {
+      var it = M.sources.filter(function (x) { return x.key === k; })[0];
+      return [t('srcName')[k], fmtInt(it.v), M.srcTotal > 0 ? fmtPct(it.v / M.srcTotal) : '–'];
+    })));
+  } else {
+    hbarChart(c4.box, { items: srcItems, color: 'var(--channel)', aria: t('c4Title') });
+  }
+
+  // C5 Einblendungen
+  var c5 = chartCard('c5', t('c5Title'), t('c5Sub'), [ { type: 'wave', label: t('lgWave') } ]);
+  wrap.appendChild(c5.card);
+  var c5v = months.map(function (m) { return val(m, 'impressions'); });
+  var cumI = 0;
+  var c5cum = months.map(function (m) { if (P.indexOf(m) >= 0) cumI += val(m, 'impressions') || 0; return cumI; });
+  var c5tip = function (i) {
+    return { title: monthName(months[i]), rows: [ { color: 'var(--ads)', value: fmtNullInt(c5v[i]), label: t('lgImpr') } ],
+      foot: [t('ttCum', { start: monthName(s.start, false) }) + ': ' + fmtInt(c5cum[i]) + ' / ' + fmtInt(s.targets.impressions)] };
+  };
+  if (c5.tableOn) {
+    c5.tbox.appendChild(simpleTable([t('thMonth'), t('thImpr'), t('thCum')].map(stripShy), months.map(function (m, i) { return [monthName(m), fmtNullInt(c5v[i]), fmtInt(c5cum[i])]; })));
+  } else {
+    barChart(c5.box, { months: months, segments: [ { color: 'var(--ads)', values: c5v } ], waves: waves, integer: true, yFmt: fmtCompact, tip: c5tip, aria: t('c5Title') });
+  }
+
+  // C6 Werbekosten pro Probetraining
+  var c6 = chartCard('c6', t('c6Title'), t('c6Sub'), [ { color: 'var(--ads)', label: t('lgCost') }, { type: 'ref', label: t('refCost', { chf: fmtCHF(s.targets.costPerTrial) }) } ]);
+  wrap.appendChild(c6.card);
+  var c6v = [], c6mark = [];
+  months.forEach(function (m) {
+    var sp = val(m, 'adSpend'), p = paidTrials(E, m);
+    if (sp != null && sp > 0 && p != null && p > 0) { c6v.push(sp / p); c6mark.push(false); }
+    else { c6v.push(null); c6mark.push(sp != null && sp > 0); }
+  });
+  var c6tip = function (i) {
+    var m = months[i], sp = val(m, 'adSpend'), p = paidTrials(E, m);
+    var rows = [ { color: 'var(--ads)', value: isNum(c6v[i]) ? fmtCHF(c6v[i], 2) : '–', label: t('lgCost') } ];
+    var foot = [ t('ttSpend') + ': ' + (sp != null ? fmtCHF(sp) : '–') ];
+    foot.push(p != null && p > 0 ? t('ttPaid') + ': ' + fmtInt(p) : t('ttNoPaid'));
+    return { title: monthName(m), rows: rows, foot: foot };
+  };
+  if (c6.tableOn) {
+    c6.tbox.appendChild(simpleTable([t('thMonth'), t('thSpend'), t('thPaid'), t('thCost')].map(stripShy), months.map(function (m, i) {
+      var sp = val(m, 'adSpend'), p = paidTrials(E, m);
+      return [monthName(m), sp != null ? fmtCHF(sp) : '–', fmtNullInt(p), isNum(c6v[i]) ? fmtCHF(c6v[i], 2) : '–'];
+    })));
+  } else {
+    barChart(c6.box, { months: months, segments: [ { color: 'var(--ads)', values: c6v } ], markers: c6mark, refs: [ { value: s.targets.costPerTrial, label: t('refCost', { chf: fmtCHF(s.targets.costPerTrial) }) } ], waves: null, integer: false, yFmt: function (v) { return fmtInt(v); }, peakFmt: function (v) { return fmtCHF(v, 0); }, tip: c6tip, aria: t('c6Title') });
+  }
+
+  // C7 Bindung
+  var c7 = chartCard('c7', t('c7Title'), t('c7Sub') + ' ' + t('z5Target', { pct: fmtInt(s.targets.retention) + '%' }).replace(/^./, function (c) { return c.toUpperCase(); }) + '.', null);
+  wrap.appendChild(c7.card);
+  if (c7.tableOn) {
+    c7.tbox.appendChild(simpleTable([t('thCohort'), t('thNew'), t('thCheck'), t('thRetained'), t('thRate')].map(stripShy), M.cohorts.map(function (c) {
+      return [monthName(c.cohort), fmtInt(c.size), monthName(c.check), fmtNullInt(c.retained), c.retained != null ? fmtPct(Math.min(c.retained, c.size) / c.size) : '–'];
+    })));
+  } else {
+    c7.box.removeAttribute('tabindex');
+    if (!M.cohorts.length) {
+      c7.box.appendChild(H('div', { class: 'chart-empty', text: t('cohortNone') }));
+    } else {
+      var list = H('div', { class: 'cohorts' });
+      M.cohorts.forEach(function (c) {
+        var row = H('div', { class: 'cohort' });
+        row.appendChild(H('div', { class: 'lbl', text: t('cohortRow', { cohort: monthShort(c.cohort), check: monthShort(c.check) }) + ' ' + ymParts(c.check).y }));
+        if (c.retained != null) {
+          var f = Math.min(c.retained, c.size) / c.size;
+          row.appendChild(meter(f, 'var(--new)', 'var(--new-track)', s.targets.retention / 100, fmtPct(f)));
+          row.appendChild(H('div', { class: 'num' }, [ H('b', { text: fmtPct(f) }), ' · ' + t('cohortNum', { r: fmtInt(Math.min(c.retained, c.size)), s: fmtInt(c.size) }) ]));
+        } else {
+          row.appendChild(meter(0, 'var(--new)', '#f1f1f1', s.targets.retention / 100, ''));
+          row.appendChild(H('div', { class: 'num', style: 'color:var(--ink-2)', text: t('cohortOpen', { check: monthShort(c.check) + ' ' + ymParts(c.check).y }) }));
+        }
+        list.appendChild(row);
+      });
+      c7.box.appendChild(list);
+      c7.box.appendChild(H('p', { class: 'note' }, [ H('span', { style: 'display:inline-block;width:2px;height:12px;background:var(--ink);vertical-align:-1px;margin-right:6px' }), t('targetTick', { pct: fmtInt(s.targets.retention) + '%' }) ]));
+    }
+    if (M.survey) c7.box.appendChild(H('p', { class: 'note', text: t('stayLine', { y: fmtInt(M.survey.y), n: fmtInt(M.survey.n), pct: fmtPct(M.survey.rate) }) }));
+  }
+  lastRender = { w: wrap.clientWidth };
+}
+function fmtNullInt(v) { return isNum(v) ? fmtInt(v) : '–'; }
+function stripShy(s) { return String(s).replace(/\u00ad/g, ''); }
+
+function renderTable(d) {
+  var box = $('#dataTable');
+  box.innerHTML = '';
+  var months = Object.keys(d.entries).sort();
+  var tbl = H('table');
+  var head = [t('thMonth'), t('thSpend'), t('thImpr'), t('thReg'), t('thTrials'), t('thTrialsYoung'), t('thNew'), t('thNewYoung'), t('thExits'), t('thActive'), t('thActiveYoung'), t('thRetained'), t('thSurvey'), t('thNote')];
+  var trh = H('tr');
+  head.forEach(function (h) { trh.appendChild(H('th', { text: h })); });
+  tbl.appendChild(H('thead', null, trh));
+  var tb = H('tbody');
+  if (!months.length) {
+    tb.appendChild(H('tr', { class: 'empty-row' }, [ H('td', { colspan: String(head.length), text: t('tableEmpty') }) ]));
+  }
+  months.forEach(function (m) {
+    var e = d.entries[m];
+    var tr = H('tr');
+    tr.appendChild(H('td', null, demo ? monthName(m) : H('button', { type: 'button', class: 'linkbtn', style: 'font-size:13.5px', title: t('edit'), text: monthName(m), onclick: function () { openEntry(m); } })));
+    tr.appendChild(H('td', { text: isNum(e.adSpend) ? fmtCHF(e.adSpend).replace('CHF ', '') : '–' }));
+    ['impressions','registrations','trials','trialsYoung','newMembers','newMembersYoung','exits','activeEnd','activeEndYoung','retained'].forEach(function (k) { tr.appendChild(H('td', { text: fmtNullInt(e[k]) })); });
+    tr.appendChild(H('td', { text: isNum(e.surveyAnswers) ? (fmtNullInt(e.surveyStay) + ' / ' + fmtInt(e.surveyAnswers)) : '–' }));
+    tr.appendChild(H('td', { class: 'note-cell', text: e.note || '' }));
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb);
+  box.appendChild(tbl);
+}
+
+function renderHelp() {
+  var box = $('#helpBody');
+  box.innerHTML = '';
+  function det(title, items, open, para) {
+    var d = H('details', open ? { open: true } : null, [ H('summary', { text: title }) ]);
+    if (para) items.forEach(function (p) { d.appendChild(H('p', { text: p })); });
+    else { var ul = H('ul'); items.forEach(function (i) { ul.appendChild(H('li', { text: i })); }); d.appendChild(ul); }
+    return d;
+  }
+  box.appendChild(det(t('helpWhere'), t('helpWhereList'), false));
+  box.appendChild(det(t('helpCalc'), t('helpCalcList'), false));
+  box.appendChild(det(t('helpRules'), t('helpRulesList'), false));
+  box.appendChild(det(t('helpData'), t('helpDataText'), false, true));
+  $('#footer').textContent = t('footer');
+}
+
+function render() {
+  var d = current();
+  applyStatic();
+  renderStatus(d);
+  renderBanners();
+  renderWelcome();
+  var M = metrics(d);
+  renderTiles(M, d);
+  renderObs(M, d);
+  renderCharts();
+  renderTable(d);
+  renderHelp();
+}
+
+/* ------------------------------------------------------------------ *
+ *  Monat erfassen
+ * ------------------------------------------------------------------ */
+function defaultEntryMonth() {
+  var s = store.settings;
+  var m = addMonths(todayYM(), -1);
+  if (m < s.baseline) m = s.baseline;
+  var maxM = addMonths(s.end, 12);
+  if (m > maxM) m = maxM;
+  return m;
+}
+
+function parseInput(str, type) {
+  var raw = String(str == null ? '' : str).trim().replace(/[\s'’]/g, '');
+  if (raw === '') return { v: null };
+  raw = raw.replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(raw)) return { err: 'errNum' };
+  var v = Number(raw);
+  if (!isFinite(v) || v < 0) return { err: 'errNum' };
+  if (type === 'int' && Math.floor(v) !== v) return { err: 'errInt' };
+  if (type === 'chf') v = Math.round(v * 100) / 100;
+  return { v: v };
+}
+function inputValue(v) { return isNum(v) ? String(v) : ''; }
+
+function openEntry(month) {
+  if (demo) { toast(t('demoNoEdit')); return; }
+  var s = store.settings;
+  var dlg = $('#dlgEntry');
+  dlg.style.width = '';
+  var sel = month || defaultEntryMonth();
+  var inputs = {};
+  var errs = {};
+
+  function build() {
+    dlg.innerHTML = '';
+    inputs = {}; errs = {};
+    var e = store.entries[sel] ? store.entries[sel] : sanitizeEntry({});
+    var form = H('form', { class: 'dlg', novalidate: true });
+    var head = H('div', { class: 'dlg-head' }, [
+      H('div', null, [ H('h2', { id: 'entryTitle', text: t('entryTitle') }), H('p', { text: t('entrySub') }) ]),
+      H('button', { type: 'button', class: 'xbtn', 'aria-label': t('close'), text: '×', onclick: function () { dlg.close(); } })
+    ]);
+    var body = H('div', { class: 'dlg-body' });
+
+    // Monatsauswahl
+    var monthSel = H('select', { id: 'f-month' });
+    var opts = monthsBetween(s.baseline, addMonths(s.end, 12));
+    Object.keys(store.entries).forEach(function (k) { if (opts.indexOf(k) < 0) opts.push(k); });
+    if (opts.indexOf(sel) < 0) opts.push(sel);
+    opts.sort();
+    opts.forEach(function (m) {
+      var o = H('option', { value: m, text: monthName(m) + (store.entries[m] ? ' (' + t('monthHas') + ')' : '') });
+      if (m === sel) o.selected = true;
+      monthSel.appendChild(o);
+    });
+    monthSel.addEventListener('change', function () { sel = monthSel.value; build(); var ms = $('#f-month'); if (ms) ms.focus(); });
+    var mrow = H('div', { class: 'month-row' }, [ H('div', { class: 'field' }, [ H('label', { for: 'f-month', text: t('month') }), monthSel ]) ]);
+    if (store.entries[sel]) mrow.appendChild(H('div', { class: 'badge', text: t('monthEditing') }));
+    body.appendChild(mrow);
+
+    function field(k, label, hint, child, type) {
+      var id = 'f-' + k;
+      var inp = H('input', { id: id, type: 'text', inputmode: type === 'chf' ? 'decimal' : 'numeric', autocomplete: 'off', value: inputValue(k.indexOf('src.') === 0 ? e.src[k.slice(4)] : e[k]) });
+      var err = H('div', { class: 'err', id: id + '-err', hidden: true });
+      inp.setAttribute('aria-describedby', id + '-err');
+      inputs[k] = { el: inp, type: type || 'int' };
+      errs[k] = err;
+      return H('div', { class: 'field' + (child ? ' child' : '') }, [ H('label', { for: id, text: label }), hint ? H('div', { class: 'hint', text: hint }) : null, inp, err ]);
+    }
+
+    GROUPS.forEach(function (g) {
+      var fs = H('fieldset', null, [ H('legend', { class: 'group', text: t('g_' + g.key) }) ]);
+      var grid = H('div', { class: 'field-grid' });
+      g.fields.forEach(function (k) {
+        grid.appendChild(field(k, t('f_' + k), t('h_' + k), !!PARENT[k], k === 'adSpend' ? 'chf' : 'int'));
+      });
+      fs.appendChild(grid);
+      if (g.sources) {
+        var sf = H('div', { style: 'margin-top:14px' }, [ H('div', { style: 'font-weight:600;font-size:13.5px', text: t('srcTitle') }), H('div', { class: 'hint', style: 'font-size:12px;color:var(--ink-2)', text: t('srcHint') }) ]);
+        var sg = H('div', { class: 'src-grid' });
+        SOURCES.forEach(function (k) { sg.appendChild(field('src.' + k, t('srcLong')[k], '', false, 'int')); });
+        sf.appendChild(sg);
+        var sum = H('div', { class: 'sumline', id: 'srcSum', 'aria-live': 'polite' });
+        sf.appendChild(sum);
+        fs.appendChild(sf);
+      }
+      if (g.key === 'members') {
+        // Vorschlag für den Bestand
+        var sug = H('div', { class: 'suggest', id: 'sugActive' });
+        grid.insertBefore(H('div', { style: 'grid-column:1/-1;margin-top:-4px' }, sug), grid.children[4] || null);
+      }
+      if (g.retention) {
+        var cohort = addMonths(sel, -3);
+        var size = entryVal(store.entries, cohort, 'newMembers');
+        var rbox = H('div', { style: 'margin-top:14px' });
+        if (size != null && size > 0) {
+          var rf = field('retained', t('f_retained', { n: fmtInt(size), cohort: monthName(cohort), month: monthName(sel, false) }), t('h_retained'), false, 'int');
+          rf.style.maxWidth = '520px';
+          rbox.appendChild(rf);
+          inputs.retained.max = size;
+        } else if (size === 0) {
+          rbox.appendChild(H('p', { class: 'box-note', text: t('retainedNone', { cohort: monthName(cohort) }) }));
+        } else if (cohort >= s.start) {
+          rbox.appendChild(H('p', { class: 'box-note', text: t('retainedUnknown', { cohort: monthName(cohort) }) }));
+        }
+        if (rbox.childNodes.length) fs.appendChild(rbox);
+      }
+      body.appendChild(fs);
+    });
+
+    var note = H('textarea', { id: 'f-note', rows: '2', maxlength: '300' });
+    note.value = e.note || '';
+    body.appendChild(H('div', { class: 'field' }, [ H('label', { for: 'f-note', text: t('noteLabel') }), H('div', { class: 'hint', text: t('noteHint') }), note ]));
+
+    var foot = H('div', { class: 'dlg-foot' });
+    if (store.entries[sel]) {
+      foot.appendChild(H('button', { type: 'button', class: 'btn danger', text: t('del'), onclick: function () {
+        var name = monthName(sel);
+        confirmDialog({ title: t('delTitle', { month: name }), text: t('delText'), ok: t('del'), danger: true }).then(function (ok) {
+          if (!ok) return;
+          delete store.entries[sel];
+          persist(true);
+          dlg.close();
+          render();
+          toast(t('deleted', { month: name }));
+        });
+      } }));
+    }
+    foot.appendChild(H('div', { class: 'right' }, [
+      H('button', { type: 'button', class: 'btn', text: t('cancel'), onclick: function () { dlg.close(); } }),
+      H('button', { type: 'submit', class: 'btn primary', text: t('save') })
+    ]));
+    form.appendChild(head); form.appendChild(body); form.appendChild(foot);
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); submit(note); });
+    form.addEventListener('input', updateHelpers);
+    dlg.appendChild(form);
+    updateHelpers();
+  }
+
+  function readVal(k) { var i = inputs[k]; if (!i) return null; var r = parseInput(i.el.value, i.type); return r.err ? null : r.v; }
+
+  function updateHelpers() {
+    var trials = readVal('trials');
+    var tot = 0, any = false;
+    SOURCES.forEach(function (k) { var v = readVal('src.' + k); if (v != null) { tot += v; any = true; } });
+    var sum = $('#srcSum');
+    if (sum) {
+      sum.textContent = '';
+      sum.className = 'sumline';
+      if (any || trials != null) {
+        sum.textContent = t('srcSum', { s: fmtInt(tot), t: trials != null ? fmtInt(trials) : '–' });
+        if (any && trials != null && tot !== trials) {
+          sum.className = 'sumline mismatch';
+          sum.textContent += '. ' + t('srcMismatch');
+        }
+      }
+    }
+    var sug = $('#sugActive');
+    if (sug) {
+      sug.innerHTML = '';
+      var prev = entryVal(store.entries, addMonths(sel, -1), 'activeEnd');
+      var nw = readVal('newMembers'), ex = readVal('exits');
+      if (prev != null && (nw != null || ex != null)) {
+        var v = Math.max(0, prev + (nw || 0) - (ex || 0));
+        sug.appendChild(document.createTextNode(t('suggest', { v: fmtInt(v), prev: fmtInt(prev), n: fmtInt(nw || 0), e: fmtInt(ex || 0) })));
+        sug.appendChild(H('button', { type: 'button', class: 'linkbtn', text: t('suggestUse'), onclick: function () { inputs.activeEnd.el.value = String(v); updateHelpers(); } }));
+      }
+    }
+  }
+
+  function submit(noteEl) {
+    var out = sanitizeEntry({});
+    var firstErr = null;
+    Object.keys(inputs).forEach(function (k) {
+      var i = inputs[k];
+      var r = parseInput(i.el.value, i.type);
+      var msg = r.err ? t(r.err) : '';
+      if (!msg && r.v != null && PARENT[k]) {
+        var pv = readVal(PARENT[k]);
+        if (pv != null && r.v > pv) msg = t('errParent', { p: t('f_' + PARENT[k]) });
+      }
+      if (!msg && r.v != null && k === 'retained' && i.max != null && r.v > i.max) msg = t('errCohort', { n: fmtInt(i.max) });
+      i.el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      errs[k].textContent = msg;
+      errs[k].hidden = !msg;
+      if (msg && !firstErr) firstErr = i.el;
+      if (!msg) {
+        if (k.indexOf('src.') === 0) out.src[k.slice(4)] = r.v; else out[k] = r.v;
+      }
+    });
+    if (firstErr) { firstErr.focus(); return; }
+    out.note = (noteEl.value || '').trim().slice(0, 300);
+    var empty = NUM_FIELDS.every(function (k) { return out[k] == null; }) && SOURCES.every(function (k) { return out.src[k] == null; }) && !out.note;
+    var name = monthName(sel);
+    if (empty) {
+      if (store.entries[sel]) { delete store.entries[sel]; persist(true); }
+      dlg.close(); render(); toast(t('savedEmpty')); return;
+    }
+    store.entries[sel] = out;
+    persist(true);
+    dlg.close();
+    render();
+    toast(t('saved', { month: name }));
+  }
+
+  build();
+  dlg.showModal();
+  var first = dlg.querySelector('#f-adSpend');
+  if (first && !month) { var ms = dlg.querySelector('#f-month'); if (ms) ms.focus(); } else if (first) first.focus();
+}
+
+/* ------------------------------------------------------------------ *
+ *  Einstellungen
+ * ------------------------------------------------------------------ */
+function openSettings() {
+  var d = current();
+  if (demo) { toast(t('demoNoEdit')); return; }
+  var s = clone(store.settings);
+  var dlg = $('#dlgSettings');
+  dlg.innerHTML = '';
+  var form = H('form', { class: 'dlg', novalidate: true });
+  var inp = {};
+  function num(k, label, val) {
+    var id = 's-' + k;
+    var i = H('input', { id: id, type: 'text', inputmode: 'decimal', value: String(val) });
+    inp[k] = i;
+    return H('div', { class: 'field' }, [ H('label', { for: id, text: label }), i ]);
+  }
+  function monthSelect(k, label, val) {
+    var id = 's-' + k;
+    var sel = H('select', { id: id });
+    monthsBetween('2026-01', '2030-12').forEach(function (m) { var o = H('option', { value: m, text: monthName(m) }); if (m === val) o.selected = true; sel.appendChild(o); });
+    inp[k] = sel;
+    return H('div', { class: 'field' }, [ H('label', { for: id, text: label }), sel ]);
+  }
+  function dateInput(k, label, val) {
+    var id = 's-' + k;
+    var i = H('input', { id: id, type: 'date', value: val || '' });
+    inp[k] = i;
+    return H('div', { class: 'field' }, [ H('label', { for: id, text: label }), i ]);
+  }
+  var body = H('div', { class: 'dlg-body' });
+  var g1 = H('div', { class: 'field-grid' });
+  ['impressions','trialsYoung','conversion','newYoung','retention','costPerTrial'].forEach(function (k) { g1.appendChild(num(k, t('s_' + k), s.targets[k])); });
+  body.appendChild(H('fieldset', null, [ H('legend', { class: 'group', text: t('s_targets') }), g1 ]));
+  var g2 = H('div', { class: 'field-grid' });
+  g2.appendChild(monthSelect('baseline', t('s_baseline'), s.baseline));
+  g2.appendChild(monthSelect('start', t('s_start'), s.start));
+  g2.appendChild(monthSelect('end', t('s_end'), s.end));
+  g2.appendChild(dateInput('z1deadline', t('s_z1deadline'), s.z1.deadline));
+  body.appendChild(H('fieldset', null, [ H('legend', { class: 'group', text: t('s_period') }), g2 ]));
+  var g3 = H('div', { class: 'field-grid' });
+  [0, 1].forEach(function (i) {
+    var w = s.waves[i] || { from: '', to: '' };
+    g3.appendChild(dateInput('w' + i + 'from', t('s_waveFrom', { n: i + 1 }), w.from));
+    g3.appendChild(dateInput('w' + i + 'to', t('s_waveTo'), w.to));
+  });
+  body.appendChild(H('fieldset', null, [ H('legend', { class: 'group', text: t('s_waves') }), g3 ]));
+  var errBox = H('div', { class: 'err', style: 'color:#b3261e;font-size:13px', hidden: true });
+  body.appendChild(errBox);
+  var foot = H('div', { class: 'dlg-foot' }, [
+    H('button', { type: 'button', class: 'btn', text: t('reset'), onclick: function () {
+      var def = DEFAULT_SETTINGS;
+      Object.keys(def.targets).forEach(function (k) { inp[k].value = String(def.targets[k]); });
+      inp.baseline.value = def.baseline; inp.start.value = def.start; inp.end.value = def.end; inp.z1deadline.value = def.z1.deadline;
+      inp.w0from.value = def.waves[0].from; inp.w0to.value = def.waves[0].to; inp.w1from.value = def.waves[1].from; inp.w1to.value = def.waves[1].to;
+    } }),
+    H('div', { class: 'right' }, [ H('button', { type: 'button', class: 'btn', text: t('cancel'), onclick: function () { dlg.close(); } }), H('button', { type: 'submit', class: 'btn primary', text: t('save') }) ])
+  ]);
+  form.appendChild(H('div', { class: 'dlg-head' }, [ H('div', null, [ H('h2', { id: 'settingsTitle', text: t('settingsTitle') }), H('p', { text: t('settingsSub') }) ]), H('button', { type: 'button', class: 'xbtn', 'aria-label': t('close'), text: '×', onclick: function () { dlg.close(); } }) ]));
+  form.appendChild(body); form.appendChild(foot);
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var ns = clone(store.settings);
+    var bad = false;
+    Object.keys(ns.targets).forEach(function (k) {
+      var r = parseInput(inp[k].value, 'dec');
+      if (r.err || r.v == null) { inp[k].setAttribute('aria-invalid', 'true'); bad = true; } else { inp[k].setAttribute('aria-invalid', 'false'); ns.targets[k] = r.v; }
+    });
+    ns.baseline = inp.baseline.value; ns.start = inp.start.value; ns.end = inp.end.value;
+    if (validDate(inp.z1deadline.value)) ns.z1.deadline = inp.z1deadline.value;
+    ns.waves = [];
+    [0, 1].forEach(function (i) {
+      var f = inp['w' + i + 'from'].value, to = inp['w' + i + 'to'].value;
+      if (validDate(f) && validDate(to) && f <= to) ns.waves.push({ from: f, to: to });
+    });
+    if (!(ns.baseline < ns.start && ns.start <= ns.end)) { errBox.textContent = t('s_errPeriod'); errBox.hidden = false; return; }
+    if (bad) return;
+    store.settings = ns;
+    persist(true);
+    dlg.close();
+    render();
+    toast(t('settingsSaved'));
+  });
+  dlg.appendChild(form);
+  dlg.showModal();
+}
+
+/* ------------------------------------------------------------------ *
+ *  Beispiel, Zurücksetzen, Menü
+ * ------------------------------------------------------------------ */
+function startDemo() {
+  var entries = {};
+  Object.keys(DEMO_ENTRIES).forEach(function (k) { entries[k] = sanitizeEntry(DEMO_ENTRIES[k]); });
+  var st = clone(DEFAULT_SETTINGS);
+  st.z1 = { done: true, date: '2027-01-29', deadline: '2027-01-31' };
+  demo = { entries: entries, settings: st };
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function resetAll() {
+  confirmDialog({ title: t('resetTitle'), text: t('resetText'), ok: t('resetBtn'), danger: true }).then(function (ok) {
+    if (!ok) return;
+    demo = null;
+    store = freshStore();
+    if (canStore) { try { window.localStorage.removeItem(STORE_KEY); } catch (e) {} }
+    render();
+    toast(t('resetDone'));
+  });
+}
+
+/* Drucken: Grafiken in Druckbreite neu zeichnen, damit die Schrift lesbar bleibt */
+var printing = false;
+function preparePrint() {
+  $('#printHead').textContent = t('printHead', { date: fmtDateTime(new Date().toISOString()) });
+  if (printing) return;
+  printing = true;
+  document.body.classList.add('print-prep');
+  renderCharts();
+}
+function restorePrint() {
+  if (!printing) return;
+  printing = false;
+  document.body.classList.remove('print-prep');
+  renderCharts();
+}
+window.__kpiPreparePrint = preparePrint;
+window.__kpiRestorePrint = restorePrint;
+
+function closeMenu() { $('#menuList').hidden = true; $('#btnMore').setAttribute('aria-expanded', 'false'); }
+function initEvents() {
+  $('#btnEnter').addEventListener('click', function () { openEntry(); });
+  $('#btnBackup').addEventListener('click', doBackup);
+  $('#btnHelp').addEventListener('click', function () {
+    var h = $('#help');
+    var first = h.querySelector('details');
+    if (first) first.open = true;
+    h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('#btnMore').addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    var list = $('#menuList');
+    var open = list.hidden;
+    list.hidden = !open;
+    $('#btnMore').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var f = list.querySelector('button'); if (f) f.focus(); }
+  });
+  $('#menuList').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-action]');
+    if (!b) return;
+    closeMenu();
+    var a = b.getAttribute('data-action');
+    if (a === 'import') startImport();
+    else if (a === 'csv') doCsv();
+    else if (a === 'print') setTimeout(function () { preparePrint(); window.print(); }, 50);
+    else if (a === 'settings') openSettings();
+    else if (a === 'demo') { if (demo) { demo = null; render(); } else startDemo(); }
+    else if (a === 'reset') resetAll();
+  });
+  $('#menuList').addEventListener('keydown', function (ev) {
+    var items = Array.prototype.slice.call($('#menuList').querySelectorAll('button'));
+    var i = items.indexOf(document.activeElement);
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (ev.key === 'Escape') { closeMenu(); $('#btnMore').focus(); }
+  });
+  document.addEventListener('click', function (ev) { if (!ev.target.closest('.menu')) closeMenu(); });
+  document.addEventListener('pointerdown', function (ev) { if (!ev.target.closest('.chart-box') && !ev.target.closest('#card-c4')) hideTip(); });
+  window.addEventListener('scroll', function () { hideTip(); }, { passive: true });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
+    b.addEventListener('click', function () {
+      lang = b.getAttribute('data-lang');
+      try { window.localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      render();
+    });
+  });
+  $('#fileImport').addEventListener('change', function (ev) { handleImportFile(ev.target.files && ev.target.files[0]); });
+  window.addEventListener('storage', function (ev) { if (ev.key === STORE_KEY) { store = loadStore(); render(); } });
+  var rt = null, lastW = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { var w = $('#charts').clientWidth; if (w !== lastW) { lastW = w; renderCharts(); } }, 150);
+  });
+  window.addEventListener('beforeprint', preparePrint);
+  window.addEventListener('afterprint', restorePrint);
+}
+
+/* Start */
+(function initLang() {
+  var saved = null;
+  try { saved = window.localStorage.getItem(LANG_KEY); } catch (e) {}
+  if (saved === 'de' || saved === 'en') lang = saved;
+  else lang = /^de/i.test(navigator.language || '') ? 'de' : (/^(en)/i.test(navigator.language || '') ? 'en' : 'de');
+})();
+initEvents();
+render();
+if (/[?&#]demo\b/.test(location.search + location.hash) && !hasEntries(store)) startDemo();
+
+})();
+</script>
+</body>
+</html>
