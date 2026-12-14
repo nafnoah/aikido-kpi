@@ -119,7 +119,7 @@ h2{font-size:18px;margin:0 0 4px;font-weight:700}
 .waves b{color:var(--ink);font-weight:600}
 
 /* Grafiken */
-.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:12px}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
 .chart-card{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 .chart-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .chart-head h3{font-size:15px;margin:0;font-weight:650}
@@ -148,7 +148,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-th{font-size:12px;font-weight:600;color:var(--ink-2);vertical-align:bottom;white-space:normal;min-width:72px;-webkit-hyphens:auto;hyphens:auto}
+th{font-size:12px;font-weight:600;color:var(--ink-2);vertical-align:bottom;white-space:normal;min-width:72px}
 th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}
 td.note-cell{text-align:left;white-space:normal;min-width:180px;color:var(--ink-2)}
 tbody tr:hover td{background:#fafafa}
@@ -184,8 +184,8 @@ dialog::backdrop{background:rgba(25,25,25,.45)}
 .dlg-foot .right{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .xbtn{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--ink-2);padding:2px 6px;border-radius:8px}
 .xbtn:hover{background:#f2f2f2}
-fieldset{border:0;margin:0 0 18px;padding:0}
-legend.group{font-size:15px;font-weight:700;margin:0 0 10px;padding:0}
+fieldset{border:0;margin:0 0 24px;padding:0}
+legend.group{font-size:16px;font-weight:700;margin:0 0 6px;padding:0}
 .field-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 16px}
 .field{display:flex;flex-direction:column;gap:4px}
 .field label{font-size:13.5px;font-weight:600}
@@ -196,13 +196,27 @@ legend.group{font-size:15px;font-weight:700;margin:0 0 10px;padding:0}
 .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--focus);outline-offset:0;border-color:#5a9be6}
 .field input[aria-invalid="true"]{border-color:#c4302b;background:#fff8f7}
 .field .err{font-size:12.5px;color:#b3261e}
-.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px;margin-top:6px}
-.src-grid .field label{font-weight:500;font-size:13px}
+.frows{border-top:1px solid var(--grid)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:3px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--grid)}
+.frow label{font-size:14px;font-weight:600;line-height:1.3}
+.frow .hint{font-size:12px;color:var(--ink-2);line-height:1.35;margin-top:2px}
+.frow input{border:1px solid var(--line-ui);border-radius:8px;padding:8px 10px;font-size:15px;width:100%;min-height:40px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.frow input:focus{outline:3px solid var(--focus);outline-offset:0;border-color:#5a9be6}
+.frow input[aria-invalid="true"]{border-color:#c4302b;background:#fff8f7}
+.frow .err{grid-column:1 / -1;font-size:12.5px;color:#b3261e;text-align:right}
+.frow.child{padding-left:24px}
+.frow.child label{font-weight:500}
+.frow.child .ftext{position:relative}
+.frow.child .ftext::before{content:"";position:absolute;left:-15px;top:1px;width:9px;height:9px;border-left:2px solid var(--line-ui);border-bottom:2px solid var(--line-ui);border-bottom-left-radius:3px}
+.frow.src{grid-template-columns:minmax(0,1fr) 92px}
+.src-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:28px;border-top:1px solid var(--grid);margin-top:8px}
+.subhead{font-weight:600;font-size:14px;margin-top:16px}
+.frow-note{padding:6px 0 8px;border-bottom:1px solid var(--grid)}
 .sumline{font-size:13px;color:var(--ink-2);margin-top:8px;display:flex;gap:6px;align-items:center}
 .sumline.mismatch{color:#8a5a00}
 .suggest{font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .box-note{background:var(--page);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink-2);margin:4px 0 0}
-.month-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin-bottom:18px}
+.month-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin-bottom:20px}
 .month-row .field{min-width:220px}
 .badge{font-size:12px;color:var(--ink-2)}
 
@@ -218,6 +232,7 @@ legend.group{font-size:15px;font-weight:700;margin:0 0 10px;padding:0}
   .actions .btn.primary{flex:1;justify-content:center}
   .menu-list{min-width:260px}
   .cohorts{gap:10px 10px;font-size:13px}
+  .frow.src{grid-template-columns:minmax(0,1fr) 132px}
   .dlg-head,.dlg-body,.dlg-foot{padding-left:16px;padding-right:16px}
 }
 @media print{
@@ -333,14 +348,13 @@ var DEFAULT_SETTINGS = {
   z1: { done: false, date: '', deadline: '2027-01-31' }
 };
 
-var NUM_FIELDS = ['adSpend','impressions','registrations','trials','trialsYoung','newMembers','newMembersYoung','exits','activeEnd','activeEndYoung','retained','surveyAnswers','surveyStay'];
+var NUM_FIELDS = ['adSpend','impressions','registrations','trials','trialsYoung','newMembers','newMembersYoung','exits','activeEnd','activeEndYoung','retained'];
 var SOURCES = ['instagram','referral','university','google','flyer','meetup','other'];
-var PARENT = { trialsYoung: 'trials', newMembersYoung: 'newMembers', activeEndYoung: 'activeEnd', surveyStay: 'surveyAnswers' };
+var PARENT = { trialsYoung: 'trials', newMembersYoung: 'newMembers', activeEndYoung: 'activeEnd' };
 var GROUPS = [
   { key: 'ads', fields: ['adSpend','impressions'] },
   { key: 'trials', fields: ['registrations','trials','trialsYoung'], sources: true },
-  { key: 'members', fields: ['newMembers','newMembersYoung','exits','activeEnd','activeEndYoung'], retention: true },
-  { key: 'survey', fields: ['surveyAnswers','surveyStay'] }
+  { key: 'members', fields: ['newMembers','newMembersYoung','exits','activeEnd','activeEndYoung'], retention: true }
 ];
 
 var MONTHS = {
@@ -420,9 +434,8 @@ de: {
   remaining: 'noch {n}',
   ofTarget: '{pct} des Ziels',
   obsReg: 'Anmeldungen zum Probetraining', obsRegSub: '{start} bis {end}',
-  obsShow: 'Erscheinungsquote', obsShowSub: '{t} von {r} Angemeldeten kamen ins Probetraining',
+  obsShow: 'Erscheinungsquote', obsShowSub: '{t} von {r} Anmeldungen kamen ins Probetraining',
   obsShare: 'Anteil 18- bis 26-Jähriger an den Mitgliedern', obsShareSub: '{m0}: {v0}, {m1}: {v1}', obsShareNeed: 'Braucht den Bestand im {m0} und in einem späteren Monat',
-  obsStay: 'Bleibeabsicht (Kurzumfrage)', obsStaySub: '{y} von {n} Antworten «wahrscheinlich noch dabei»',
   // Grafiken
   c1Title: 'Probetrainings pro Monat', c1Sub: 'Personen beim ersten Training. Graue Flächen: Kampagnenwellen.',
   c2Title: 'Fortschritt bei Z3 und Z4', c2Sub: 'Seit {start} zusammengezählt, nur 18- bis 26-Jährige.',
@@ -442,19 +455,18 @@ de: {
   noData: 'Noch keine Daten für diese Grafik.',
   cohortRow: '{cohort} → {check}', cohortOpen: 'Prüfung {check}', cohortNum: '{r} von {s}',
   cohortNone: 'Noch keine Neumitglieder erfasst. Die erste Auswertung ist drei Monate nach dem ersten Eintritt möglich.',
-  stayLine: 'Kurzumfrage: {y} von {n} Antworten «wahrscheinlich noch dabei» ({pct}).',
   targetTick: 'Ziel {pct}',
   // Tabelle
-  thMonth: 'Monat', thSpend: 'Werbeausgaben CHF', thImpr: 'Einblendungen', thReg: 'Anmeldungen', thTrials: 'Probetrainings', thTrialsYoung: 'davon 18–26',
-  thSrc: 'Herkunft', thNew: 'Neumitglieder', thNewYoung: 'davon 18–26', thExits: 'Austritte', thActive: 'Aktive Mitglieder', thActiveYoung: 'davon 18–26',
-  thRetained: 'Noch aktiv nach 3 Monaten', thSurvey: 'Kurzumfrage', thNote: 'Notiz', thEdit: '', edit: 'Bearbeiten',
+  thMonth: 'Monat', thSpend: 'Werbung CHF', thImpr: 'Einblendungen', thReg: 'Anmeldungen', thTrials: 'Probetrainings', thTrialsYoung: 'davon 18–26',
+  thSrc: 'Herkunft', thNew: 'Neumitglieder', thNewYoung: 'davon 18–26', thExits: 'Austritte', thActive: 'Aktive', thActiveYoung: 'davon 18–26',
+  thRetained: 'Bindung: noch aktiv', thNote: 'Notiz', thEdit: '', edit: 'Bearbeiten',
   thShare: 'Anteil 18–26', thShow: 'Erscheinungsquote', thCost: 'Kosten pro Probetraining', thPaid: 'über Instagram/Google', thCum: 'zusammen',
   thChannel: 'Kanal', thCount: 'Probetrainings', thShareCol: 'Anteil', thCohort: 'Eintrittsmonat', thCheck: 'geprüft im', thRate: 'Quote',
   tableEmpty: 'Noch keine Monate erfasst.',
   // Formular
   entryTitle: 'Monat erfassen', entrySub: 'Alle Felder sind freiwillig. Leer lassen, was nicht bekannt ist. Bitte keine Namen eintragen.',
   month: 'Monat', monthHas: 'bereits erfasst', monthEditing: 'Dieser Monat ist schon erfasst. Änderungen überschreiben die bisherigen Zahlen.',
-  g_ads: '1 Werbung', g_trials: '2 Probetrainings', g_members: '3 Mitglieder', g_survey: '4 Kurzumfrage (freiwillig)',
+  g_ads: '1 Werbung', g_trials: '2 Probetrainings', g_members: '3 Mitglieder',
   srcTitle: 'Wie haben sie von uns erfahren?', srcHint: 'Anzahl Probetrainings je Kanal, gemäss der Frage im Anmeldeformular oder beim ersten Training.',
   srcSum: 'Summe der Kanäle: {s}, Probetrainings: {t}', srcMismatch: 'Die Summe weicht von der Zahl der Probetrainings ab. Das ist erlaubt, aber bitte kurz prüfen.',
   f_adSpend: 'Werbeausgaben in CHF', h_adSpend: 'Meta und Google zusammen, für diesen Monat',
@@ -467,8 +479,6 @@ de: {
   f_exits: 'Austritte', h_exits: 'Mitglieder, die in diesem Monat aufgehört haben',
   f_activeEnd: 'Aktive Mitglieder am Monatsende', h_activeEnd: 'gemäss Mitgliederliste, ohne Personen in einer Pause',
   f_activeEndYoung: 'davon 18 bis 26 Jahre', h_activeEndYoung: '',
-  f_surveyAnswers: 'Antworten in der Kurzumfrage', h_surveyAnswers: 'nach vier Wochen oder nach drei Monaten',
-  f_surveyStay: 'davon «wahrscheinlich noch dabei»', h_surveyStay: 'Frage: «Wie wahrscheinlich trainierst du in drei Monaten noch bei uns?»',
   f_retained: 'Eintritte im {cohort}: {n}. Wie viele davon trainieren Ende {month} noch?',
   h_retained: 'für das Ziel Z5 (Bindung nach drei Monaten)',
   retainedNone: 'Im {cohort} sind keine Neumitglieder erfasst. Für die Bindung gibt es diesen Monat nichts einzutragen.',
@@ -500,8 +510,7 @@ de: {
     'Werbeausgaben und Einblendungen: im Meta-Werbeanzeigenmanager (Zeitraum auf den Monat stellen, Spalten «Ausgegebener Betrag» und «Impressionen»). Die Kosten der Google-Anzeigen stehen in Google Ads unter «Kampagnen». Die Ausgaben beider Plattformen zusammenzählen.',
     'Anmeldungen: Anzahl Anmeldungen über das Formular auf der Website oder per E-Mail.',
     'Probetrainings und Herkunft: Präsenzliste der Trainerin und die Frage «Wie hast du von uns erfahren?» im Anmeldeformular oder beim ersten Training.',
-    'Neumitglieder, Austritte und Bestand: Mitgliederliste mit Eintrittsdatum und Altersgruppe.',
-    'Kurzumfrage: Auswertung des QR-Fragebogens nach vier Wochen und nach drei Monaten.'
+    'Neumitglieder, Austritte und Bestand: Mitgliederliste mit Eintrittsdatum und Altersgruppe.'
   ],
   helpCalc: 'Wie rechnet der Tracker?',
   helpCalcList: [
@@ -527,10 +536,11 @@ de: {
     'Ein Kanal bringt kaum Probetrainings: Zeit und Reserve zum wirksamsten Kanal verschieben.',
     'Werbekosten pro Probetraining über dem Ziel: andere Reels testen, Alter und Gebiet prüfen oder Budget zur Präsenz an Hochschulen verschieben.'
   ],
-  footer: 'Erstellt von einer Projektgruppe der Hochschule Luzern (HSLU) für das Marketingkonzept 2027 der Aikido Orangerie. Die Massnahmen M1 bis M18 und die Ziele Z1 bis Z6 sind im Konzept beschrieben. Version 1.0, Dezember 2026.',
+  footer: 'Erstellt von einer Projektgruppe der Hochschule Luzern (HSLU) für das Marketingkonzept 2027 der Aikido Orangerie. Die Massnahmen M1 bis M18 und die Ziele Z1 bis Z6 sind im Konzept beschrieben. Version 1.1, Dezember 2026.',
   printHead: 'KPI-Bericht Aikido Orangerie, Stand {date}',
   srcName: { instagram: 'Instagram', referral: 'Empfehlung', university: 'Hochschule', google: 'Google und Website', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
   srcLong: { instagram: 'Instagram', referral: 'Empfehlung (Freunde, Mitglieder)', university: 'Hochschule (Auftritt, Hochschulsport, Verein)', google: 'Google und Website', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
+  srcExpl: { instagram: 'Beiträge oder Werbung', referral: 'Freunde oder Mitglieder', university: 'Auftritt, Hochschulsport, Verein', google: 'Suche oder Website', flyer: '', meetup: '', other: '' },
   csvName: 'aikido-orangerie-kpi', backupName: 'aikido-orangerie-kpi-sicherung'
 },
 en: {
@@ -593,9 +603,8 @@ en: {
   remaining: '{n} to go',
   ofTarget: '{pct} of target',
   obsReg: 'Sign-ups for a trial session', obsRegSub: '{start} to {end}',
-  obsShow: 'Show-up rate', obsShowSub: '{t} of {r} sign-ups came to the trial session',
+  obsShow: 'Show-up rate', obsShowSub: '{t} of {r} sign-ups came to their trial session',
   obsShare: 'Share of members aged 18 to 26', obsShareSub: '{m0}: {v0}, {m1}: {v1}', obsShareNeed: 'Needs the member count for {m0} and a later month',
-  obsStay: 'Intention to stay (short survey)', obsStaySub: '{y} of {n} answers “probably still with us”',
   c1Title: 'Trial sessions per month', c1Sub: 'People at their first session. Grey areas: campaign waves.',
   c2Title: 'Progress on Z3 and Z4', c2Sub: 'Cumulative since {start}, ages 18 to 26 only.',
   c3Title: 'Active members at month end', c3Sub: 'All members and those aged 18 to 26.',
@@ -614,17 +623,16 @@ en: {
   noData: 'No data for this chart yet.',
   cohortRow: '{cohort} → {check}', cohortOpen: 'check {check}', cohortNum: '{r} of {s}',
   cohortNone: 'No new members entered yet. The first check is possible three months after the first new member joins.',
-  stayLine: 'Short survey: {y} of {n} answers “probably still with us” ({pct}).',
   targetTick: 'Target {pct}',
   thMonth: 'Month', thSpend: 'Ad spend CHF', thImpr: 'Impressions', thReg: 'Sign-ups', thTrials: 'Trial sessions', thTrialsYoung: 'of which 18–26',
   thSrc: 'Channel', thNew: 'New members', thNewYoung: 'of which 18–26', thExits: 'Left', thActive: 'Active members', thActiveYoung: 'of which 18–26',
-  thRetained: 'Still active after 3 months', thSurvey: 'Short survey', thNote: 'Note', thEdit: '', edit: 'Edit',
+  thRetained: 'Still active after 3 months', thNote: 'Note', thEdit: '', edit: 'Edit',
   thShare: 'Share 18–26', thShow: 'Show-up rate', thCost: 'Cost per trial session', thPaid: 'via Instagram/Google', thCum: 'cumulative',
   thChannel: 'Channel', thCount: 'Trial sessions', thShareCol: 'Share', thCohort: 'Month joined', thCheck: 'checked in', thRate: 'Rate',
   tableEmpty: 'No months entered yet.',
   entryTitle: 'Enter a month', entrySub: 'All fields are optional. Leave a field empty if you do not know the figure. Please do not enter names.',
   month: 'Month', monthHas: 'already entered', monthEditing: 'This month has already been entered. Changes replace the previous figures.',
-  g_ads: '1 Advertising', g_trials: '2 Trial sessions', g_members: '3 Members', g_survey: '4 Short survey (optional)',
+  g_ads: '1 Advertising', g_trials: '2 Trial sessions', g_members: '3 Members',
   srcTitle: 'How did they hear about us?', srcHint: 'Number of trial sessions per channel, based on the question in the sign-up form or at the first session.',
   srcSum: 'Sum of channels: {s}, trial sessions: {t}', srcMismatch: 'The sum differs from the number of trial sessions. That is allowed, but please check.',
   f_adSpend: 'Ad spend in CHF', h_adSpend: 'Meta and Google combined, for this month',
@@ -637,8 +645,6 @@ en: {
   f_exits: 'Members who left', h_exits: 'stopped training this month',
   f_activeEnd: 'Active members at month end', h_activeEnd: 'from the member list, excluding people on a break',
   f_activeEndYoung: 'of which aged 18 to 26', h_activeEndYoung: '',
-  f_surveyAnswers: 'Responses to the short survey', h_surveyAnswers: 'after four weeks or after three months',
-  f_surveyStay: 'of which “probably still with us”', h_surveyStay: 'question: “How likely are you to still train with us in three months?”',
   f_retained: 'New members in {cohort}: {n}. How many of them still train at the end of {month}?',
   h_retained: 'for goal Z5 (retention after three months)',
   retainedNone: 'No new members were entered for {cohort}. There is nothing to enter for retention this month.',
@@ -667,8 +673,7 @@ en: {
     'Ad spend and impressions: in Meta Ads Manager (set the date range to the month, columns “Amount spent” and “Impressions”). The cost of the Google ads is in Google Ads under “Campaigns”. Add up the spend of both platforms.',
     'Sign-ups: number of sign-ups via the website form or by e-mail.',
     'Trial sessions and channels: the trainer’s attendance list and the question “How did you hear about us?” in the sign-up form or at the first session.',
-    'New members, members who left and member count: member list with joining date and age group.',
-    'Short survey: results of the QR questionnaire after four weeks and after three months.'
+    'New members, members who left and member count: member list with joining date and age group.'
   ],
   helpCalc: 'How does the tracker calculate?',
   helpCalcList: [
@@ -694,10 +699,11 @@ en: {
     'A channel brings hardly any trial sessions: move time and the reserve budget to the most effective channel.',
     'Ad cost per trial session above target: test other Reels, check age and area targeting, or move budget to university visits.'
   ],
-  footer: 'Created by a project group of Lucerne University of Applied Sciences and Arts (HSLU) for the 2027 marketing concept of Aikido Orangerie. Measures M1 to M18 and goals Z1 to Z6 are described in the concept. Version 1.0, December 2026.',
+  footer: 'Created by a project group of Lucerne University of Applied Sciences and Arts (HSLU) for the 2027 marketing concept of Aikido Orangerie. Measures M1 to M18 and goals Z1 to Z6 are described in the concept. Version 1.1, December 2026.',
   printHead: 'KPI report Aikido Orangerie, as of {date}',
   srcName: { instagram: 'Instagram', referral: 'Recommendation', university: 'University', google: 'Google and website', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
   srcLong: { instagram: 'Instagram', referral: 'Recommendation (friends, members)', university: 'University (visit, university sports, club)', google: 'Google and website', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
+  srcExpl: { instagram: 'posts or ads', referral: 'friends or members', university: 'visit, university sports, club', google: 'search or website', flyer: '', meetup: '', other: '' },
   csvName: 'aikido-orangerie-kpi', backupName: 'aikido-orangerie-kpi-backup'
 }
 };
@@ -707,13 +713,13 @@ var DEMO_ENTRIES = {
   '2027-01': { adSpend: 0, impressions: 0, registrations: 2, trials: 1, trialsYoung: 0, src: { meetup: 1 }, newMembers: 0, newMembersYoung: 0, exits: 0, activeEnd: 21, activeEndYoung: 4 },
   '2027-02': { adSpend: 170, impressions: 15800, registrations: 11, trials: 8, trialsYoung: 5, src: { instagram: 3, referral: 2, university: 1, google: 1, meetup: 1 }, newMembers: 1, newMembersYoung: 1, exits: 1, activeEnd: 21, activeEndYoung: 5 },
   '2027-03': { adSpend: 0, impressions: 0, registrations: 7, trials: 6, trialsYoung: 4, src: { referral: 3, university: 1, instagram: 1, meetup: 1 }, newMembers: 3, newMembersYoung: 2, exits: 0, activeEnd: 24, activeEndYoung: 7, note: 'Bring-a-Friend-Abend am 4. März' },
-  '2027-04': { adSpend: 0, impressions: 0, registrations: 3, trials: 2, trialsYoung: 1, src: { google: 1, meetup: 1 }, newMembers: 2, newMembersYoung: 1, exits: 1, activeEnd: 25, activeEndYoung: 8, surveyAnswers: 3, surveyStay: 2 },
+  '2027-04': { adSpend: 0, impressions: 0, registrations: 3, trials: 2, trialsYoung: 1, src: { google: 1, meetup: 1 }, newMembers: 2, newMembersYoung: 1, exits: 1, activeEnd: 25, activeEndYoung: 8 },
   '2027-05': { adSpend: 0, impressions: 0, registrations: 2, trials: 2, trialsYoung: 1, src: { referral: 1, other: 1 }, newMembers: 1, newMembersYoung: 0, exits: 0, activeEnd: 26, activeEndYoung: 8, retained: 1 },
-  '2027-06': { adSpend: 0, impressions: 0, registrations: 2, trials: 1, trialsYoung: 1, src: { instagram: 1 }, newMembers: 0, newMembersYoung: 0, exits: 1, activeEnd: 25, activeEndYoung: 8, retained: 2, surveyAnswers: 2, surveyStay: 2 },
+  '2027-06': { adSpend: 0, impressions: 0, registrations: 2, trials: 1, trialsYoung: 1, src: { instagram: 1 }, newMembers: 0, newMembersYoung: 0, exits: 1, activeEnd: 25, activeEndYoung: 8, retained: 2 },
   '2027-07': { adSpend: 0, impressions: 0, registrations: 1, trials: 1, trialsYoung: 0, src: { meetup: 1 }, newMembers: 0, newMembersYoung: 0, exits: 1, activeEnd: 24, activeEndYoung: 8, retained: 1 },
   '2027-08': { adSpend: 13, impressions: 2300, registrations: 3, trials: 2, trialsYoung: 2, src: { instagram: 1, university: 1 }, newMembers: 1, newMembersYoung: 1, exits: 0, activeEnd: 25, activeEndYoung: 9, retained: 1 },
   '2027-09': { adSpend: 268, impressions: 26900, registrations: 16, trials: 12, trialsYoung: 8, src: { instagram: 5, university: 3, referral: 2, google: 1, flyer: 1 }, newMembers: 3, newMembersYoung: 3, exits: 1, activeEnd: 27, activeEndYoung: 12, note: 'Bring-a-Friend-Abend am 30. September' },
-  '2027-10': { adSpend: 39, impressions: 6200, registrations: 8, trials: 7, trialsYoung: 5, src: { referral: 2, instagram: 2, university: 1, google: 1, meetup: 1 }, newMembers: 3, newMembersYoung: 2, exits: 0, activeEnd: 30, activeEndYoung: 14, surveyAnswers: 5, surveyStay: 4 },
+  '2027-10': { adSpend: 39, impressions: 6200, registrations: 8, trials: 7, trialsYoung: 5, src: { referral: 2, instagram: 2, university: 1, google: 1, meetup: 1 }, newMembers: 3, newMembersYoung: 2, exits: 0, activeEnd: 30, activeEndYoung: 14 },
   '2027-11': { adSpend: 0, impressions: 0, registrations: 3, trials: 3, trialsYoung: 1, src: { referral: 1, google: 1, other: 1 }, newMembers: 1, newMembersYoung: 1, exits: 1, activeEnd: 30, activeEndYoung: 14, retained: 1 }
 };
 
@@ -929,8 +935,6 @@ function metrics(d) {
     return { n: i + 1, months: ms, spend: sp.v, spendN: sp.n, paid: p, cost: (sp.n > 0 && p > 0) ? sp.v / p : null };
   });
   // Bleibeabsicht
-  var sa = sumField(E, P, 'surveyAnswers'), sy = sumField(E, P, 'surveyStay');
-  M.survey = sa.v > 0 ? { n: sa.v, y: sy.v, rate: sy.v / sa.v } : null;
   // Herkunft
   var srcTot = 0;
   M.sources = SOURCES.map(function (k) {
@@ -1074,14 +1078,14 @@ function doCsv() {
   var months = Object.keys(d.entries).sort();
   var head = [t('thMonth'), t('f_adSpend'), t('f_impressions'), t('f_registrations'), t('f_trials'), t('f_trials') + ' 18–26']
     .concat(SOURCES.map(function (k) { return t('thSrc') + ': ' + t('srcName')[k]; }))
-    .concat([t('f_newMembers'), t('f_newMembers') + ' 18–26', t('f_exits'), t('f_activeEnd'), t('f_activeEnd') + ' 18–26', t('thRetained'), t('f_surveyAnswers'), t('f_surveyStay'), t('thNote')]);
+    .concat([t('f_newMembers'), t('f_newMembers') + ' 18–26', t('f_exits'), t('f_activeEnd'), t('f_activeEnd') + ' 18–26', t('thRetained'), t('thNote')]);
   head = head.map(function (h) { return h.replace(/\u00ad/g, ''); });
   var rows = [head];
   months.forEach(function (m) {
     var e = d.entries[m];
     var r = [m, e.adSpend, e.impressions, e.registrations, e.trials, e.trialsYoung]
       .concat(SOURCES.map(function (k) { return e.src ? e.src[k] : null; }))
-      .concat([e.newMembers, e.newMembersYoung, e.exits, e.activeEnd, e.activeEndYoung, e.retained, e.surveyAnswers, e.surveyStay, e.note || '']);
+      .concat([e.newMembers, e.newMembersYoung, e.exits, e.activeEnd, e.activeEndYoung, e.retained, e.note || '']);
     rows.push(r);
   });
   var csv = '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(';'); }).join('\r\n');
@@ -1636,7 +1640,6 @@ function renderObs(M, d) {
     if (!hasData) el.appendChild(H('div', { class: 'tile-foot' }, [ chip('nodata') ]));
     return el;
   }
-  box.appendChild(obsTile(t('obsReg'), M.reg.n ? fmtInt(M.reg.v) : '–', t('obsRegSub', { start: monthName(s.start, false), end: monthName(s.end, false) }), M.reg.n > 0));
   box.appendChild(obsTile(t('obsShow'), M.show != null ? fmtPct(M.show) : '–', M.show != null ? t('obsShowSub', { t: fmtInt(M.trials.v), r: fmtInt(M.reg.v) }) : '', M.show != null));
   var sh = M.share;
   var shEl;
@@ -1652,13 +1655,11 @@ function renderObs(M, d) {
     shEl = obsTile(t('obsShare'), '–', t('obsShareNeed', { m0: monthName(sh.m0) }), false);
   }
   box.appendChild(shEl);
-  box.appendChild(obsTile(t('obsStay'), M.survey ? fmtPct(M.survey.rate) : '–', M.survey ? t('obsStaySub', { y: fmtInt(M.survey.y), n: fmtInt(M.survey.n) }) : '', !!M.survey));
 }
 
 function chartCard(id, title, sub, legendItems) {
-  var tblOn = !!tableView[id];
-  var btn = H('button', { type: 'button', class: 'linkbtn', 'aria-pressed': tblOn ? 'true' : 'false', text: tblOn ? t('showChart') : t('showTable') });
-  var head = H('div', { class: 'chart-head' }, [ H('div', null, [ H('h3', { text: title }), sub ? H('p', { text: sub }) : null ]), btn ]);
+  var tblOn = false;
+  var head = H('div', { class: 'chart-head' }, [ H('div', null, [ H('h3', { text: title }), sub ? H('p', { text: sub }) : null ]) ]);
   var card = H('figure', { class: 'card chart-card', id: 'card-' + id }, [ head ]);
   if (legendItems && legendItems.length) {
     var ul = H('ul', { class: 'legend' });
@@ -1675,7 +1676,6 @@ function chartCard(id, title, sub, legendItems) {
   var tbox = H('div', { class: 'chart-table' });
   cbox.hidden = tblOn; tbox.hidden = !tblOn;
   card.appendChild(cbox); card.appendChild(tbox);
-  btn.addEventListener('click', function () { tableView[id] = !tableView[id]; renderCharts(); });
   return { card: card, box: cbox, tbox: tbox, tableOn: tblOn };
 }
 
@@ -1724,34 +1724,6 @@ function renderCharts() {
     barChart(c1.box, { months: months, segments: [ { color: 'var(--young)', values: c1young }, { color: 'var(--other)', values: c1other } ], waves: waves, integer: true, yFmt: fmtInt, tip: c1tip, aria: t('c1Title') });
   }
 
-  // C2 Fortschritt kumuliert
-  var c2 = chartCard('c2', t('c2Title'), t('c2Sub', { start: monthName(s.start, false) }), [ { type: 'line', color: 'var(--young)', label: t('lgTrialsCum') }, { type: 'line', color: 'var(--new)', label: t('lgNewCum') }, { type: 'ref', label: t('lgTarget') } ]);
-  wrap.appendChild(c2.card);
-  var lastData = -1;
-  P.forEach(function (m, i) { var e = E[m]; if (e && (isNum(e.trialsYoung) || isNum(e.newMembersYoung))) lastData = i; });
-  var cumT = [], cumN = [], at = 0, an = 0;
-  P.forEach(function (m, i) {
-    at += val(m, 'trialsYoung') || 0; an += val(m, 'newMembersYoung') || 0;
-    cumT.push(i <= lastData ? at : null); cumN.push(i <= lastData ? an : null);
-  });
-  var c2tip = function (i) {
-    var foot = [];
-    if (isNum(cumT[i]) && cumT[i] > 0) foot.push(t('ttConv') + ': ' + fmtPct(cumN[i] / cumT[i]));
-    return { title: monthName(P[i]), rows: [
-      { color: 'var(--young)', value: isNum(cumT[i]) ? fmtInt(cumT[i]) : '–', label: t('lgTrialsCum') },
-      { color: 'var(--new)', value: isNum(cumN[i]) ? fmtInt(cumN[i]) : '–', label: t('lgNewCum') }
-    ], foot: foot.concat([t('refTrials', { n: fmtInt(s.targets.trialsYoung) }) + ' · ' + t('refNew', { n: fmtInt(s.targets.newYoung) })]) };
-  };
-  if (c2.tableOn) {
-    c2.tbox.appendChild(simpleTable([t('thMonth'), t('lgTrialsCum'), t('lgNewCum'), t('ttConv')], P.map(function (m, i) {
-      return [monthName(m), fmtNullInt(cumT[i]), fmtNullInt(cumN[i]), (isNum(cumT[i]) && cumT[i] > 0) ? fmtPct(cumN[i] / cumT[i]) : '–'];
-    })));
-  } else {
-    lineChart(c2.box, { months: P, series: [ { color: 'var(--young)', values: cumT }, { color: 'var(--new)', values: cumN } ],
-      refs: [ { value: s.targets.trialsYoung, label: t('refTrials', { n: fmtInt(s.targets.trialsYoung) }) }, { value: s.targets.newYoung, label: t('refNew', { n: fmtInt(s.targets.newYoung) }) } ],
-      integer: true, yFmt: fmtInt, tip: c2tip, aria: t('c2Title') });
-  }
-
   // C3 Bestand
   var c3 = chartCard('c3', t('c3Title'), t('c3Sub'), [ { type: 'line', color: 'var(--total)', label: t('lgTotal') }, { type: 'line', color: 'var(--young)', label: t('lgActiveYoung') } ]);
   wrap.appendChild(c3.card);
@@ -1786,78 +1758,6 @@ function renderCharts() {
     hbarChart(c4.box, { items: srcItems, color: 'var(--channel)', aria: t('c4Title') });
   }
 
-  // C5 Einblendungen
-  var c5 = chartCard('c5', t('c5Title'), t('c5Sub'), [ { type: 'wave', label: t('lgWave') } ]);
-  wrap.appendChild(c5.card);
-  var c5v = months.map(function (m) { return val(m, 'impressions'); });
-  var cumI = 0;
-  var c5cum = months.map(function (m) { if (P.indexOf(m) >= 0) cumI += val(m, 'impressions') || 0; return cumI; });
-  var c5tip = function (i) {
-    return { title: monthName(months[i]), rows: [ { color: 'var(--ads)', value: fmtNullInt(c5v[i]), label: t('lgImpr') } ],
-      foot: [t('ttCum', { start: monthName(s.start, false) }) + ': ' + fmtInt(c5cum[i]) + ' / ' + fmtInt(s.targets.impressions)] };
-  };
-  if (c5.tableOn) {
-    c5.tbox.appendChild(simpleTable([t('thMonth'), t('thImpr'), t('thCum')].map(stripShy), months.map(function (m, i) { return [monthName(m), fmtNullInt(c5v[i]), fmtInt(c5cum[i])]; })));
-  } else {
-    barChart(c5.box, { months: months, segments: [ { color: 'var(--ads)', values: c5v } ], waves: waves, integer: true, yFmt: fmtCompact, tip: c5tip, aria: t('c5Title') });
-  }
-
-  // C6 Werbekosten pro Probetraining
-  var c6 = chartCard('c6', t('c6Title'), t('c6Sub'), [ { color: 'var(--ads)', label: t('lgCost') }, { type: 'ref', label: t('refCost', { chf: fmtCHF(s.targets.costPerTrial) }) } ]);
-  wrap.appendChild(c6.card);
-  var c6v = [], c6mark = [];
-  months.forEach(function (m) {
-    var sp = val(m, 'adSpend'), p = paidTrials(E, m);
-    if (sp != null && sp > 0 && p != null && p > 0) { c6v.push(sp / p); c6mark.push(false); }
-    else { c6v.push(null); c6mark.push(sp != null && sp > 0); }
-  });
-  var c6tip = function (i) {
-    var m = months[i], sp = val(m, 'adSpend'), p = paidTrials(E, m);
-    var rows = [ { color: 'var(--ads)', value: isNum(c6v[i]) ? fmtCHF(c6v[i], 2) : '–', label: t('lgCost') } ];
-    var foot = [ t('ttSpend') + ': ' + (sp != null ? fmtCHF(sp) : '–') ];
-    foot.push(p != null && p > 0 ? t('ttPaid') + ': ' + fmtInt(p) : t('ttNoPaid'));
-    return { title: monthName(m), rows: rows, foot: foot };
-  };
-  if (c6.tableOn) {
-    c6.tbox.appendChild(simpleTable([t('thMonth'), t('thSpend'), t('thPaid'), t('thCost')].map(stripShy), months.map(function (m, i) {
-      var sp = val(m, 'adSpend'), p = paidTrials(E, m);
-      return [monthName(m), sp != null ? fmtCHF(sp) : '–', fmtNullInt(p), isNum(c6v[i]) ? fmtCHF(c6v[i], 2) : '–'];
-    })));
-  } else {
-    barChart(c6.box, { months: months, segments: [ { color: 'var(--ads)', values: c6v } ], markers: c6mark, refs: [ { value: s.targets.costPerTrial, label: t('refCost', { chf: fmtCHF(s.targets.costPerTrial) }) } ], waves: null, integer: false, yFmt: function (v) { return fmtInt(v); }, peakFmt: function (v) { return fmtCHF(v, 0); }, tip: c6tip, aria: t('c6Title') });
-  }
-
-  // C7 Bindung
-  var c7 = chartCard('c7', t('c7Title'), t('c7Sub') + ' ' + t('z5Target', { pct: fmtInt(s.targets.retention) + '%' }).replace(/^./, function (c) { return c.toUpperCase(); }) + '.', null);
-  wrap.appendChild(c7.card);
-  if (c7.tableOn) {
-    c7.tbox.appendChild(simpleTable([t('thCohort'), t('thNew'), t('thCheck'), t('thRetained'), t('thRate')].map(stripShy), M.cohorts.map(function (c) {
-      return [monthName(c.cohort), fmtInt(c.size), monthName(c.check), fmtNullInt(c.retained), c.retained != null ? fmtPct(Math.min(c.retained, c.size) / c.size) : '–'];
-    })));
-  } else {
-    c7.box.removeAttribute('tabindex');
-    if (!M.cohorts.length) {
-      c7.box.appendChild(H('div', { class: 'chart-empty', text: t('cohortNone') }));
-    } else {
-      var list = H('div', { class: 'cohorts' });
-      M.cohorts.forEach(function (c) {
-        var row = H('div', { class: 'cohort' });
-        row.appendChild(H('div', { class: 'lbl', text: t('cohortRow', { cohort: monthShort(c.cohort), check: monthShort(c.check) }) + ' ' + ymParts(c.check).y }));
-        if (c.retained != null) {
-          var f = Math.min(c.retained, c.size) / c.size;
-          row.appendChild(meter(f, 'var(--new)', 'var(--new-track)', s.targets.retention / 100, fmtPct(f)));
-          row.appendChild(H('div', { class: 'num' }, [ H('b', { text: fmtPct(f) }), ' · ' + t('cohortNum', { r: fmtInt(Math.min(c.retained, c.size)), s: fmtInt(c.size) }) ]));
-        } else {
-          row.appendChild(meter(0, 'var(--new)', '#f1f1f1', s.targets.retention / 100, ''));
-          row.appendChild(H('div', { class: 'num', style: 'color:var(--ink-2)', text: t('cohortOpen', { check: monthShort(c.check) + ' ' + ymParts(c.check).y }) }));
-        }
-        list.appendChild(row);
-      });
-      c7.box.appendChild(list);
-      c7.box.appendChild(H('p', { class: 'note' }, [ H('span', { style: 'display:inline-block;width:2px;height:12px;background:var(--ink);vertical-align:-1px;margin-right:6px' }), t('targetTick', { pct: fmtInt(s.targets.retention) + '%' }) ]));
-    }
-    if (M.survey) c7.box.appendChild(H('p', { class: 'note', text: t('stayLine', { y: fmtInt(M.survey.y), n: fmtInt(M.survey.n), pct: fmtPct(M.survey.rate) }) }));
-  }
   lastRender = { w: wrap.clientWidth };
 }
 function fmtNullInt(v) { return isNum(v) ? fmtInt(v) : '–'; }
@@ -1868,7 +1768,7 @@ function renderTable(d) {
   box.innerHTML = '';
   var months = Object.keys(d.entries).sort();
   var tbl = H('table');
-  var head = [t('thMonth'), t('thSpend'), t('thImpr'), t('thReg'), t('thTrials'), t('thTrialsYoung'), t('thNew'), t('thNewYoung'), t('thExits'), t('thActive'), t('thActiveYoung'), t('thRetained'), t('thSurvey'), t('thNote')];
+  var head = [t('thMonth'), t('thSpend'), t('thImpr'), t('thReg'), t('thTrials'), t('thTrialsYoung'), t('thNew'), t('thNewYoung'), t('thExits'), t('thActive'), t('thActiveYoung'), t('thRetained'), t('thNote')];
   var trh = H('tr');
   head.forEach(function (h) { trh.appendChild(H('th', { text: h })); });
   tbl.appendChild(H('thead', null, trh));
@@ -1882,7 +1782,6 @@ function renderTable(d) {
     tr.appendChild(H('td', null, demo ? monthName(m) : H('button', { type: 'button', class: 'linkbtn', style: 'font-size:13.5px', title: t('edit'), text: monthName(m), onclick: function () { openEntry(m); } })));
     tr.appendChild(H('td', { text: isNum(e.adSpend) ? fmtCHF(e.adSpend).replace('CHF ', '') : '–' }));
     ['impressions','registrations','trials','trialsYoung','newMembers','newMembersYoung','exits','activeEnd','activeEndYoung','retained'].forEach(function (k) { tr.appendChild(H('td', { text: fmtNullInt(e[k]) })); });
-    tr.appendChild(H('td', { text: isNum(e.surveyAnswers) ? (fmtNullInt(e.surveyStay) + ' / ' + fmtInt(e.surveyAnswers)) : '–' }));
     tr.appendChild(H('td', { class: 'note-cell', text: e.note || '' }));
     tb.appendChild(tr);
   });
@@ -1949,7 +1848,7 @@ function openEntry(month) {
   if (demo) { toast(t('demoNoEdit')); return; }
   var s = store.settings;
   var dlg = $('#dlgEntry');
-  dlg.style.width = '';
+  dlg.style.width = 'min(680px, calc(100vw - 24px))';
   var sel = month || defaultEntryMonth();
   var inputs = {};
   var errs = {};
@@ -1988,20 +1887,22 @@ function openEntry(month) {
       inp.setAttribute('aria-describedby', id + '-err');
       inputs[k] = { el: inp, type: type || 'int' };
       errs[k] = err;
-      return H('div', { class: 'field' + (child ? ' child' : '') }, [ H('label', { for: id, text: label }), hint ? H('div', { class: 'hint', text: hint }) : null, inp, err ]);
+      return H('div', { class: 'frow' + (child ? ' child' : '') + (k.indexOf('src.') === 0 ? ' src' : '') }, [
+        H('div', { class: 'ftext' }, [ H('label', { for: id, text: label }), hint ? H('div', { class: 'hint', text: hint }) : null ]),
+        inp, err ]);
     }
 
     GROUPS.forEach(function (g) {
       var fs = H('fieldset', null, [ H('legend', { class: 'group', text: t('g_' + g.key) }) ]);
-      var grid = H('div', { class: 'field-grid' });
+      var grid = H('div', { class: 'frows' });
       g.fields.forEach(function (k) {
         grid.appendChild(field(k, t('f_' + k), t('h_' + k), !!PARENT[k], k === 'adSpend' ? 'chf' : 'int'));
       });
       fs.appendChild(grid);
       if (g.sources) {
-        var sf = H('div', { style: 'margin-top:14px' }, [ H('div', { style: 'font-weight:600;font-size:13.5px', text: t('srcTitle') }), H('div', { class: 'hint', style: 'font-size:12px;color:var(--ink-2)', text: t('srcHint') }) ]);
-        var sg = H('div', { class: 'src-grid' });
-        SOURCES.forEach(function (k) { sg.appendChild(field('src.' + k, t('srcLong')[k], '', false, 'int')); });
+        var sf = H('div', null, [ H('div', { class: 'subhead', text: t('srcTitle') }), H('div', { class: 'hint', style: 'font-size:12px;color:var(--ink-2)', text: t('srcHint') }) ]);
+        var sg = H('div', { class: 'src-rows' });
+        SOURCES.forEach(function (k) { sg.appendChild(field('src.' + k, t('srcName')[k], t('srcExpl')[k], false, 'int')); });
         sf.appendChild(sg);
         var sum = H('div', { class: 'sumline', id: 'srcSum', 'aria-live': 'polite' });
         sf.appendChild(sum);
@@ -2010,15 +1911,14 @@ function openEntry(month) {
       if (g.key === 'members') {
         // Vorschlag für den Bestand
         var sug = H('div', { class: 'suggest', id: 'sugActive' });
-        grid.insertBefore(H('div', { style: 'grid-column:1/-1;margin-top:-4px' }, sug), grid.children[4] || null);
+        grid.insertBefore(H('div', { class: 'frow-note' }, sug), grid.children[4] || null);
       }
       if (g.retention) {
         var cohort = addMonths(sel, -3);
         var size = entryVal(store.entries, cohort, 'newMembers');
-        var rbox = H('div', { style: 'margin-top:14px' });
+        var rbox = H('div', { style: 'margin-top:12px' });
         if (size != null && size > 0) {
           var rf = field('retained', t('f_retained', { n: fmtInt(size), cohort: monthName(cohort), month: monthName(sel, false) }), t('h_retained'), false, 'int');
-          rf.style.maxWidth = '520px';
           rbox.appendChild(rf);
           inputs.retained.max = size;
         } else if (size === 0) {
@@ -2081,12 +1981,14 @@ function openEntry(month) {
     var sug = $('#sugActive');
     if (sug) {
       sug.innerHTML = '';
+      sug.parentNode.hidden = true;
       var prev = entryVal(store.entries, addMonths(sel, -1), 'activeEnd');
       var nw = readVal('newMembers'), ex = readVal('exits');
       if (prev != null && (nw != null || ex != null)) {
         var v = Math.max(0, prev + (nw || 0) - (ex || 0));
         sug.appendChild(document.createTextNode(t('suggest', { v: fmtInt(v), prev: fmtInt(prev), n: fmtInt(nw || 0), e: fmtInt(ex || 0) })));
         sug.appendChild(H('button', { type: 'button', class: 'linkbtn', text: t('suggestUse'), onclick: function () { inputs.activeEnd.el.value = String(v); updateHelpers(); } }));
+        sug.parentNode.hidden = false;
       }
     }
   }
