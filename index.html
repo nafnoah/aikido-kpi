@@ -152,6 +152,10 @@ th{font-size:12px;font-weight:600;color:var(--ink-2);vertical-align:bottom;white
 th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}
 td.note-cell{text-align:left;white-space:normal;min-width:180px;color:var(--ink-2)}
 tbody tr:hover td{background:#fafafa}
+.month-cell{display:inline-flex;align-items:center;gap:10px}
+.month-cell > span:first-child{min-width:8.6em}
+.edit-btn{min-height:30px;padding:4px 10px;font-size:12.5px}
+.edit-btn svg{width:14px;height:14px}
 .empty-row td{text-align:left;color:var(--ink-2)}
 
 /* Hilfe */
@@ -246,7 +250,7 @@ legend.group{font-size:16px;font-weight:700;margin:0 0 6px;padding:0}
   .charts{grid-template-columns:1fr 1fr}
   .card,.tile,.chart-card{break-inside:avoid;box-shadow:0 0 0 1px #ddd}
   section{break-inside:auto}
-  #tableSection{break-before:page}
+  #tableSection{break-before:auto}
   th:first-child,td:first-child{position:static}
   .table-wrap{overflow:visible}
   table{font-size:9px}
@@ -289,10 +293,10 @@ body.print-prep .tiles{grid-template-columns:repeat(3,1fr)}
   <main>
     <section id="welcomeSection" class="welcome-card" hidden></section>
 
-    <section aria-labelledby="hGoals">
-      <h2 id="hGoals" data-i18n="goalsTitle"></h2>
-      <p class="section-sub" id="goalsSub"></p>
-      <div class="tiles" id="tiles"></div>
+    <section aria-labelledby="hCharts" id="chartsSection">
+      <h2 id="hCharts" data-i18n="chartsTitle"></h2>
+      <p class="section-sub" data-i18n="chartsSub"></p>
+      <div class="charts" id="charts"></div>
     </section>
 
     <section aria-labelledby="hObs">
@@ -301,16 +305,16 @@ body.print-prep .tiles{grid-template-columns:repeat(3,1fr)}
       <div class="tiles obs" id="tilesObs"></div>
     </section>
 
-    <section aria-labelledby="hCharts" id="chartsSection">
-      <h2 id="hCharts" data-i18n="chartsTitle"></h2>
-      <p class="section-sub" data-i18n="chartsSub"></p>
-      <div class="charts" id="charts"></div>
-    </section>
-
     <section aria-labelledby="hTable" id="tableSection">
       <h2 id="hTable" data-i18n="tableTitle"></h2>
-      <p class="section-sub" data-i18n="tableSub"></p>
+      <p class="section-sub" id="tableSub"></p>
       <div class="card"><div class="table-wrap" id="dataTable"></div></div>
+    </section>
+
+    <section aria-labelledby="hGoals">
+      <h2 id="hGoals" data-i18n="goalsTitle"></h2>
+      <p class="section-sub" id="goalsSub"></p>
+      <div class="tiles" id="tiles"></div>
     </section>
 
     <section aria-labelledby="hHelp" id="help">
@@ -397,7 +401,7 @@ de: {
   chartsTitle: 'Entwicklung',
   chartsSub: 'Fahren Sie mit der Maus über eine Grafik oder tippen Sie darauf, um die Werte eines Monats zu sehen.',
   tableTitle: 'Alle erfassten Monate',
-  tableSub: 'Zum Korrigieren auf den Monat klicken.',
+  tableSub: 'Zum Korrigieren bei einem Monat auf «Bearbeiten» klicken.', tableSubDemo: 'In der Beispielansicht lassen sich die Monate nicht bearbeiten.',
   helpTitle: 'Hilfe',
   // Hinweise
   demoBanner: 'Sie sehen erfundene Beispieldaten. Ihre eigenen Daten sind davon nicht betroffen.',
@@ -536,7 +540,7 @@ de: {
     'Ein Kanal bringt kaum Probetrainings: Zeit und Reserve zum wirksamsten Kanal verschieben.',
     'Werbekosten pro Probetraining über dem Ziel: andere Reels testen, Alter und Gebiet prüfen oder Budget zur Präsenz an Hochschulen verschieben.'
   ],
-  footer: 'Erstellt von einer Projektgruppe der Hochschule Luzern (HSLU) für das Marketingkonzept 2027 der Aikido Orangerie. Die Massnahmen M1 bis M18 und die Ziele Z1 bis Z6 sind im Konzept beschrieben. Version 1.1, Dezember 2026.',
+  footer: 'Erstellt von einer Projektgruppe der Hochschule Luzern (HSLU) für das Marketingkonzept 2027 der Aikido Orangerie. Die Massnahmen M1 bis M18 und die Ziele Z1 bis Z6 sind im Konzept beschrieben. Version 1.2, Dezember 2026.',
   printHead: 'KPI-Bericht Aikido Orangerie, Stand {date}',
   srcName: { instagram: 'Instagram', referral: 'Empfehlung', university: 'Hochschule', google: 'Google und Website', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
   srcLong: { instagram: 'Instagram', referral: 'Empfehlung (Freunde, Mitglieder)', university: 'Hochschule (Auftritt, Hochschulsport, Verein)', google: 'Google und Website', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
@@ -570,7 +574,7 @@ en: {
   chartsTitle: 'Trends',
   chartsSub: 'Hover over a chart or tap it to see the values for a month.',
   tableTitle: 'All months entered',
-  tableSub: 'Click a month to correct it.',
+  tableSub: 'To correct a month, click “Edit” next to it.', tableSubDemo: 'Months cannot be edited in the sample view.',
   helpTitle: 'Help',
   demoBanner: 'You are looking at made-up sample data. Your own data is not affected.',
   demoEnd: 'Close sample',
@@ -699,7 +703,7 @@ en: {
     'A channel brings hardly any trial sessions: move time and the reserve budget to the most effective channel.',
     'Ad cost per trial session above target: test other Reels, check age and area targeting, or move budget to university visits.'
   ],
-  footer: 'Created by a project group of Lucerne University of Applied Sciences and Arts (HSLU) for the 2027 marketing concept of Aikido Orangerie. Measures M1 to M18 and goals Z1 to Z6 are described in the concept. Version 1.1, December 2026.',
+  footer: 'Created by a project group of Lucerne University of Applied Sciences and Arts (HSLU) for the 2027 marketing concept of Aikido Orangerie. Measures M1 to M18 and goals Z1 to Z6 are described in the concept. Version 1.2, December 2026.',
   printHead: 'KPI report Aikido Orangerie, as of {date}',
   srcName: { instagram: 'Instagram', referral: 'Recommendation', university: 'University', google: 'Google and website', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
   srcLong: { instagram: 'Instagram', referral: 'Recommendation (friends, members)', university: 'University (visit, university sports, club)', google: 'Google and website', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
@@ -969,6 +973,7 @@ var ICONS = {
   nodata: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 9h8" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"/></svg>',
   plus: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   down: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pen: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.6l2.8 2.8M3 13l.6-3.2 7.6-7.6 2.6 2.6-7.6 7.6L3 13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>',
   dots: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></svg>'
 };
 var STATUS_KIND = { reached: 'good', ok: 'good', up: 'good', below: 'warn', above: 'warn', overdue: 'warn', notup: 'warn', open: 'neutral', nodata: 'neutral' };
@@ -1767,6 +1772,7 @@ function renderTable(d) {
   var box = $('#dataTable');
   box.innerHTML = '';
   var months = Object.keys(d.entries).sort();
+  $('#tableSub').textContent = !months.length ? '' : (demo ? t('tableSubDemo') : t('tableSub'));
   var tbl = H('table');
   var head = [t('thMonth'), t('thSpend'), t('thImpr'), t('thReg'), t('thTrials'), t('thTrialsYoung'), t('thNew'), t('thNewYoung'), t('thExits'), t('thActive'), t('thActiveYoung'), t('thRetained'), t('thNote')];
   var trh = H('tr');
@@ -1779,7 +1785,13 @@ function renderTable(d) {
   months.forEach(function (m) {
     var e = d.entries[m];
     var tr = H('tr');
-    tr.appendChild(H('td', null, demo ? monthName(m) : H('button', { type: 'button', class: 'linkbtn', style: 'font-size:13.5px', title: t('edit'), text: monthName(m), onclick: function () { openEntry(m); } })));
+    var first = H('td', null, H('span', { class: 'month-cell' }, [
+      H('span', { text: monthName(m) }),
+      demo ? null : H('button', { type: 'button', class: 'btn small edit-btn no-print', 'aria-label': t('edit') + ': ' + monthName(m), onclick: function () { openEntry(m); } })
+    ]));
+    var eb = first.querySelector('.edit-btn');
+    if (eb) { eb.innerHTML = ICONS.pen; eb.appendChild(document.createTextNode(t('edit'))); }
+    tr.appendChild(first);
     tr.appendChild(H('td', { text: isNum(e.adSpend) ? fmtCHF(e.adSpend).replace('CHF ', '') : '–' }));
     ['impressions','registrations','trials','trialsYoung','newMembers','newMembersYoung','exits','activeEnd','activeEndYoung','retained'].forEach(function (k) { tr.appendChild(H('td', { text: fmtNullInt(e[k]) })); });
     tr.appendChild(H('td', { class: 'note-cell', text: e.note || '' }));
