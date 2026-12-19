@@ -104,6 +104,7 @@ h2{font-size:18px;margin:0 0 4px;font-weight:700}
 .tile-sub{font-size:13px;color:var(--ink-2)}
 .tile-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
 .tiles.obs .tile{min-height:0}
+.tile-base{font-size:12px;color:var(--ink-2);margin-top:6px}
 @media (min-width:900px){#tiles{grid-template-columns:repeat(3,1fr)}}
 .tiles.obs .tile-value{font-size:26px}
 .meter{position:relative;height:8px;border-radius:4px;background:var(--track,#eee);overflow:visible}
@@ -346,14 +347,17 @@ var LANG_KEY = 'aikido-orangerie-kpi-lang';
 var APP_ID = 'aikido-orangerie-kpi';
 
 var DEFAULT_SETTINGS = {
-  targets: { impressions: 50000, trialsYoung: 30, conversion: 30, newYoung: 9, retention: 70, costPerTrial: 35 },
+  targets: { impressions: 50000, show: 70, trialsYoung: 20, conversion: 30, newYoung: 6, retention: 70, costPerTrial: 35 },
+  tv: 2,
   baseline: '2027-01', start: '2027-02', end: '2027-12',
   waves: [ { from: '2027-02-01', to: '2027-02-28' }, { from: '2027-08-30', to: '2027-10-03' } ],
   z1: { done: false, date: '', deadline: '2027-01-31' }
 };
 
 var NUM_FIELDS = ['adSpend','impressions','registrations','trials','trialsYoung','newMembers','newMembersYoung','exits','activeEnd','activeEndYoung','retained'];
-var SOURCES = ['instagram','referral','university','google','flyer','meetup','other'];
+var SOURCES = ['instagram','referral','university','google','ai','flyer','meetup','other'];
+// Ausgangswerte 2026 gemäss Auftraggeberin (persönliche Mitteilung vom 19. Dezember 2026)
+var OLD_TARGETS = { trialsYoung: 30, newYoung: 9 };
 var PARENT = { trialsYoung: 'trials', newMembersYoung: 'newMembers', activeEndYoung: 'activeEnd' };
 var GROUPS = [
   { key: 'ads', fields: ['adSpend','impressions'] },
@@ -395,7 +399,7 @@ de: {
   statusNoBackup: 'Noch keine Sicherung als Datei.',
   statusDemo: 'Ansicht mit erfundenen Beispieldaten.',
   goalsTitle: 'Ziele 2027',
-  goalsSub: 'Die sechs Ziele aus dem Marketingkonzept (Tabelle 2). Gezählt wird von {start} bis {end}.',
+  goalsSub: 'Die sieben Ziele aus dem Marketingkonzept (Tabelle 2), jeweils mit dem Ausgangswert 2026. Gezählt wird von {start} bis {end}.',
   obsTitle: 'Weitere Kennzahlen',
   obsSub: 'Ohne festen Zielwert. Sie zeigen, an welcher Stelle der Weg vom ersten Kontakt zur Mitgliedschaft hakt.',
   chartsTitle: 'Entwicklung',
@@ -439,10 +443,12 @@ de: {
   ofTarget: '{pct} des Ziels',
   obsReg: 'Anmeldungen zum Probetraining', obsRegSub: '{start} bis {end}',
   obsShow: 'Erscheinungsquote', obsShowSub: '{t} von {r} Anmeldungen kamen ins Probetraining',
+  zShowTitle: 'Erscheinungsquote', zShowSub: '{t} von {r} Anmeldungen kamen ins Probetraining', zShowTarget: 'Ziel mind. {pct}', zShowNone: 'Braucht Anmeldungen und Probetrainings',
+  base: 'Ausgangswert 2026: {v}', baseV: { z1: 'Website nur englisch, ohne Preise', z2: 'keine bezahlte Werbung', z3: 'unter 50%', z4: '1 bis 2 (an zwei Probetagen)', z5: '0 Neumitglieder zwischen 18 und 26', z6: 'nicht erfasst', z7: 'nicht erfasst' },
   obsShare: 'Anteil 18- bis 26-Jähriger an den Mitgliedern', obsShareSub: '{m0}: {v0}, {m1}: {v1}', obsShareNeed: 'Braucht den Bestand im {m0} und in einem späteren Monat',
   // Grafiken
   c1Title: 'Probetrainings pro Monat', c1Sub: 'Personen beim ersten Training. Graue Flächen: Kampagnenwellen.',
-  c2Title: 'Fortschritt bei Z3 und Z4', c2Sub: 'Seit {start} zusammengezählt, nur 18- bis 26-Jährige.',
+  c2Title: 'Fortschritt bei Z4 und Z5', c2Sub: 'Seit {start} zusammengezählt, nur 18- bis 26-Jährige.',
   c3Title: 'Aktive Mitglieder am Monatsende', c3Sub: 'Gesamtbestand und davon 18 bis 26 Jahre.',
   c4Title: 'Herkunft der Probetrainings', c4Sub: 'Anteil je Kanal, {start} bis {end}.',
   c5Title: 'Einblendungen der Reels pro Monat', c5Sub: 'Aus dem Meta-Werbeanzeigenmanager. Graue Flächen: Kampagnenwellen.',
@@ -451,7 +457,7 @@ de: {
   lgYoung: '18 bis 26 Jahre', lgOther: 'andere Altersgruppen', lgWave: 'Kampagnenwelle',
   lgTrialsCum: 'Probetrainings 18 bis 26', lgNewCum: 'Neumitglieder 18 bis 26', lgTotal: 'aktiv gesamt', lgActiveYoung: 'davon 18 bis 26',
   lgImpr: 'Einblendungen', lgCost: 'Kosten pro Probetraining', lgTarget: 'Zielwert',
-  refTrials: 'Ziel Z3: {n}', refNew: 'Ziel Z4: {n}', refCost: 'Ziel Z6: max. {chf}',
+  refTrials: 'Ziel Z4: {n}', refNew: 'Ziel Z5: {n}', refCost: 'Ziel Z7: max. {chf}',
   ttTrials: 'Probetrainings gesamt', ttReg: 'Anmeldungen', ttShow: 'Erscheinungsquote', ttConv: 'Umwandlungsquote bisher',
   ttShare: 'Anteil 18 bis 26', ttCum: 'seit {start} zusammen', ttSpend: 'Werbeausgaben', ttPaid: 'Probetrainings über Instagram oder Google',
   ttNoPaid: 'keine Probetrainings über Instagram oder Google', ttCount: 'Probetrainings',
@@ -484,7 +490,7 @@ de: {
   f_activeEnd: 'Aktive Mitglieder am Monatsende', h_activeEnd: 'gemäss Mitgliederliste, ohne Personen in einer Pause',
   f_activeEndYoung: 'davon 18 bis 26 Jahre', h_activeEndYoung: '',
   f_retained: 'Eintritte im {cohort}: {n}. Wie viele davon trainieren Ende {month} noch?',
-  h_retained: 'für das Ziel Z5 (Bindung nach drei Monaten)',
+  h_retained: 'für das Ziel Z6 (Bindung nach drei Monaten)',
   retainedNone: 'Im {cohort} sind keine Neumitglieder erfasst. Für die Bindung gibt es diesen Monat nichts einzutragen.',
   retainedUnknown: 'Für den {cohort} ist die Zahl der Neumitglieder noch nicht erfasst. Wird sie nachgetragen, erscheint hier die Frage zur Bindung.',
   suggest: 'Vorschlag: {v} (Vormonat {prev}, plus {n} neu, minus {e} ausgetreten)', suggestUse: 'übernehmen',
@@ -503,7 +509,7 @@ de: {
   // Einstellungen
   settingsTitle: 'Ziele und Zeitraum', settingsSub: 'Die Zielwerte stammen aus dem Marketingkonzept. Erweist sich ein Ziel als unrealistisch, lässt es sich hier anpassen.',
   s_targets: 'Zielwerte', s_period: 'Zeitraum', s_waves: 'Kampagnenwellen',
-  s_impressions: 'Z2 Einblendungen (mind.)', s_trialsYoung: 'Z3 Probetrainings 18–26 (mind.)', s_conversion: 'Z4 Umwandlungsquote in % (mind.)', s_newYoung: 'Z4 Neumitglieder 18–26 (mind.)', s_retention: 'Z5 Bindung nach 3 Monaten in % (mind.)', s_costPerTrial: 'Z6 Werbekosten pro Probetraining in CHF (max.)',
+  s_impressions: 'Z2 Einblendungen (mind.)', s_show: 'Z3 Erscheinungsquote in % (mind.)', s_trialsYoung: 'Z4 Probetrainings 18–26 (mind.)', s_conversion: 'Z5 Umwandlungsquote in % (mind.)', s_newYoung: 'Z5 Neumitglieder 18–26 (mind.)', s_retention: 'Z6 Bindung nach 3 Monaten in % (mind.)', s_costPerTrial: 'Z7 Werbekosten pro Probetraining in CHF (max.)',
   s_baseline: 'Ausgangsmonat für den Bestand', s_start: 'Ziele zählen ab', s_end: 'bis und mit', s_z1deadline: 'Termin für Z1',
   s_waveFrom: 'Welle {n} von', s_waveTo: 'bis',
   s_errPeriod: 'Der Beginn muss vor dem Ende liegen, und der Ausgangsmonat vor dem Beginn.',
@@ -518,11 +524,11 @@ de: {
   ],
   helpCalc: 'Wie rechnet der Tracker?',
   helpCalcList: [
-    'Z2 Einblendungen, Z3 Probetrainings und Z4 Neumitglieder werden ab Februar zusammengezählt.',
+    'Z2 Einblendungen, Z4 Probetrainings und Z5 Neumitglieder werden ab Februar zusammengezählt.',
     'Umwandlungsquote: Neumitglieder von 18 bis 26 Jahren geteilt durch Probetrainings von 18- bis 26-Jährigen.',
     'Bindungsquote: Neumitglieder, die drei Monate nach dem Eintritt noch trainieren, geteilt durch alle Neumitglieder dieser Monate.',
     'Werbekosten pro Probetraining: Werbeausgaben geteilt durch Probetrainings mit Herkunft Instagram oder «Google und Website». Für jede Welle zählen die Monate, in welche die Welle fällt.',
-    'Erscheinungsquote: Probetrainings geteilt durch Anmeldungen.',
+    'Erscheinungsquote (Z3): Probetrainings geteilt durch Anmeldungen über das Formular oder per E-Mail.',
     'Anteil 18- bis 26-Jähriger: aktive Mitglieder von 18 bis 26 Jahren geteilt durch alle aktiven Mitglieder am Monatsende, verglichen mit dem Ausgangsmonat.'
   ],
   helpData: 'Wo sind meine Daten?',
@@ -534,17 +540,17 @@ de: {
   helpRules: 'Was tun, wenn ein Ziel verfehlt wird?',
   helpRulesList: [
     'Viele Einblendungen, aber wenige Anmeldungen: Startseite und Formular prüfen, Video und Preise weiter nach oben (M3, M6, M8).',
-    'Viele Anmeldungen, aber viele erscheinen nicht: Erinnerung am Vortag, Begleitung durch einen Götti, Einladung zu zweit (M12, M13, M15).',
-    'Viele Probetrainings, aber wenige Mitgliedschaften: Rückmeldungen einholen, Kernbotschaft und Ablauf des ersten Trainings prüfen (M15).',
+    'Viele Anmeldungen, aber viele erscheinen nicht (Z3): Bestätigung mit festem Termin, Erinnerung am Vortag, Begleitung durch einen Götti, Einladung zu zweit (M6, M12, M13, M15).',
+    'Viele Probetrainings, aber wenige kommen ein zweites Mal oder werden Mitglied: innerhalb eines Tages nachfassen und einen Termin für das zweite Training anbieten, Ablauf des ersten Trainings prüfen (M15, M16).',
     'Neumitglieder hören in den ersten drei Monaten auf: Einsteigerblock, Lernkarte und Göttis stärken, Pausenoption anbieten (M1, M2, M5, M13).',
     'Ein Kanal bringt kaum Probetrainings: Zeit und Reserve zum wirksamsten Kanal verschieben.',
     'Werbekosten pro Probetraining über dem Ziel: andere Reels testen, Alter und Gebiet prüfen oder Budget zur Präsenz an Hochschulen verschieben.'
   ],
-  footer: 'Erstellt von einer Projektgruppe der Hochschule Luzern (HSLU) für das Marketingkonzept 2027 der Aikido Orangerie. Die Massnahmen M1 bis M18 und die Ziele Z1 bis Z6 sind im Konzept beschrieben. Version 1.2, Dezember 2026.',
+  footer: 'Erstellt von einer Projektgruppe der Hochschule Luzern (HSLU) für das Marketingkonzept 2027 der Aikido Orangerie. Die Massnahmen M1 bis M18 und die Ziele Z1 bis Z7 sind im Konzept beschrieben. Version 1.3, Dezember 2026.',
   printHead: 'KPI-Bericht Aikido Orangerie, Stand {date}',
-  srcName: { instagram: 'Instagram', referral: 'Empfehlung', university: 'Hochschule', google: 'Google und Website', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
+  srcName: { instagram: 'Instagram', referral: 'Empfehlung', university: 'Hochschule', google: 'Google und Website', ai: 'KI-Assistent', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
   srcLong: { instagram: 'Instagram', referral: 'Empfehlung (Freunde, Mitglieder)', university: 'Hochschule (Auftritt, Hochschulsport, Verein)', google: 'Google und Website', flyer: 'Flyer oder Plakat', meetup: 'Meetup', other: 'Anderes' },
-  srcExpl: { instagram: 'Beiträge oder Werbung', referral: 'Freunde oder Mitglieder', university: 'Auftritt, Hochschulsport, Verein', google: 'Suche oder Website', flyer: '', meetup: '', other: '' },
+  srcExpl: { instagram: 'Beiträge oder Werbung', referral: 'Freunde, Mitglieder oder Nachbarschaft', university: 'Auftritt, Hochschulsport, Verein', google: 'Suche oder Website', ai: 'zum Beispiel ChatGPT', flyer: '', meetup: '', other: '' },
   csvName: 'aikido-orangerie-kpi', backupName: 'aikido-orangerie-kpi-sicherung'
 },
 en: {
@@ -568,7 +574,7 @@ en: {
   statusNoBackup: 'No backup file yet.',
   statusDemo: 'Showing made-up sample data.',
   goalsTitle: 'Goals 2027',
-  goalsSub: 'The six goals of the marketing concept (Table 2). Counted from {start} to {end}.',
+  goalsSub: 'The seven goals of the marketing concept (Table 2), each with its 2026 baseline. Counted from {start} to {end}.',
   obsTitle: 'More indicators',
   obsSub: 'No fixed target. They show where the path from first contact to membership gets stuck.',
   chartsTitle: 'Trends',
@@ -608,9 +614,11 @@ en: {
   ofTarget: '{pct} of target',
   obsReg: 'Sign-ups for a trial session', obsRegSub: '{start} to {end}',
   obsShow: 'Show-up rate', obsShowSub: '{t} of {r} sign-ups came to their trial session',
+  zShowTitle: 'Show-up rate', zShowSub: '{t} of {r} sign-ups came to their trial session', zShowTarget: 'Target: at least {pct}', zShowNone: 'Needs sign-ups and trial sessions',
+  base: '2026 baseline: {v}', baseV: { z1: 'website in English only, no prices', z2: 'no paid advertising', z3: 'below 50%', z4: '1 to 2 (at two open trial days)', z5: '0 new members aged 18 to 26', z6: 'not recorded', z7: 'not recorded' },
   obsShare: 'Share of members aged 18 to 26', obsShareSub: '{m0}: {v0}, {m1}: {v1}', obsShareNeed: 'Needs the member count for {m0} and a later month',
   c1Title: 'Trial sessions per month', c1Sub: 'People at their first session. Grey areas: campaign waves.',
-  c2Title: 'Progress on Z3 and Z4', c2Sub: 'Cumulative since {start}, ages 18 to 26 only.',
+  c2Title: 'Progress on Z4 and Z5', c2Sub: 'Cumulative since {start}, ages 18 to 26 only.',
   c3Title: 'Active members at month end', c3Sub: 'All members and those aged 18 to 26.',
   c4Title: 'Where trial participants came from', c4Sub: 'Share per channel, {start} to {end}.',
   c5Title: 'Reel impressions per month', c5Sub: 'From Meta Ads Manager. Grey areas: campaign waves.',
@@ -619,7 +627,7 @@ en: {
   lgYoung: 'aged 18 to 26', lgOther: 'other ages', lgWave: 'campaign wave',
   lgTrialsCum: 'Trial sessions 18 to 26', lgNewCum: 'New members 18 to 26', lgTotal: 'all active', lgActiveYoung: 'of which 18 to 26',
   lgImpr: 'Impressions', lgCost: 'Cost per trial session', lgTarget: 'Target',
-  refTrials: 'Goal Z3: {n}', refNew: 'Goal Z4: {n}', refCost: 'Goal Z6: max. {chf}',
+  refTrials: 'Goal Z4: {n}', refNew: 'Goal Z5: {n}', refCost: 'Goal Z7: max. {chf}',
   ttTrials: 'Trial sessions in total', ttReg: 'Sign-ups', ttShow: 'Show-up rate', ttConv: 'Conversion so far',
   ttShare: 'Share 18 to 26', ttCum: 'total since {start}', ttSpend: 'Ad spend', ttPaid: 'Trial sessions via Instagram or Google',
   ttNoPaid: 'no trial session via Instagram or Google', ttCount: 'trial sessions',
@@ -650,7 +658,7 @@ en: {
   f_activeEnd: 'Active members at month end', h_activeEnd: 'from the member list, excluding people on a break',
   f_activeEndYoung: 'of which aged 18 to 26', h_activeEndYoung: '',
   f_retained: 'New members in {cohort}: {n}. How many of them still train at the end of {month}?',
-  h_retained: 'for goal Z5 (retention after three months)',
+  h_retained: 'for goal Z6 (retention after three months)',
   retainedNone: 'No new members were entered for {cohort}. There is nothing to enter for retention this month.',
   retainedUnknown: 'The number of new members for {cohort} has not been entered yet. Once it is, the retention question appears here.',
   suggest: 'Suggestion: {v} (last month {prev}, plus {n} new, minus {e} left)', suggestUse: 'use',
@@ -667,7 +675,7 @@ en: {
   resetTitle: 'Delete all data?', resetText: 'All months and settings in this browser will be deleted. Only a backup file can undo this.', resetBtn: 'Delete everything', resetDone: 'All data deleted.',
   settingsTitle: 'Goals and period', settingsSub: 'The targets come from the marketing concept. If a goal turns out to be unrealistic, adjust it here.',
   s_targets: 'Targets', s_period: 'Period', s_waves: 'Campaign waves',
-  s_impressions: 'Z2 impressions (min.)', s_trialsYoung: 'Z3 trial sessions 18–26 (min.)', s_conversion: 'Z4 conversion rate in % (min.)', s_newYoung: 'Z4 new members 18–26 (min.)', s_retention: 'Z5 retention after 3 months in % (min.)', s_costPerTrial: 'Z6 ad cost per trial session in CHF (max.)',
+  s_impressions: 'Z2 impressions (min.)', s_show: 'Z3 show-up rate in % (min.)', s_trialsYoung: 'Z4 trial sessions 18–26 (min.)', s_conversion: 'Z5 conversion rate in % (min.)', s_newYoung: 'Z5 new members 18–26 (min.)', s_retention: 'Z6 retention after 3 months in % (min.)', s_costPerTrial: 'Z7 ad cost per trial session in CHF (max.)',
   s_baseline: 'Baseline month for members', s_start: 'Goals count from', s_end: 'up to and including', s_z1deadline: 'Due date for Z1',
   s_waveFrom: 'Wave {n} from', s_waveTo: 'to',
   s_errPeriod: 'The start must come before the end, and the baseline month before the start.',
@@ -681,11 +689,11 @@ en: {
   ],
   helpCalc: 'How does the tracker calculate?',
   helpCalcList: [
-    'Z2 impressions, Z3 trial sessions and Z4 new members are added up from February.',
+    'Z2 impressions, Z4 trial sessions and Z5 new members are added up from February.',
     'Conversion rate: new members aged 18 to 26 divided by trial sessions of people aged 18 to 26.',
     'Retention rate: new members who still train three months after joining, divided by all new members of those months.',
     'Ad cost per trial session: ad spend divided by trial sessions from Instagram or “Google and website”. For each wave, the months the wave falls into are counted.',
-    'Show-up rate: trial sessions divided by sign-ups.',
+    'Show-up rate (Z3): trial sessions divided by sign-ups via the form or by email.',
     'Share of members aged 18 to 26: active members aged 18 to 26 divided by all active members at month end, compared with the baseline month.'
   ],
   helpData: 'Where is my data?',
@@ -697,34 +705,34 @@ en: {
   helpRules: 'What to do if a goal is missed?',
   helpRulesList: [
     'Many impressions but few sign-ups: check the homepage and the form, move the video and prices further up (M3, M6, M8).',
-    'Many sign-ups but many do not show up: reminder the day before, a buddy (“Götti”) to accompany newcomers, invite people to come in pairs (M12, M13, M15).',
-    'Many trial sessions but few memberships: ask for feedback, check the key message and the flow of the first session (M15).',
+    'Many sign-ups but many do not show up (Z3): confirmation with a fixed date, reminder the day before, a buddy (“Götti”) to accompany newcomers, invite people to come in pairs (M6, M12, M13, M15).',
+    'Many trial sessions but few come back or join: follow up within a day and offer a date for the second session, check the flow of the first session (M15, M16).',
     'New members stop within three months: strengthen the beginners’ block, learning card and buddies, offer a break option (M1, M2, M5, M13).',
     'A channel brings hardly any trial sessions: move time and the reserve budget to the most effective channel.',
     'Ad cost per trial session above target: test other Reels, check age and area targeting, or move budget to university visits.'
   ],
-  footer: 'Created by a project group of Lucerne University of Applied Sciences and Arts (HSLU) for the 2027 marketing concept of Aikido Orangerie. Measures M1 to M18 and goals Z1 to Z6 are described in the concept. Version 1.2, December 2026.',
+  footer: 'Created by a project group of Lucerne University of Applied Sciences and Arts (HSLU) for the 2027 marketing concept of Aikido Orangerie. Measures M1 to M18 and goals Z1 to Z7 are described in the concept. Version 1.3, December 2026.',
   printHead: 'KPI report Aikido Orangerie, as of {date}',
-  srcName: { instagram: 'Instagram', referral: 'Recommendation', university: 'University', google: 'Google and website', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
+  srcName: { instagram: 'Instagram', referral: 'Recommendation', university: 'University', google: 'Google and website', ai: 'AI assistant', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
   srcLong: { instagram: 'Instagram', referral: 'Recommendation (friends, members)', university: 'University (visit, university sports, club)', google: 'Google and website', flyer: 'Flyer or poster', meetup: 'Meetup', other: 'Other' },
-  srcExpl: { instagram: 'posts or ads', referral: 'friends or members', university: 'visit, university sports, club', google: 'search or website', flyer: '', meetup: '', other: '' },
+  srcExpl: { instagram: 'posts or ads', referral: 'friends, members or neighbours', university: 'visit, university sports, club', google: 'search or website', ai: 'for example ChatGPT', flyer: '', meetup: '', other: '' },
   csvName: 'aikido-orangerie-kpi', backupName: 'aikido-orangerie-kpi-backup'
 }
 };
 
 /* Beispieldaten (erfunden) */
 var DEMO_ENTRIES = {
-  '2027-01': { adSpend: 0, impressions: 0, registrations: 2, trials: 1, trialsYoung: 0, src: { meetup: 1 }, newMembers: 0, newMembersYoung: 0, exits: 0, activeEnd: 21, activeEndYoung: 4 },
-  '2027-02': { adSpend: 170, impressions: 15800, registrations: 11, trials: 8, trialsYoung: 5, src: { instagram: 3, referral: 2, university: 1, google: 1, meetup: 1 }, newMembers: 1, newMembersYoung: 1, exits: 1, activeEnd: 21, activeEndYoung: 5 },
-  '2027-03': { adSpend: 0, impressions: 0, registrations: 7, trials: 6, trialsYoung: 4, src: { referral: 3, university: 1, instagram: 1, meetup: 1 }, newMembers: 3, newMembersYoung: 2, exits: 0, activeEnd: 24, activeEndYoung: 7, note: 'Bring-a-Friend-Abend am 4. März' },
-  '2027-04': { adSpend: 0, impressions: 0, registrations: 3, trials: 2, trialsYoung: 1, src: { google: 1, meetup: 1 }, newMembers: 2, newMembersYoung: 1, exits: 1, activeEnd: 25, activeEndYoung: 8 },
-  '2027-05': { adSpend: 0, impressions: 0, registrations: 2, trials: 2, trialsYoung: 1, src: { referral: 1, other: 1 }, newMembers: 1, newMembersYoung: 0, exits: 0, activeEnd: 26, activeEndYoung: 8, retained: 1 },
-  '2027-06': { adSpend: 0, impressions: 0, registrations: 2, trials: 1, trialsYoung: 1, src: { instagram: 1 }, newMembers: 0, newMembersYoung: 0, exits: 1, activeEnd: 25, activeEndYoung: 8, retained: 2 },
-  '2027-07': { adSpend: 0, impressions: 0, registrations: 1, trials: 1, trialsYoung: 0, src: { meetup: 1 }, newMembers: 0, newMembersYoung: 0, exits: 1, activeEnd: 24, activeEndYoung: 8, retained: 1 },
-  '2027-08': { adSpend: 13, impressions: 2300, registrations: 3, trials: 2, trialsYoung: 2, src: { instagram: 1, university: 1 }, newMembers: 1, newMembersYoung: 1, exits: 0, activeEnd: 25, activeEndYoung: 9, retained: 1 },
-  '2027-09': { adSpend: 268, impressions: 26900, registrations: 16, trials: 12, trialsYoung: 8, src: { instagram: 5, university: 3, referral: 2, google: 1, flyer: 1 }, newMembers: 3, newMembersYoung: 3, exits: 1, activeEnd: 27, activeEndYoung: 12, note: 'Bring-a-Friend-Abend am 30. September' },
-  '2027-10': { adSpend: 39, impressions: 6200, registrations: 8, trials: 7, trialsYoung: 5, src: { referral: 2, instagram: 2, university: 1, google: 1, meetup: 1 }, newMembers: 3, newMembersYoung: 2, exits: 0, activeEnd: 30, activeEndYoung: 14 },
-  '2027-11': { adSpend: 0, impressions: 0, registrations: 3, trials: 3, trialsYoung: 1, src: { referral: 1, google: 1, other: 1 }, newMembers: 1, newMembersYoung: 1, exits: 1, activeEnd: 30, activeEndYoung: 14, retained: 1 }
+  '2027-01': { adSpend: 0, impressions: 0, registrations: 3, trials: 1, trialsYoung: 0, src: { ai: 1 }, newMembers: 0, newMembersYoung: 0, exits: 0, activeEnd: 12, activeEndYoung: 0 },
+  '2027-02': { adSpend: 170, impressions: 15800, registrations: 9, trials: 6, trialsYoung: 5, src: { instagram: 3, university: 1, referral: 1, ai: 1 }, newMembers: 1, newMembersYoung: 1, exits: 0, activeEnd: 13, activeEndYoung: 1 },
+  '2027-03': { adSpend: 0, impressions: 0, registrations: 6, trials: 5, trialsYoung: 3, src: { referral: 2, university: 1, instagram: 1, google: 1 }, newMembers: 2, newMembersYoung: 1, exits: 0, activeEnd: 15, activeEndYoung: 2 },
+  '2027-04': { adSpend: 0, impressions: 0, registrations: 2, trials: 2, trialsYoung: 1, src: { google: 1, ai: 1 }, newMembers: 1, newMembersYoung: 0, exits: 1, activeEnd: 15, activeEndYoung: 2 },
+  '2027-05': { adSpend: 0, impressions: 0, registrations: 2, trials: 1, trialsYoung: 1, src: { referral: 1 }, newMembers: 0, newMembersYoung: 0, exits: 0, activeEnd: 15, activeEndYoung: 2, retained: 1 },
+  '2027-06': { adSpend: 0, impressions: 0, registrations: 1, trials: 1, trialsYoung: 0, src: { other: 1 }, newMembers: 0, newMembersYoung: 0, exits: 1, activeEnd: 14, activeEndYoung: 2, retained: 1 },
+  '2027-07': { adSpend: 0, impressions: 0, registrations: 1, trials: 0, trialsYoung: 0, src: {}, newMembers: 0, newMembersYoung: 0, exits: 0, activeEnd: 14, activeEndYoung: 2, retained: 1 },
+  '2027-08': { adSpend: 13, impressions: 2300, registrations: 3, trials: 2, trialsYoung: 2, src: { instagram: 1, university: 1 }, newMembers: 1, newMembersYoung: 1, exits: 0, activeEnd: 15, activeEndYoung: 3 },
+  '2027-09': { adSpend: 268, impressions: 26900, registrations: 12, trials: 9, trialsYoung: 6, src: { instagram: 5, google: 2, university: 1, ai: 1 }, newMembers: 2, newMembersYoung: 2, exits: 1, activeEnd: 16, activeEndYoung: 5 },
+  '2027-10': { adSpend: 39, impressions: 6200, registrations: 6, trials: 5, trialsYoung: 3, src: { referral: 2, instagram: 1, university: 1, google: 1 }, newMembers: 2, newMembersYoung: 1, exits: 0, activeEnd: 18, activeEndYoung: 6 },
+  '2027-11': { adSpend: 0, impressions: 0, registrations: 3, trials: 2, trialsYoung: 1, src: { referral: 1, ai: 1 }, newMembers: 1, newMembersYoung: 1, exits: 0, activeEnd: 19, activeEndYoung: 7, retained: 1 }
 };
 
 /* ------------------------------------------------------------------ *
@@ -841,7 +849,12 @@ function validDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.te
 function sanitizeSettings(s) {
   var d = clone(DEFAULT_SETTINGS);
   if (!s || typeof s !== 'object') return d;
-  if (s.targets) Object.keys(d.targets).forEach(function (k) { var v = s.targets[k]; if (isNum(v) && v >= 0) d.targets[k] = v; });
+  if (s.targets) Object.keys(d.targets).forEach(function (k) {
+    var v = s.targets[k];
+    if (!(isNum(v) && v >= 0)) return;
+    if (s.tv !== 2 && OLD_TARGETS[k] === v) return; // alte Standardwerte aus Version 1.2 durch die neuen ersetzen
+    d.targets[k] = v;
+  });
   ['baseline', 'start', 'end'].forEach(function (k) { if (validMonth(s[k])) d[k] = s[k]; });
   if (Array.isArray(s.waves)) {
     d.waves = s.waves.slice(0, 4).filter(function (w) { return w && validDate(w.from) && validDate(w.to) && w.from <= w.to; }).map(function (w) { return { from: w.from, to: w.to }; });
@@ -1558,6 +1571,7 @@ function tile(opts) {
   if (opts.unit) v.appendChild(H('small', { text: opts.unit }));
   el.appendChild(v);
   if (opts.sub) el.appendChild(H('div', { class: 'tile-sub', text: opts.sub }));
+  if (opts.base) el.appendChild(H('div', { class: 'tile-base', text: t('base', { v: t('baseV')[opts.base] }) }));
   (opts.extra || []).forEach(function (x) { if (x) el.appendChild(x); });
   var foot = H('div', { class: 'tile-foot' }, [ chip(opts.status) ]);
   if (opts.action) foot.appendChild(opts.action);
@@ -1584,39 +1598,45 @@ function renderTiles(M, d) {
   }
   box.appendChild(tile({ code: 'Z1', title: t('z1Title'), value: z1.done ? t('z1Done') : t('z1Open'),
     sub: t('z1Sub', { deadline: fmtDateISO(z1.deadline) }) + (z1.done && z1.date ? ' ' + t('z1DoneOn', { date: fmtDateISO(z1.date) }) : ''),
-    status: z1Status, action: z1Action }));
+    status: z1Status, action: z1Action, base: 'z1' }));
 
   // Z2
   var z2f = tg.impressions > 0 ? M.impr.v / tg.impressions : 0;
   box.appendChild(tile({ code: 'Z2', title: t('z2Title'), value: M.impr.n ? fmtInt(M.impr.v) : '–',
     sub: t('z2Sub', { target: fmtInt(tg.impressions) }),
     extra: [ meter(z2f, 'var(--ads)', 'var(--ads-track)', null, t('ofTarget', { pct: fmtPct(z2f) })), H('div', { class: 'meter-label' }, [ H('span', { text: t('ofTarget', { pct: fmtPct(z2f) }) }), H('span', { text: M.impr.v < tg.impressions && M.impr.n ? t('remaining', { n: fmtInt(tg.impressions - M.impr.v) }) : '' }) ]) ],
-    status: statusCount(M.impr.v, tg.impressions, M.impr.n > 0) }));
+    status: statusCount(M.impr.v, tg.impressions, M.impr.n > 0), base: 'z2' }));
+
+  // Z3 Erscheinungsquote
+  box.appendChild(tile({ code: 'Z3', title: t('zShowTitle'), value: M.show != null ? fmtPct(M.show) : '–',
+    sub: (M.show != null ? t('zShowSub', { t: fmtInt(M.trials.v), r: fmtInt(M.reg.v) }) + '. ' : t('zShowNone') + '. ') + t('zShowTarget', { pct: fmtInt(tg.show) + '%' }) + '.',
+    extra: [ M.show != null ? meter(Math.min(M.show, 1), 'var(--young)', 'var(--young-track)', tg.show / 100, fmtPct(M.show)) : null ],
+    status: statusMin(M.show, tg.show), base: 'z3' }));
 
   // Z3
   var z3f = tg.trialsYoung > 0 ? M.trialsYoung.v / tg.trialsYoung : 0;
-  box.appendChild(tile({ code: 'Z3', title: t('z3Title'), value: M.trialsYoung.n ? fmtInt(M.trialsYoung.v) : '–',
+  box.appendChild(tile({ code: 'Z4', title: t('z3Title'), value: M.trialsYoung.n ? fmtInt(M.trialsYoung.v) : '–',
     sub: t('z3Sub', { target: fmtInt(tg.trialsYoung), start: monthName(s.start, false), end: monthName(s.end, false) }),
     extra: [ meter(z3f, 'var(--young)', 'var(--young-track)', null, t('ofTarget', { pct: fmtPct(z3f) })), H('div', { class: 'meter-label' }, [ H('span', { text: t('ofTarget', { pct: fmtPct(z3f) }) }), H('span', { text: M.trialsYoung.v < tg.trialsYoung && M.trialsYoung.n ? t('remaining', { n: fmtInt(tg.trialsYoung - M.trialsYoung.v) }) : '' }) ]) ],
-    status: statusCount(M.trialsYoung.v, tg.trialsYoung, M.trialsYoung.n > 0) }));
+    status: statusCount(M.trialsYoung.v, tg.trialsYoung, M.trialsYoung.n > 0), base: 'z4' }));
 
   // Z4
   var convOk = M.conversion != null && M.conversion * 100 >= tg.conversion - 1e-9;
   var newOk = M.newYoung.v >= tg.newYoung;
   var z4Status = M.conversion == null ? 'nodata' : (newOk && convOk ? 'reached' : (convOk ? 'ok' : 'below'));
   var z4f = tg.newYoung > 0 ? M.newYoung.v / tg.newYoung : 0;
-  box.appendChild(tile({ code: 'Z4', title: t('z4Title'), value: M.conversion != null ? fmtPct(M.conversion) : '–',
+  box.appendChild(tile({ code: 'Z5', title: t('z4Title'), value: M.conversion != null ? fmtPct(M.conversion) : '–',
     sub: (M.conversion != null ? t('z4Sub', { n: fmtInt(M.newYoung.v), p: fmtInt(M.trialsYoung.v) }) + '. ' : '') + t('z4Target', { pct: fmtInt(tg.conversion) + '%' }) + '.',
     extra: [ meter(z4f, 'var(--new)', 'var(--new-track)', null, t('z4Meter', { n: fmtInt(M.newYoung.v), target: fmtInt(tg.newYoung) })), H('div', { class: 'meter-label' }, [ H('span', { text: t('z4Meter', { n: fmtInt(M.newYoung.v), target: fmtInt(tg.newYoung) }) }) ]) ],
-    status: z4Status }));
+    status: z4Status, base: 'z5' }));
 
   // Z5
   var R = M.retention;
   var firstCheck = addMonths(s.start, 3);
-  box.appendChild(tile({ code: 'Z5', title: t('z5Title'), value: R ? fmtPct(R.rate) : '–',
+  box.appendChild(tile({ code: 'Z6', title: t('z5Title'), value: R ? fmtPct(R.rate) : '–',
     sub: (R ? t('z5Sub', { r: fmtInt(R.r), s: fmtInt(R.s) }) + '. ' : t('z5First', { month: monthName(firstCheck), cohort: monthName(s.start, false) }) + '. ') + t('z5Target', { pct: fmtInt(tg.retention) + '%' }) + '.',
     extra: [ R ? meter(R.rate, 'var(--new)', 'var(--new-track)', tg.retention / 100, fmtPct(R.rate)) : null ],
-    status: statusMin(R ? R.rate : null, tg.retention) }));
+    status: statusMin(R ? R.rate : null, tg.retention), base: 'z6' }));
 
   // Z6
   var waveLine = H('div', { class: 'waves' });
@@ -1630,10 +1650,10 @@ function renderTiles(M, d) {
   if (M.cost != null) z6Sub = t('z6Sub', { spend: fmtCHF(M.spend.v), n: fmtInt(M.paid.v) }) + '. ';
   else if (M.spend.v > 0) z6Sub = t('z6NoTrials', { spend: fmtCHF(M.spend.v) }) + '. ';
   else z6Sub = '';
-  box.appendChild(tile({ code: 'Z6', title: t('z6Title'), value: M.cost != null ? fmtCHF(M.cost, 0) : '–',
+  box.appendChild(tile({ code: 'Z7', title: t('z6Title'), value: M.cost != null ? fmtCHF(M.cost, 0) : '–',
     sub: z6Sub + t('z6Target', { chf: fmtCHF(tg.costPerTrial) }) + '.',
     extra: [ M.waves.length ? waveLine : null ],
-    status: statusMax(M.cost, tg.costPerTrial) }));
+    status: statusMax(M.cost, tg.costPerTrial), base: 'z7' }));
 }
 
 function renderObs(M, d) {
@@ -1645,7 +1665,7 @@ function renderObs(M, d) {
     if (!hasData) el.appendChild(H('div', { class: 'tile-foot' }, [ chip('nodata') ]));
     return el;
   }
-  box.appendChild(obsTile(t('obsShow'), M.show != null ? fmtPct(M.show) : '–', M.show != null ? t('obsShowSub', { t: fmtInt(M.trials.v), r: fmtInt(M.reg.v) }) : '', M.show != null));
+  box.appendChild(obsTile(t('obsReg'), M.reg.n ? fmtInt(M.reg.v) : '–', t('obsRegSub', { start: monthName(s.start, false), end: monthName(s.end, false) }), M.reg.n > 0));
   var sh = M.share;
   var shEl;
   if (sh.s0 != null && sh.latest) {
@@ -2078,7 +2098,7 @@ function openSettings() {
   }
   var body = H('div', { class: 'dlg-body' });
   var g1 = H('div', { class: 'field-grid' });
-  ['impressions','trialsYoung','conversion','newYoung','retention','costPerTrial'].forEach(function (k) { g1.appendChild(num(k, t('s_' + k), s.targets[k])); });
+  ['impressions','show','trialsYoung','conversion','newYoung','retention','costPerTrial'].forEach(function (k) { g1.appendChild(num(k, t('s_' + k), s.targets[k])); });
   body.appendChild(H('fieldset', null, [ H('legend', { class: 'group', text: t('s_targets') }), g1 ]));
   var g2 = H('div', { class: 'field-grid' });
   g2.appendChild(monthSelect('baseline', t('s_baseline'), s.baseline));
